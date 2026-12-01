@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-01",
+  "provider": "openai-compatible",
+  "model": "google/gemma-4-12b-qat",
+  "articleCount": 9,
+  "summaries": [
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/30/xpost-learning-from-other-open-source-documentation-teams/",
+      "title": "X-post: Learning from other open-source documentation teams",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/30/xpost-learning-from-other-open-source-documentation-teams/",
+      "summary": "The WordPress documentation team met with representatives from Joomla!, Drupal, TYPO3, PHP, and phpDocumentor to share best practices on interactive documentation, multilingual maintenance, and infrastructure. Key technical takeaways include Joomla!’s use of automated translation rules with human feedback loops and TYPO3’s centralized infrastructure that provides unified rendering and searching tools for third-party extension documentation.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 983,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/26/whats-new-in-gutenberg-24-5-25-november/",
+      "title": "What’s new in Gutenberg 24.5? (25 November)",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/26/whats-new-in-gutenberg-24-5-25-november/",
+      "summary": "Gutenberg 24.5 introduces precise grid placement for blocks, allowing for deliberate gaps and corner-based resizing across rows and columns. It also adds a side-by-side comparison view for style revisions and enables users to apply a single note to text spanning multiple blocks.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1114,
+      "completionTokens": 58
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/25/revision-diffs-now-stop-before-they-time-out/",
+      "title": "Revision diffs now stop before they time out",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/25/revision-diffs-now-stop-before-they-time-out/",
+      "summary": "WordPress 7.3 introduces three new limits to the revisions diff system—`max_word_diff_line_length`, `max_changed_lines`, and `max_changed_line_pairs`—to prevent memory crashes and timeouts on large content changes. When limits are exceeded, the system skips word-level highlighting or switches from side-by-side pairs to sequential removed/added lines while still displaying the full content. Developers can adjust these limits using the `revision_text_diff_options` filter or by passing an array to `wp_text_diff()`.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1015,
+      "completionTokens": 121
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/25/dev-chat-agenda-nov-25-2026/",
+      "title": "Dev Chat Agenda – November 25, 2026",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/25/dev-chat-agenda-nov-25-2026/",
+      "summary": "The November 25, 2026, Dev Chat focuses on the WordPress 7.2 release, specifically covering PHP 8.6 compatibility, Abilities API updates, and the transition of the editor inspector to DataForm. Key technical takeaways include the release of the 7.2 Field Guide and the upcoming 7.2 RC4 scheduled for December 1st.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 929,
+      "completionTokens": 79
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/",
+      "title": "Core abilities for content, users, and settings in WordPress 7.2",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/",
+      "summary": "WordPress 7.2 introduces three new read-only abilities to the Abilities API: `core/content-query`, `core/users-query`, and `core/settings-get`. These allow developers to programmatically fetch content, users, and settings using a standardized `wp_get_ability()->execute()` method while automatically enforcing user permissions and data privacy.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1292,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/24/extending-the-inspector-and-site-editor-screens-in-wordpress-7-2/",
+      "title": "Extending the Inspector and Site Editor screens in WordPress 7.2",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/24/extending-the-inspector-and-site-editor-screens-in-wordpress-7-2/",
+      "summary": "WordPress 7.2 introduces the Entity Fields and Entity Actions APIs, allowing developers to register custom fields and actions that automatically sync across the Site Editor, Quick Edit form, and Post Editor Inspector. The technical takeaway is that these APIs require a dual-registration approach: declaring the field/action via PHP (using `wp_register_entity_fields` or `wp_register_entity_actions`) and providing the logic via a JavaScript script module.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1234,
+      "completionTokens": 92
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/11/24/the-editor-inspector-is-now-built-with-dataform/",
+      "title": "The editor inspector is now built with DataForm",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/11/24/the-editor-inspector-is-now-built-with-dataform/",
+      "summary": "Starting in WordPress 7.2, the editor inspector is rebuilt using DataForm, unifying its fields with Quick Edit to allow for server-side reading and consistent behavior across the post and site editors. Developers should use the Fields API to manage settings instead of DOM manipulation, noting that the `wp.editPost.__experimentalPluginPostExcerpt` slot is deprecated and custom CSS targeting old panel classes will no longer apply.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 906,
+      "completionTokens": 84
+    },
+    {
+      "articleId": "wordpress-org-news:https://wordpress.org/news/2026/11/wordpress-7-2-release-candidate-3/",
+      "title": "WordPress 7.2 Release Candidate 3",
+      "sourceName": "WordPress.org News",
+      "url": "https://wordpress.org/news/2026/11/wordpress-7-2-release-candidate-3/",
+      "summary": "WordPress 7.2 RC3 is available for testing ahead of the December 8, 2026, release, featuring bug fixes for navigation menus, email header handling, and random-content redirect performance. Key technical updates include improved client-side media processing, consistent Interactivity API behavior between client and server, and refined handling of HTML and revision metadata.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1090,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "acf-blog:https://www.advancedcustomfields.com/blog/acf-alternatives/",
+      "title": "ACF Alternatives Honestly Compared by the Team Behind ACF",
+      "sourceName": "ACF Blog",
+      "url": "https://www.advancedcustomfields.com/blog/acf-alternatives/",
+      "summary": "ACF PRO is positioned as the preferred choice for developer-led projects due to its established PHP API, Local JSON for version control, and advanced content modeling features like Repeater and Flexible Content fields. While alternatives like Meta Box, Pods, and Carbon Fields offer different workflows (e.g., code-first vs. visual), switching may incur significant costs in data migration and template rewriting.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 474,
+      "completionTokens": 80
+    }
+  ],
+  "totalPromptTokens": 9037,
+  "totalCompletionTokens": 739
+}
