@@ -5,6 +5,37 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { writeArticlesJson, type CollectedArticle } from "../../src/collect/storage.js";
 
+test("writeArticlesJson defaults to the local calendar date but keeps collectedAt in UTC", async (t) => {
+  const outputRoot = await mkdtemp(join(tmpdir(), "wp-trend-watcher-"));
+  const originalTimezone = process.env.TZ;
+  t.mock.timers.enable({ apis: ["Date"], now: 0 });
+
+  try {
+    for (const { timezone, now, expectedDate } of [
+      { timezone: "America/New_York", now: "2026-12-01T00:56:00.000Z", expectedDate: "2026-11-30" },
+      { timezone: "Asia/Tokyo", now: "2026-11-30T16:00:00.000Z", expectedDate: "2026-12-01" },
+      { timezone: "UTC", now: "2026-12-01T00:56:00.000Z", expectedDate: "2026-12-01" },
+    ]) {
+      process.env.TZ = timezone;
+      t.mock.timers.setTime(Date.parse(now));
+
+      const result = await writeArticlesJson({ articles: [], outputRoot });
+      const saved = JSON.parse(await readFile(result.filePath, "utf8"));
+
+      assert.equal(result.filePath, join(outputRoot, "data/articles", expectedDate, "articles.json"), timezone);
+      assert.equal(saved.date, expectedDate, timezone);
+      assert.equal(saved.collectedAt, now, timezone);
+    }
+  } finally {
+    if (originalTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = originalTimezone;
+    }
+    await rm(outputRoot, { recursive: true, force: true });
+  }
+});
+
 test("writeArticlesJson writes articles to a date-stamped JSON file", async () => {
   const outputRoot = await mkdtemp(join(tmpdir(), "wp-trend-watcher-"));
 
