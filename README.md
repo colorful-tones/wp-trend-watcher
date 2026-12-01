@@ -101,6 +101,10 @@ Both templates walk you through what's needed — takes about a minute.
 
 ## Changelog
 
+### 0.17.1
+
+- Use the machine's local calendar date for new article collections and report filenames instead of UTC. Keep collection timestamps in UTC and preserve existing published report URLs.
+
 ### 0.17.0
 
 - Require Node.js 24 for local commands and GitHub Pages builds; align the doctor runtime check with this requirement.
@@ -109,10 +113,5 @@ Both templates walk you through what's needed — takes about a minute.
 ### 0.16.0
 
 - Fix weekly collect option forwarding (#79)
-
-### 0.15.1
-
-- Swap `Ink Editorial` theme's Instrument Serif with Bodoni Moda font
-- CSS adjustments for spacing and typography
 
 For older releases, see the [GitHub Releases page](https://github.com/colorful-tones/wp-trend-watcher/releases).
