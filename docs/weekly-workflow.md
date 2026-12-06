@@ -32,6 +32,8 @@ pnpm collect -- --days 7
 
 Fetches RSS feeds from all configured sources (6 by default: 4 Tier 1 + 2 Tier 2). Filters to articles published in the last 7 days, deduplicates, and writes `data/articles/YYYY-MM-DD/articles.json`.
 
+The collection date uses the machine's local calendar date. Summaries and report filenames inherit that date, even if summarization happens on a later day. The precise `collectedAt` timestamp stays in UTC. Existing collections and published reports are not renamed, so their URLs remain unchanged.
+
 - Omit `-- --days 7` to auto-calculate from the most recent report date (falls back to 7 days if no reports exist).
 - Adjust the number for a different window (`-- --days 3`, `-- --days 14`).
 
