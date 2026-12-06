@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-06",
+  "collectedAt": "2026-12-06T21:17:41.270Z",
+  "articleCount": 6,
+  "articles": [
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/04/wordpress-7-2-release-candidate-5/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress 7.2 Release Candidate 5",
+      "url": "https://make.wordpress.org/core/2026/12/04/wordpress-7-2-release-candidate-5/",
+      "publishedAt": "2026-12-04T15:51:23.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/03/call-for-wordpress-7-2-x-release-managers/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Call for WordPress 7.2.x Release Managers",
+      "url": "https://make.wordpress.org/core/2026/12/03/call-for-wordpress-7-2-x-release-managers/",
+      "publishedAt": "2026-12-03T21:45:36.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/03/testing-popular-plugins-against-new-versions-of-wordpress/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Testing popular plugins against new versions of WordPress",
+      "url": "https://make.wordpress.org/core/2026/12/03/testing-popular-plugins-against-new-versions-of-wordpress/",
+      "publishedAt": "2026-12-03T19:48:16.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/02/5-months-of-unit-test-speed-improvements/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "5 months of unit test speed improvements",
+      "url": "https://make.wordpress.org/core/2026/12/02/5-months-of-unit-test-speed-improvements/",
+      "publishedAt": "2026-12-02T20:41:53.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/04/ai-contributor-weekly-summary-25-november-2026/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "AI Contributor Weekly Summary – 25 November 2026",
+      "url": "https://make.wordpress.org/ai/2026/12/04/ai-contributor-weekly-summary-25-november-2026/",
+      "publishedAt": "2026-12-04T13:53:31.000Z"
+    },
+    {
+      "id": "gutenberg-times:https://gutenbergtimes.com/ipsum-the-7-2-dev-notes-studio-with-ssh-and-new-block-plugins-weekend-edition-380/",
+      "sourceId": "gutenberg-times",
+      "sourceName": "Gutenberg Times",
+      "title": "Ipsum, the 7.2 dev notes, Studio with SSH and new block plugins – Weekend Edition 380",
+      "url": "https://gutenbergtimes.com/ipsum-the-7-2-dev-notes-studio-with-ssh-and-new-block-plugins-weekend-edition-380/",
+      "publishedAt": "2026-12-05T11:50:32.000Z"
+    }
+  ]
+}

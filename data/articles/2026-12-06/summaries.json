@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-06",
+  "provider": "openai-compatible",
+  "model": "google/gemma-4-12b-qat",
+  "articleCount": 6,
+  "summaries": [
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/04/wordpress-7-2-release-candidate-5/",
+      "title": "WordPress 7.2 Release Candidate 5",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/04/wordpress-7-2-release-candidate-5/",
+      "summary": "WordPress 7.2 RC5 is the final release candidate stage before the scheduled December 8, 2026, release, featuring 25 updates including 4 in the Editor and 21 in Core. Key technical refinements include improvements to translation processes, update management, the new Ipsum default theme, and HTML refinements.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1050,
+      "completionTokens": 69
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/03/call-for-wordpress-7-2-x-release-managers/",
+      "title": "Call for WordPress 7.2.x Release Managers",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/03/call-for-wordpress-7-2-x-release-managers/",
+      "summary": "WordPress is seeking volunteers by December 11 to serve as release managers for the 7.2.x maintenance cycle following the December 8 major release. These managers will triage bugs, draft announcements, and manage release day activities for minor versions (e.g., 7.2.1) based on reported bug severity and priority.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 800,
+      "completionTokens": 70
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/03/testing-popular-plugins-against-new-versions-of-wordpress/",
+      "title": "Testing popular plugins against new versions of WordPress",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/03/testing-popular-plugins-against-new-versions-of-wordpress/",
+      "summary": "WordPress is introducing an automated \"Plugin Compatibility Tests\" workflow to detect fatal errors in the top 100 most popular plugins against new core versions. The system automatically installs, activates, and checks `debug.log` for fatal or parse errors on the frontend and `wp-login.php` for each plugin.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1050,
+      "completionTokens": 65
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/02/5-months-of-unit-test-speed-improvements/",
+      "title": "5 months of unit test speed improvements",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/02/5-months-of-unit-test-speed-improvements/",
+      "summary": "WordPress Core reduced PHPUnit test wall-clock time from 32 to 21 minutes and decreased reruns from 53% to 7% through matrix trimming, caching setup downloads, and implementing a single job for asset-only PRs. Key technical changes include enforcing mocked HTTP requests, publishing timing metrics to CodeVitals, and cleaning up loose `assertEquals()` calls and assertion-less tests.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1225,
+      "completionTokens": 84
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/04/ai-contributor-weekly-summary-25-november-2026/",
+      "title": "AI Contributor Weekly Summary – 25 November 2026",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/04/ai-contributor-weekly-summary-25-november-2026/",
+      "summary": "WordPress is migrating \"Abilities\" to a `core-experimental/*` namespace for WordPress 7.3 to ensure plugin compatibility, while the Secrets API release has been delayed until 7.3. The MCP Adapter will soon include a roadmap for exposing these experimental Abilities, and the AI Plugin is targeting a release before WordPress 7.2 on December 8.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1057,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "gutenberg-times:https://gutenbergtimes.com/ipsum-the-7-2-dev-notes-studio-with-ssh-and-new-block-plugins-weekend-edition-380/",
+      "title": "Ipsum, the 7.2 dev notes, Studio with SSH and new block plugins – Weekend Edition 380",
+      "sourceName": "Gutenberg Times",
+      "url": "https://gutenbergtimes.com/ipsum-the-7-2-dev-notes-studio-with-ssh-and-new-block-plugins-weekend-edition-380/",
+      "summary": "WordPress 7.2 is scheduled for release next week, and the author notes that all plugin testing should be complete by then. The update includes specific focus on Studio with SSH and new block plugins.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 702,
+      "completionTokens": 41
+    }
+  ],
+  "totalPromptTokens": 5884,
+  "totalCompletionTokens": 404
+}
