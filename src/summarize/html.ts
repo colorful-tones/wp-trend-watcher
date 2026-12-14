@@ -288,6 +288,76 @@ async function readArchiveSeries(reportsDir: string): Promise<number[]> {
   return series;
 }
 
+/** Author credit linking to the maintainer's sites, shown in every footer. */
+const FOOTER_CREDIT = `<p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>`;
+
+/**
+ * Format a YYYY-MM-DD report date for display.
+ *
+ * @param dateStr - Report date such as `2026-12-14`
+ * @returns A long US date such as `December 14, 2026`
+ */
+function formatReportDate(dateStr: string): string {
+  const [year, month, day] = dateStr.split("-").map(Number);
+  return new Date(year, month - 1, day).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+/** A neighboring report shown in the previous/next navigation. */
+interface ReportNeighbor {
+  date: string;
+  title: string;
+}
+
+/**
+ * Read a neighboring report's date and headline.
+ *
+ * @param dir - Directory containing the Markdown reports
+ * @param file - Neighbor filename such as `2026-12-06.md`
+ * @returns The neighbor's date and SEO headline (empty when it has none)
+ */
+async function readNeighbor(dir: string, file: string): Promise<ReportNeighbor> {
+  const date = dateFromFilename(file);
+  const fallbackTitle = `WordPress Trend Report — ${date}`;
+  const seo = extractReportSeoMetadata(await readFile(join(dir, file), "utf8"), {
+    title: fallbackTitle,
+    description: REPORT_SEO_DESCRIPTION,
+  });
+  return { date, title: seo.title === fallbackTitle ? "" : seo.title };
+}
+
+/**
+ * Render previous/next report navigation for a single report page.
+ *
+ * @param previous - The next-older report, if any
+ * @param next - The next-newer report, if any
+ * @returns Navigation markup, or an empty string when there are no neighbors
+ */
+function renderReportPager(
+  previous: ReportNeighbor | undefined,
+  next: ReportNeighbor | undefined,
+): string {
+  if (!previous && !next) return "";
+  const link = (neighbor: ReportNeighbor | undefined, rel: "prev" | "next"): string => {
+    if (!neighbor) return '<span aria-hidden="true"></span>';
+    const label = rel === "prev" ? "← Previous report" : "Next report →";
+    const title = neighbor.title
+      ? `\n      <span class="report-pager-title">${escapeHtml(neighbor.title)}</span>`
+      : "";
+    return `<a class="report-pager-link report-pager-${rel}" rel="${rel}" href="${neighbor.date}.html">
+      <span class="report-pager-label">${label}</span>
+      <span class="report-pager-date">${formatReportDate(neighbor.date)}</span>${title}
+    </a>`;
+  };
+  return `<nav class="report-pager" aria-label="Previous and next reports">
+    ${link(previous, "prev")}
+    ${link(next, "next")}
+  </nav>`;
+}
+
 /**
  * Generate a styled HTML report from a Markdown report file.
  *
@@ -298,6 +368,23 @@ async function readArchiveSeries(reportsDir: string): Promise<number[]> {
  * @returns Absolute path to the generated HTML file
  */
 export async function generateHtmlReport(mdPath: string): Promise<string> {
+  return writeReportHtml(mdPath, true);
+}
+
+/**
+ * Render one report's HTML, optionally refreshing the previous report's page.
+ *
+ * The previous report links forward to this one, so a newly published report
+ * rewrites its predecessor's HTML to add that "Next report" link.
+ *
+ * @param mdPath - Absolute path to the Markdown report
+ * @param refreshPrevious - Whether to also rewrite the previous report's HTML
+ * @returns Absolute path to the generated HTML file
+ */
+async function writeReportHtml(
+  mdPath: string,
+  refreshPrevious: boolean,
+): Promise<string> {
   const md = await readFile(mdPath, "utf8");
   const date = dateFromFilename(mdPath);
   const stylesheetHref = await ensureReportStylesheet(dirname(mdPath));
@@ -309,6 +396,22 @@ export async function generateHtmlReport(mdPath: string): Promise<string> {
   const hasHeadline = seo.title !== fallbackTitle;
   const bodyHtml = renderReportBody(md);
   const analyticsScript = buildAnalyticsScript();
+
+  // Neighboring reports (by date) for the previous/next navigation.
+  const reportDir = dirname(mdPath);
+  const reportFiles = (await readdir(reportDir))
+    .filter((file) => /^\d{4}-\d{2}-\d{2}\.md$/.test(file))
+    .sort();
+  const position = reportFiles.indexOf(`${date}.md`);
+  const previousFile = position > 0 ? reportFiles[position - 1] : undefined;
+  const nextFile =
+    position >= 0 && position < reportFiles.length - 1
+      ? reportFiles[position + 1]
+      : undefined;
+  const pagerHtml = renderReportPager(
+    previousFile ? await readNeighbor(reportDir, previousFile) : undefined,
+    nextFile ? await readNeighbor(reportDir, nextFile) : undefined,
+  );
 
   // Extract the h1 heading for the report hero. Only the title portion
   // (before the " — " separator) becomes a link back to the index; the
@@ -372,6 +475,7 @@ ${analyticsScript}
       <div class="report-body">
       ${bodyHtml}
       </div>
+      ${pagerHtml}
     </main>
   </div>
   <footer class="nav-footer">
@@ -379,12 +483,20 @@ ${analyticsScript}
     <a href="index.html">← Back to Reports</a>
     <span class="nav-footer-separator">·</span>
     <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
+    ${FOOTER_CREDIT}
   </footer>
 </body>
 </html>`;
 
   const outPath = join(dirname(mdPath), `${date}.html`);
   await writeFile(outPath, html, "utf8");
+
+  if (refreshPrevious && previousFile) {
+    const previousHtml = join(reportDir, previousFile.replace(/\.md$/, ".html"));
+    if (await readFile(previousHtml).then(() => true, () => false)) {
+      await writeReportHtml(join(reportDir, previousFile), false);
+    }
+  }
   return outPath;
 }
 
@@ -529,6 +641,7 @@ ${buildAnalyticsScript()}
     <a href="${depthPrefix}index.html">← Back to Reports</a>
     <span class="nav-footer-separator">·</span>
     <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
+    ${FOOTER_CREDIT}
   </footer>
 </body>
 </html>`;
@@ -618,14 +731,7 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
       } catch {
         // Older generated reports may not have a Markdown source beside them.
       }
-      // Parse YYYY-MM-DD into a Date object for locale formatting
-      const [year, month, day] = dateStr.split("-").map(Number);
-      const dateObj = new Date(year, month - 1, day);
-      const formattedDate = dateObj.toLocaleDateString("en-US", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
+      const formattedDate = formatReportDate(dateStr);
       const labelHtml =
         i === 0
           ? `\n    <span class="report-card-label">Latest report</span>`
@@ -700,6 +806,7 @@ ${renderIndexPagination(page, pageCount)}
       &nbsp;·&nbsp;
       <a href="${SITE_BASE_URL}feed.xml">Subscribe via RSS</a>
     </p>
+    ${FOOTER_CREDIT}
   </footer>
 </body>
 </html>`;

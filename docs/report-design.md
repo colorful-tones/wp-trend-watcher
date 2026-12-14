@@ -43,3 +43,7 @@ Decorative SVG traces are generated at build time by `src/summarize/pulse.ts`, w
 - The tagline "Keep the signal. Skip the noise." appears in the contents rail, the index intro and every footer. The index intro copy is first person; edit it in `generateIndexPage` in `src/summarize/html.ts`.
 
 The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, skipped when the reader prefers reduced motion).
+
+## Report navigation and footer
+
+Each report page ends with previous/next links to the neighboring dated reports (headline and date). Generating a report also rewrites its predecessor's HTML so the older page gains its "Next report" link; `pnpm regen-html` rebuilds all of them. Every footer credits the maintainer with links to damonacook.com and nomadigital.dev (`FOOTER_CREDIT` in `src/summarize/html.ts`).

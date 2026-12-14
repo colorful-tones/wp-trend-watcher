@@ -230,6 +230,36 @@ test("generateHtmlReport leads with the SEO headline when the report has one", a
   assert.ok(html.includes("The dek."));
 });
 
+test("generateHtmlReport links previous and next reports and refreshes the previous page", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "pager-test-"));
+  const write = (date: string, title: string) =>
+    writeFile(
+      join(tmpDir, `${date}.md`),
+      `<!-- SEO_TITLE: ${title} -->\n# WordPress Trend Report — ${date}\n\n## Summary\n\nText.`,
+      "utf8",
+    );
+  await write("2026-07-05", "First headline");
+  await write("2026-07-11", "Second headline");
+
+  await generateHtmlReport(join(tmpDir, "2026-07-05.md"));
+  const first = await readFile(join(tmpDir, "2026-07-05.html"), "utf8");
+  assert.ok(!first.includes('rel="prev"'), "the oldest report has no previous link");
+  assert.ok(first.includes('rel="next" href="2026-07-11.html"'));
+  assert.ok(first.includes("Second headline"));
+
+  await generateHtmlReport(join(tmpDir, "2026-07-11.md"));
+  await write("2026-07-19", "Third headline");
+  await generateHtmlReport(join(tmpDir, "2026-07-19.md"));
+  const third = await readFile(join(tmpDir, "2026-07-19.html"), "utf8");
+  assert.ok(third.includes('rel="prev" href="2026-07-11.html"'));
+  assert.ok(!third.includes('rel="next"'), "the newest report has no next link");
+
+  const second = await readFile(join(tmpDir, "2026-07-11.html"), "utf8");
+  assert.ok(second.includes('rel="next" href="2026-07-19.html"'), "the previous page gains a next link");
+  assert.ok(third.includes('href="https://damonacook.com"'));
+  assert.ok(third.includes('href="https://nomadigital.dev"'));
+});
+
 test("generateIndexPage renders report cards sorted by date descending", async () => {
   const tmpDir = await mkdtemp(join(tmpdir(), "index-test-"));
   // Create 3 HTML files with different dates
@@ -444,6 +474,7 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(!html.includes("<style>"));
   assert.ok(html.includes('class="site-masthead"'));
   assert.ok(html.includes("data-mode-toggle"));
+  assert.ok(html.includes('href="https://nomadigital.dev"'));
   assert.ok(!html.includes("data-theme"));
   assert.ok(html.includes('class="report-hero-pulse"'));
   assert.ok(html.includes('class="report-card-pulse"'));
