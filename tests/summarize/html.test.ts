@@ -1,9 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { writeFile, mkdtemp, readFile } from "node:fs/promises";
+import { writeFile, mkdtemp, mkdir, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { generateHtmlReport, generateIndexPage } from "../../src/summarize/html.js";
+import {
+  generateHtmlReport,
+  generateIndexPage,
+  generateYearInReviewPage,
+} from "../../src/summarize/html.js";
 
 test("slugify produces stable lowercase-hyphenated strings", async () => {
   // We can test slugify indirectly by creating a .md with a heading
@@ -530,4 +534,30 @@ test("generateIndexPage includes a visible Subscribe via RSS link", async () => 
   assert.ok(
     html.includes('href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml"'),
   );
+});
+
+test("generateIndexPage links the year in review page without counting it as a report", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "index-test-"));
+  await writeFile(join(tmpDir, "2026-06-21.html"), "<html></html>", "utf8");
+  const pageDir = join(tmpDir, "year-in-review", "2026");
+  await mkdir(pageDir, { recursive: true });
+  await writeFile(
+    join(pageDir, "index.md"),
+    "<!-- KICKER: Six months of reports -->\n# Test Year in Review\n\n## Scope\n\nBody.\n",
+    "utf8",
+  );
+  await generateYearInReviewPage(join(pageDir, "index.md"));
+
+  const html = await readFile(await generateIndexPage(tmpDir), "utf8");
+  assert.match(html, /<a href="year-in-review\/2026\/">Test Year in Review<\/a>/);
+  assert.match(html, /Six months of reports/);
+  assert.match(html, /<strong>1<\/strong>/);
+  assert.equal((html.match(/class="report-card"/g) ?? []).length, 1);
+});
+
+test("generateIndexPage omits the year in review notice when no page exists", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "index-test-"));
+  await writeFile(join(tmpDir, "2026-06-21.html"), "<html></html>", "utf8");
+  const html = await readFile(await generateIndexPage(tmpDir), "utf8");
+  assert.doesNotMatch(html, /report-index-notice/);
 });

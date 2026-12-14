@@ -1295,3 +1295,60 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Editorial pages (year in review): scope banner and data tables. */
+.report-body blockquote {
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  margin: 1rem 0 1.25rem;
+  padding: 0.85rem 1rem 0;
+}
+
+.report-body table {
+  border-collapse: collapse;
+  margin: 0.5rem 0 1.25rem;
+  width: 100%;
+}
+
+.report-body th,
+.report-body td {
+  border-bottom: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+}
+
+.report-body th {
+  font-size: 0.85rem;
+}
+
+/* Archive notice linking to editorial pages (year in review). */
+.report-index-notice {
+  align-items: baseline;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1rem;
+}
+
+.report-index-notice-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.report-index-notice a {
+  font-weight: 600;
+}
+
+.report-index-notice-meta {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}

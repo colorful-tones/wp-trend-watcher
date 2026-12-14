@@ -412,6 +412,156 @@ ${analyticsScript}
 }
 
 /**
+ * Read the title and scope line from an editorial page's Markdown source.
+ *
+ * @param source - Markdown source of the editorial page
+ * @returns The first `#` heading and the `<!-- KICKER: ... -->` comment, with
+ *   defaults when either is missing
+ */
+function parseEditorialMeta(source: string): { title: string; kicker: string } {
+  return {
+    title: source.match(/^#\s+(.*)$/m)?.[1] ?? "Year in Review",
+    kicker: source.match(/^<!-- KICKER:\s*(.*?)\s*-->$/m)?.[1] ?? "Editorial",
+  };
+}
+
+/**
+ * Find editorial pages published under `reports/year-in-review/<year>/`.
+ *
+ * @param reportsDir - Absolute path to the reports directory
+ * @returns Pages with a generated `index.html`, newest year first
+ */
+async function findYearInReviewPages(
+  reportsDir: string,
+): Promise<{ href: string; title: string; kicker: string }[]> {
+  const root = join(reportsDir, "year-in-review");
+  const years = (await readdir(root).catch(() => [] as string[])).sort().reverse();
+  const pages: { href: string; title: string; kicker: string }[] = [];
+  for (const year of years) {
+    try {
+      await readFile(join(root, year, "index.html"), "utf8");
+      const source = await readFile(join(root, year, "index.md"), "utf8");
+      pages.push({ href: `year-in-review/${year}/`, ...parseEditorialMeta(source) });
+    } catch {
+      continue;
+    }
+  }
+  return pages;
+}
+
+/**
+ * Render the archive notice linking to the latest year-in-review page.
+ *
+ * @param page - Latest year-in-review page, if any
+ * @returns Notice markup, or an empty string when there is no page
+ */
+function renderYearInReviewNotice(
+  page: { href: string; title: string; kicker: string } | undefined,
+): string {
+  if (!page) return "";
+  return `  <aside class="report-index-notice" aria-label="Year in review">
+    <span class="report-index-notice-label">New</span>
+    <a href="${escapeHtml(page.href)}">${escapeHtml(page.title)}</a>
+    <span class="report-index-notice-meta">${escapeHtml(page.kicker)}</span>
+  </aside>
+`;
+}
+
+/**
+ * Generate the "year in review" HTML page from its Markdown source.
+ *
+ * The source lives in a subdirectory of `reports/` (for example
+ * `reports/year-in-review/2026/index.md`) so the archive index and RSS feed,
+ * which only scan top-level dated files, never treat it as a weekly report.
+ * The page reuses the shared stylesheet, theme controls, and SEO helpers.
+ *
+ * A `<!-- KICKER: ... -->` comment in the Markdown sets the short scope line
+ * shown above the title.
+ *
+ * @param mdPath - Absolute path to `reports/year-in-review/<year>/index.md`
+ * @returns Absolute path to the generated `index.html` beside the Markdown
+ */
+export async function generateYearInReviewPage(
+  mdPath: string,
+): Promise<string> {
+  const source = await readFile(mdPath, "utf8");
+  const { title: h1, kicker } = parseEditorialMeta(source);
+  const pageDir = dirname(mdPath);
+  const reportsDir = join(pageDir, "..", "..");
+  const depthPrefix = "../../";
+  await ensureReportStylesheet(reportsDir);
+
+  const seo = extractReportSeoMetadata(source, {
+    title: "WP Trend Watcher — Year in Review",
+    description: REPORT_SEO_DESCRIPTION,
+  });
+  const bodyMd = source
+    .replace(/^<!--.*-->$/gm, "")
+    .replace(/^#\s+.*$/m, "")
+    .trim();
+  const bodyHtml = renderMarkdown(bodyMd);
+  const tocEntries = extractToc(bodyHtml);
+  const tocHtml =
+    tocEntries.length >= 2
+      ? `<nav class="toc">\n  <h2>Contents</h2>\n  <ul>\n${tocEntries
+          .map((entry) => `    <li><a href="#${entry.id}">${entry.text}</a></li>`)
+          .join("\n")}\n  </ul>\n</nav>`
+      : "";
+  const year = basename(pageDir);
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(seo.title)}</title>
+  <link rel="stylesheet" href="${depthPrefix}${REPORT_STYLESHEET_HREF}">
+  ${REPORT_THEME_FONTS}
+  ${REPORT_THEME_SCRIPT}
+${buildAnalyticsScript()}
+  ${buildSeoMeta({
+    title: seo.title,
+    description: seo.description,
+    url: `${SITE_BASE_URL}year-in-review/${year}/`,
+    type: "article",
+  })}
+</head>
+<body class="report-page">
+  <header class="report-header report-hero">
+  <div class="report-hero-copy">
+    <div class="report-kicker">${escapeHtml(kicker)}</div>
+    <h1><a href="${depthPrefix}index.html" title="Back to all reports">${escapeHtml(h1)}</a></h1>
+    <p class="report-description">${escapeHtml(seo.description)}</p>
+  </div>
+  ${REPORT_SETTINGS_BUTTON}
+</header>
+  ${REPORT_THEME_CONTROLS}
+  <div class="report-layout">
+    <aside class="report-rail">
+      <div class="report-rail-label">Scope</div>
+      <p>Six months, not a full year<br>Human-reviewed</p>
+      ${tocHtml}
+    </aside>
+    <main class="report-main">
+      <div class="report-body">
+      ${bodyHtml}
+      </div>
+    </main>
+  </div>
+  <footer class="nav-footer">
+    <a href="${depthPrefix}index.html">← Back to Reports</a>
+    <span class="nav-footer-separator">·</span>
+    <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
+  </footer>
+</body>
+</html>`;
+
+  const outPath = join(pageDir, "index.html");
+  await writeFile(outPath, html, "utf8");
+  return outPath;
+}
+
+/**
  * Return the filename for a generated report archive page.
  *
  * @param page - One-based archive page number
@@ -462,6 +612,7 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
   const stylesheetHref = await ensureReportStylesheet(reportsDir);
   const analyticsScript = buildAnalyticsScript();
   const files = await readdir(reportsDir);
+  const yearInReview = (await findYearInReviewPages(reportsDir))[0];
   const htmlFiles = files
     .filter((f) => f.endsWith(".html") && f !== "index.html" && !/^page-\d+\.html$/.test(f))
     .sort()
@@ -550,7 +701,7 @@ ${analyticsScript}
     ${REPORT_SETTINGS_BUTTON}
   </header>
   ${REPORT_THEME_CONTROLS}
-  <section class="report-index-archive" aria-labelledby="recent-reports-title">
+${page === 1 ? renderYearInReviewNotice(yearInReview) : ""}  <section class="report-index-archive" aria-labelledby="recent-reports-title">
     <div class="report-index-heading">
       <h2 id="recent-reports-title">Recent reports</h2>
       <span class="meta">${reportLabel}</span>

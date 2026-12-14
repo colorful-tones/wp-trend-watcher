@@ -7,10 +7,14 @@
  *
  * Usage: `pnpm regen-html`
  */
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { loadEnvFile } from "../env.js";
-import { generateHtmlReport, generateIndexPage } from "../summarize/html.js";
+import {
+  generateHtmlReport,
+  generateIndexPage,
+  generateYearInReviewPage,
+} from "../summarize/html.js";
 import { generateRssFeed } from "../summarize/rss.js";
 
 loadEnvFile();
@@ -22,6 +26,16 @@ const mdFiles = (await readdir(reportsDir)).filter(
 for (const file of mdFiles.sort()) {
   const outPath = await generateHtmlReport(join(reportsDir, file));
   console.log(`  regenerated: ${outPath}`);
+}
+
+// Editorial pages live in reports/year-in-review/<year>/index.md, outside the
+// top-level scan above so they never count as weekly reports.
+const yearRoot = join(reportsDir, "year-in-review");
+for (const year of await readdir(yearRoot).catch(() => [] as string[])) {
+  const mdPath = join(yearRoot, year, "index.md");
+  if (await stat(mdPath).then((s) => s.isFile(), () => false)) {
+    console.log(`  regenerated: ${await generateYearInReviewPage(mdPath)}`);
+  }
 }
 await generateIndexPage(reportsDir);
 console.log("  regenerated: reports/index.html");
