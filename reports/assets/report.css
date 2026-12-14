@@ -69,7 +69,7 @@
   --accent-text: light-dark(#5c7000, #b4d900);
   --mark: light-dark(#242238, #b4d900);
   --violet-block: #4f3fd0;
-  --ring: light-dark(rgb(107 92 231 / 0.45), rgb(107 92 231 / 0.7));
+  --ring: light-dark(rgb(107 92 231 / 0.14), rgb(107 92 231 / 0.3));
   --dots: light-dark(rgb(36 34 56 / 0.2), rgb(244 241 232 / 0.2));
 
   --font-sans: "TikTok Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -384,14 +384,9 @@ pre code {
   text-wrap: balance;
 }
 
-/* Highlighter swipe: lime block, ink text in both modes. */
-.hero-mark {
-  background: var(--lime);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  color: var(--ink);
-  padding: 0 0.12em;
-  white-space: nowrap;
+.report-page .report-hero h1 {
+  font-size: clamp(2rem, 4.8vw, 3.5rem);
+  line-height: 1.04;
 }
 
 .report-hero h1 a {
@@ -977,6 +972,23 @@ pre code {
   .mode-toggle {
     padding: 0;
     width: 2.5rem;
+  }
+}
+
+/* The hero pulse sweeps in left to right, like a monitor trace. */
+@keyframes pulse-sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .report-hero-pulse .pulse {
+    animation: pulse-sweep 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
   }
 }
 
