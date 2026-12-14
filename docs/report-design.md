@@ -36,8 +36,10 @@ Decorative SVG traces are generated at build time by `src/summarize/pulse.ts`, w
 
 ## Personality
 
-- Hero titles are weight 800 with one phrase on a lime highlighter block (ink text in both modes, so it keeps contrast).
+- Hero titles are weight 800. Reports with their own SEO title lead with that headline (the masthead links back to the archive); older reports keep the generic linked title.
 - Sections are numbered in Lilex, in the contents rail and on each section rule.
-- Violet lens rings from the social image sit behind heroes; light mode has a very light paper grain (transparent in dark).
+- Violet lens rings from the social image sit faintly behind heroes; light mode has a very light paper grain (transparent in dark).
 - Color blocks mark the moments that matter: the latest report, the year-in-review scope banner (lime), and the archive's year-in-review notice (violet).
 - The tagline "Keep the signal. Skip the noise." appears in the contents rail, the index intro and every footer. The index intro copy is first person; edit it in `generateIndexPage` in `src/summarize/html.ts`.
+
+The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, skipped when the reader prefers reduced motion).

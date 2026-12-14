@@ -205,15 +205,29 @@ test("generateHtmlReport links only the title portion of the h1, leaving the dat
   // Only "WordPress Trend Report" is inside the anchor.
   assert.ok(
     html.includes(
-      '<h1 id="wordpress-trend-report-2026-07-05"><a href="index.html" title="Back to all reports">WordPress <mark class="hero-mark">Trend Report</mark></a> — 2026-07-05</h1>',
+      '<h1 id="wordpress-trend-report-2026-07-05"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-07-05</h1>',
     ),
     "h1 should link only the title, not the date",
   );
   // The date must not be inside the anchor (anchor closes before it).
   assert.ok(
-    !html.includes('Trend Report</mark> — 2026-07-05</a>'),
+    !html.includes('<a href="index.html" title="Back to all reports">WordPress Trend Report — 2026-07-05</a>'),
     "date should remain outside the link",
   );
+});
+
+test("generateHtmlReport leads with the SEO headline when the report has one", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "html-test-"));
+  const mdPath = join(tmpDir, "2026-07-05.md");
+  await writeFile(
+    mdPath,
+    "<!-- SEO_TITLE: A Real Headline -->\n<!-- SEO_DESCRIPTION: The dek. -->\n# WordPress Trend Report — 2026-07-05\n\n## Summary\n\nText.",
+    "utf8",
+  );
+  const html = await readFile(await generateHtmlReport(mdPath), "utf8");
+
+  assert.ok(html.includes('<h1 id="wordpress-trend-report-2026-07-05">A Real Headline</h1>'));
+  assert.ok(html.includes("The dek."));
 });
 
 test("generateIndexPage renders report cards sorted by date descending", async () => {
