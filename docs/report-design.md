@@ -1,0 +1,31 @@
+# Report Design
+
+Generated reports, the archive index, and editorial pages share one stylesheet, `src/summarize/report.css`. `pnpm summarize`, `pnpm index-page`, and `pnpm regen-html` copy it to `reports/assets/report.css`.
+
+## Light and dark
+
+There is one theme with two modes. The page follows the system color scheme. The masthead toggle switches mode and stores only that explicit choice (`light` or `dark`) in `localStorage` under `wp-trend-watcher-mode`. A small inline script in `<head>` applies it before first paint. Without JavaScript the page still follows the system setting.
+
+Every color is declared once with `light-dark()` in the `:root` token block, so there is no second set of dark overrides to keep in sync.
+
+## Brand and tokens
+
+The palette comes from the social image: ink `#242238`, cream `#F4F1E8`, lime `#B4D900`, violet `#6B5CE7`. Raw lime and violet do not meet text contrast, so text uses derived tints:
+
+| Role | Light | Dark |
+| --- | --- | --- |
+| Page | cream `#F4F1E8` | ink `#242238` |
+| Text | ink | cream |
+| Muted text | `#5B5873` | `#B9B5C8` |
+| Links | `#4F3FD0` | `#A99FFF` |
+| Kicker and accent text | `#5C7000` | lime |
+
+Lime is otherwise used as a fill with ink text on top (labels, active markers), never as body text on cream.
+
+## Type
+
+TikTok Sans (text and display) and Lilex (kickers, dates, code) are self-hosted as WOFF2 from `assets/fonts/` with their OFL licenses; the generator copies them next to the stylesheet, so pages make no third-party font requests. See `assets/fonts/README.md` for sources.
+
+## Logo
+
+The mark is a lime pulse line drawn as a W. Source files are in `assets/logo/`; the favicon is copied to `reports/assets/favicon.svg`, and the masthead draws the mark inline so it can change color with the mode.

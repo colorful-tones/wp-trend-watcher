@@ -340,7 +340,10 @@ test("generateIndexPage skips index.html itself", async () => {
   assert.equal(cardCount, 2, "index.html should not be counted as a report card");
 
   // Also verify no card links to index.html
-  assert.ok(!html.includes('href="index.html"'), "no card should link to index.html");
+  assert.ok(
+    !html.includes('<a href="index.html" class="report-card">'),
+    "no card should link to index.html",
+  );
 });
 
 test("generateHtmlReport includes back-to-index footer link", { concurrency: false }, async () => {
@@ -401,23 +404,17 @@ test("generateHtmlReport links a shared external stylesheet", { concurrency: fal
   assert.ok(html.includes('<link rel="stylesheet" href="assets/report.css">'));
   assert.ok(html.includes('<body class="report-page">'));
   assert.ok(!html.includes("<style>"));
-  assert.ok(html.includes('data-theme-control="theme"'));
-  assert.ok(html.includes('data-theme-control="mode"'));
-  assert.ok(html.includes("data-theme-settings-open"));
-  assert.ok(html.includes('aria-label="Open report settings"'));
-  assert.ok(html.includes('class="settings-icon" aria-hidden="true"'));
-  assert.ok(html.includes('<span class="settings-label sr-only">Display</span>'));
-  assert.ok(html.includes('<dialog class="theme-settings-dialog"'));
-  assert.ok(html.includes("wp-trend-watcher-theme"));
+  assert.ok(html.includes('class="site-masthead"'));
+  assert.ok(html.includes("data-mode-toggle"));
+  assert.ok(html.includes("wp-trend-watcher-mode"));
+  assert.ok(html.includes('<link rel="icon" href="assets/favicon.svg"'));
+  assert.ok(!html.includes("data-theme"));
+  assert.ok(!html.includes("<dialog"));
+  assert.ok(!html.includes("fonts.googleapis.com"));
   assert.ok(css.includes(".report-header"));
-  assert.ok(css.includes('[data-theme="civic-brutalist"]'));
-  assert.ok(css.includes('[data-theme="ink-editorial"]'));
-  assert.ok(css.includes('[data-theme="neon-observatory"]'));
-  assert.ok(css.includes('--font-display: "Bricolage Grotesque"'));
-  assert.ok(css.includes("background-repeat: no-repeat"));
-  assert.ok(css.includes("position: fixed"));
-  assert.ok(css.includes("width: min(28rem, calc(100vw - 2rem))"));
-  assert.ok(css.includes("padding-inline: 0.25rem"));
+  assert.ok(css.includes("light-dark("));
+  assert.ok(css.includes('--font-sans: "TikTok Sans"'));
+  assert.ok(!css.includes("data-theme"));
 });
 
 test("generateIndexPage links a shared external stylesheet", async () => {
@@ -431,45 +428,36 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('<link rel="stylesheet" href="assets/report.css">'));
   assert.ok(html.includes('<body class="report-index">'));
   assert.ok(!html.includes("<style>"));
-  assert.ok(html.includes('data-theme-control="theme"'));
-  assert.ok(html.includes('data-theme-control="mode"'));
-  assert.ok(html.includes("data-theme-settings-open"));
-  assert.ok(html.includes('aria-label="Open report settings"'));
-  assert.ok(html.includes('class="settings-icon" aria-hidden="true"'));
-  assert.ok(html.includes('<span class="settings-label sr-only">Display</span>'));
-  assert.ok(html.includes('<dialog class="theme-settings-dialog"'));
-  assert.ok(css.includes(".report-index h1"));
-  assert.ok(css.includes("max-width: 960px"));
-  assert.ok(css.includes("grid-template-columns: repeat(3"));
+  assert.ok(html.includes('class="site-masthead"'));
+  assert.ok(html.includes("data-mode-toggle"));
+  assert.ok(!html.includes("data-theme"));
+  assert.ok(css.includes(".report-index-hero"));
+  assert.ok(css.includes("auto-fill"));
 });
 
-test("ensureReportStylesheet copies the Radio Canada font into assets/", async () => {
+test("ensureReportStylesheet copies the brand fonts, licenses and favicon into assets/", async () => {
   const tmpDir = await mkdtemp(join(tmpdir(), "font-test-"));
   await writeFile(join(tmpDir, "2026-06-21.html"), "<html></html>", "utf8");
 
   await generateIndexPage(tmpDir);
 
-  const src = await readFile(
-    join(process.cwd(), "assets/fonts/RadioCanada-VariableFont_wdth,wght.woff2"),
-  );
-  const copied = await readFile(
-    join(tmpDir, "assets/RadioCanada-VariableFont_wdth,wght.woff2"),
-  );
-  assert.equal(copied.byteLength, src.byteLength, "font should be copied verbatim");
-
   const css = await readFile(join(tmpDir, "assets", "report.css"), "utf8");
-  assert.ok(
-    css.includes('@font-face'),
-    "stylesheet should declare the Radio Canada @font-face rule",
-  );
-  assert.ok(
-    css.includes('font-family: "Radio Canada"'),
-    "stylesheet should register the Radio Canada family",
-  );
-  assert.ok(
-    css.includes("RadioCanada-VariableFont_wdth,wght.woff2"),
-    "stylesheet should reference the copied font file",
-  );
+  const files = [
+    "tiktok-sans-latin-opsz-normal.woff2",
+    "tiktok-sans-latin-ext-opsz-normal.woff2",
+    "lilex-latin-wght-normal.woff2",
+    "lilex-latin-ext-wght-normal.woff2",
+  ];
+  for (const file of files) {
+    const copied = await readFile(join(tmpDir, "assets", file));
+    assert.ok(copied.byteLength > 0, `${file} should be copied`);
+    assert.ok(css.includes(file), `stylesheet should reference ${file}`);
+  }
+  assert.ok(css.includes('font-family: "TikTok Sans"'));
+  assert.ok(css.includes('font-family: "Lilex"'));
+  await readFile(join(tmpDir, "assets", "tiktok-sans-OFL.txt"));
+  await readFile(join(tmpDir, "assets", "lilex-OFL.txt"));
+  await readFile(join(tmpDir, "assets", "favicon.svg"));
 });
 
 test("ensureReportStylesheet copies the OG image and emits SEO meta", async () => {
