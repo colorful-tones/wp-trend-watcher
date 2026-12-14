@@ -73,7 +73,8 @@
   --font-sans: "TikTok Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Lilex", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  --radius: 12px;
+  --radius: 3px;
+  --spike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14' fill='none'%3E%3Cpath d='M0 13H12L18 2L25 13L31 7L35 13H56' stroke='%23000' stroke-width='2' stroke-miterlimit='3'/%3E%3C/svg%3E");
   --measure: 42.5rem;
   --gutter: clamp(1rem, 4vw, 3rem);
 }
@@ -164,7 +165,7 @@ pre {
 code {
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 2px;
   font-size: 0.82em;
   padding: 0.1em 0.4em;
 }
@@ -235,7 +236,7 @@ pre code {
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--rule-strong);
-  border-radius: 999px;
+  border-radius: var(--radius);
   color: var(--text);
   cursor: pointer;
   display: inline-flex;
@@ -280,8 +281,7 @@ pre code {
 
 .report-hero {
   align-items: flex-end;
-  border-bottom: 1px solid var(--rule);
-  padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  padding: clamp(2.5rem, 7vw, 5rem) 0 calc(clamp(1.5rem, 4vw, 2.5rem) + 4.5rem);
   position: relative;
 }
 
@@ -323,10 +323,27 @@ pre code {
 
 .report-kicker::before {
   background: var(--lime);
-  border-radius: 50%;
   content: "";
-  height: 0.55rem;
-  width: 0.55rem;
+  height: 3px;
+  width: 1.75rem;
+}
+
+/* Pulse trace closing the hero; its baseline is the hero's bottom rule. */
+.report-hero-pulse {
+  bottom: 0;
+  color: var(--accent-text);
+  height: 4.5rem;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  right: 0;
+}
+
+.report-hero-pulse .pulse,
+.report-card-pulse .pulse {
+  display: block;
+  height: 100%;
+  width: 100%;
 }
 
 .report-hero h1 {
@@ -435,6 +452,7 @@ pre code {
 
 .report-body > h2 {
   border-top: 1px solid var(--rule-strong);
+  position: relative;
   font-size: clamp(1.7rem, 3.4vw, 2.2rem);
   letter-spacing: -0.02em;
   line-height: 1.12;
@@ -444,6 +462,19 @@ pre code {
 
 .report-body > h2:not(:first-child) {
   margin-top: 3.75rem;
+}
+
+/* A single signal spike sitting on each section rule. */
+.report-body > h2::before {
+  background: var(--accent-text);
+  content: "";
+  height: 14px;
+  left: 0;
+  -webkit-mask: var(--spike) no-repeat 0 0 / 100% 100%;
+  mask: var(--spike) no-repeat 0 0 / 100% 100%;
+  position: absolute;
+  top: -14px;
+  width: 56px;
 }
 
 .report-body > h3,
@@ -575,7 +606,7 @@ pre code {
 
 .report-index-notice-label {
   background: var(--lime);
-  border-radius: 4px;
+  border-radius: 2px;
   color: var(--ink);
   font-family: var(--font-mono);
   font-size: 0.7rem;
@@ -612,28 +643,30 @@ pre code {
 }
 
 .report-card-grid {
-  display: grid;
-  gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+  border-bottom: 1px solid var(--rule-strong);
+  display: block;
 }
 
+/* Field-log rows: date, title and summary, and the week's pulse. */
 .report-card {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
+  align-items: start;
+  border-top: 1px solid var(--rule-strong);
   color: inherit;
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  padding: 1.35rem;
+  column-gap: 2rem;
+  display: grid;
+  grid-template-areas:
+    "date title pulse"
+    "label desc pulse";
+  grid-template-columns: 11.5rem minmax(0, 1fr) 11rem;
+  padding: 1.5rem 0.75rem;
+  position: relative;
+  row-gap: 0.5rem;
   text-decoration: none;
-  transition: border-color 0.15s, transform 0.15s;
 }
 
 .report-card:hover {
-  border-color: var(--link);
+  background: color-mix(in srgb, var(--text) 5%, transparent);
   text-decoration: none;
-  transform: translateY(-2px);
 }
 
 .report-card:hover .report-card-title,
@@ -646,41 +679,90 @@ pre code {
 .report-card-date {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  grid-area: date;
+  letter-spacing: 0.08em;
+  padding-top: 0.45rem;
   text-transform: uppercase;
 }
 
 .report-card-title {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  grid-area: title;
   letter-spacing: -0.015em;
-  line-height: 1.18;
+  line-height: 1.15;
 }
 
 .report-card-description {
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   color: var(--muted);
   display: -webkit-box;
   font-size: 0.95rem;
+  grid-area: desc;
   line-height: 1.5;
+  max-width: 40rem;
   overflow: hidden;
 }
 
+.report-card-pulse {
+  align-self: center;
+  color: var(--muted);
+  grid-area: pulse;
+  height: 3rem;
+}
+
+.report-card:hover .report-card-pulse {
+  color: var(--accent-text);
+}
+
 .report-card-label {
-  align-self: flex-start;
-  background: var(--lime);
-  border-radius: 4px;
-  color: var(--ink);
+  background: var(--ink);
+  border-radius: 2px;
+  color: var(--lime);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
+  grid-area: label;
+  justify-self: start;
   letter-spacing: 0.1em;
-  margin-top: auto;
-  padding: 0.1rem 0.5rem;
+  padding: 0.15rem 0.5rem;
   text-transform: uppercase;
+}
+
+/* The latest report is the one loud entry: a lime panel. */
+.report-card:has(.report-card-label) {
+  background: var(--lime);
+  border-top: 0;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  padding: 2rem 1.5rem;
+}
+
+.report-card:has(.report-card-label):hover {
+  background: color-mix(in srgb, var(--lime) 88%, white);
+}
+
+.report-card:has(.report-card-label) .report-card-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.report-card:has(.report-card-label) .report-card-date,
+.report-card:has(.report-card-label) .report-card-description,
+.report-card:has(.report-card-label) .report-card-pulse {
+  color: var(--ink);
+}
+
+.report-card:has(.report-card-label) .report-card-description {
+  font-size: 1.05rem;
+}
+
+.report-card:has(.report-card-label) .report-card-pulse {
+  height: 4rem;
 }
 
 .report-pagination {
@@ -772,6 +854,30 @@ pre code {
     display: block;
   }
 
+  .report-card {
+    grid-template-areas:
+      "date"
+      "title"
+      "desc"
+      "pulse"
+      "label";
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+
+  .report-card:has(.report-card-label) {
+    padding-inline: 1.25rem;
+  }
+
+  .report-card-pulse {
+    max-width: 12rem;
+    width: 100%;
+  }
+
+  .report-card-date {
+    padding-top: 0;
+  }
+
   .report-index-heading .meta {
     display: block;
     margin-top: 0.5rem;
@@ -790,13 +896,5 @@ pre code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .report-card {
-    transition: none;
-  }
-
-  .report-card:hover {
-    transform: none;
   }
 }
