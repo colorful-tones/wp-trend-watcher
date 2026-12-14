@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-14",
+  "collectedAt": "2026-12-14T20:00:33.226Z",
+  "articleCount": 26,
+  "articles": [
+    {
+      "id": "wordpress-developer-blog:https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/",
+      "sourceId": "wordpress-developer-blog",
+      "sourceName": "WordPress Developer Blog",
+      "title": "What’s new for developers? (December 2026)",
+      "url": "https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/",
+      "publishedAt": "2026-12-11T21:50:03.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Maintaining a healthy contributor-maintainer relationship",
+      "url": "https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/",
+      "publishedAt": "2026-12-14T19:39:19.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/14/2027-majors/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Proposal: 2027 Major Release Schedule",
+      "url": "https://make.wordpress.org/core/2026/12/14/2027-majors/",
+      "publishedAt": "2026-12-14T19:11:34.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Proposal: Release channels for WordPress",
+      "url": "https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/",
+      "publishedAt": "2026-12-14T17:24:19.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Proposal: A Suggestion Mode Experiment",
+      "url": "https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/",
+      "publishedAt": "2026-12-10T16:28:26.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "What’s new in Gutenberg 24.6? (9 December)",
+      "url": "https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/",
+      "publishedAt": "2026-12-10T14:33:25.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "X-post: Introducing the WordPress Abilities Composer Package",
+      "url": "https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/",
+      "publishedAt": "2026-12-09T23:15:50.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "If an unregistered Shortcode falls in a forest, does it even exist?",
+      "url": "https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/",
+      "publishedAt": "2026-12-09T21:50:54.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Dev Chat Agenda – December 9, 2026",
+      "url": "https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/",
+      "publishedAt": "2026-12-09T02:18:02.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress Contributor Toolkit 2.1: Step through Core with Xdebug",
+      "url": "https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/",
+      "publishedAt": "2026-12-08T21:05:45.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Accessibility Improvements in WordPress 7.2",
+      "url": "https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/",
+      "publishedAt": "2026-12-08T18:52:40.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress 7.2 Release Day Process",
+      "url": "https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/",
+      "publishedAt": "2026-12-07T18:02:45.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress 7.2 Release Candidate 6",
+      "url": "https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/",
+      "publishedAt": "2026-12-07T15:55:33.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Roster of design tools per block (WordPress 7.2 edition)",
+      "url": "https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/",
+      "publishedAt": "2026-12-07T14:55:07.000Z"
+    },
+    {
+      "id": "wordpress-org-news:https://wordpress.org/news/2026/12/vince/",
+      "sourceId": "wordpress-org-news",
+      "sourceName": "WordPress.org News",
+      "title": "WordPress 7.2 “Vince”",
+      "url": "https://wordpress.org/news/2026/12/vince/",
+      "publishedAt": "2026-12-08T16:03:52.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "X-post: Proposal: 2027 Major Release Schedule",
+      "url": "https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/",
+      "publishedAt": "2026-12-14T19:12:30.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "AI Contributor Weekly Summary – 9 December 2026",
+      "url": "https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/",
+      "publishedAt": "2026-12-11T16:47:32.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "AI Contributor Weekly Summary – 2 December 2026",
+      "url": "https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/",
+      "publishedAt": "2026-12-11T16:47:00.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "Introducing the WordPress Abilities Composer Package",
+      "url": "https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/",
+      "publishedAt": "2026-12-09T23:06:44.000Z"
+    },
+    {
+      "id": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/",
+      "sourceId": "wordpress-org-ai",
+      "sourceName": "WordPress.org AI",
+      "title": "What’s new in AI 1.6.0 (07 DECEMBER 2026)?",
+      "url": "https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/",
+      "publishedAt": "2026-12-08T02:05:58.000Z"
+    },
+    {
+      "id": "acf-releases:https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "sourceId": "acf-releases",
+      "sourceName": "ACF Releases",
+      "title": "ACF 6.8.13 Security Release",
+      "url": "https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "publishedAt": "2026-12-09T20:19:50.000Z"
+    },
+    {
+      "id": "acf-blog:https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "sourceId": "acf-blog",
+      "sourceName": "ACF Blog",
+      "title": "ACF 6.8.13 Security Release",
+      "url": "https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "publishedAt": "2026-12-09T20:19:50.000Z"
+    },
+    {
+      "id": "acf-blog:https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "sourceId": "acf-blog",
+      "sourceName": "ACF Blog",
+      "title": "ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead",
+      "url": "https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "publishedAt": "2026-12-07T21:32:43.000Z"
+    },
+    {
+      "id": "gutenberg-times:https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/",
+      "sourceId": "gutenberg-times",
+      "sourceName": "Gutenberg Times",
+      "title": "Release week: WordPress 7.2 “Vince”, WP-CLI 3.0, AI Experiments 1.6, Gutenberg 24.6 – Weekend Edition 381",
+      "url": "https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/",
+      "publishedAt": "2026-12-12T16:21:22.000Z"
+    },
+    {
+      "id": "gutenberg-times:https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/",
+      "sourceId": "gutenberg-times",
+      "sourceName": "Gutenberg Times",
+      "title": "Design tools table WordPress 7.2 (v2)",
+      "url": "https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/",
+      "publishedAt": "2026-12-07T14:58:38.000Z"
+    },
+    {
+      "id": "acf-chat-fridays:https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "sourceId": "acf-chat-fridays",
+      "sourceName": "ACF Chat Fridays",
+      "title": "ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead",
+      "url": "https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "publishedAt": "2026-12-07T21:32:43.000Z"
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordPress 7.2 Launch and 2027 Release Roadmap Overview</title>
+  <link rel="stylesheet" href="assets/report.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Bodoni+Moda:wght@400&display=swap&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>
+(function () {
+  var root = document.documentElement;
+  var themeKey = "wp-trend-watcher-theme";
+  var modeKey = "wp-trend-watcher-mode";
+  var themes = ["civic-brutalist", "ink-editorial", "neon-observatory"];
+  var modes = ["system", "light", "dark"];
+
+  function read(key, allowed, fallback) {
+    try {
+      var value = window.localStorage.getItem(key);
+      return allowed.indexOf(value) >= 0 ? value : fallback;
+    } catch (_error) {
+      return fallback;
+    }
+  }
+
+  function persist(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_error) {
+      // Continue without persistence when storage is unavailable.
+    }
+  }
+
+  function apply(theme, mode, save) {
+    root.dataset.theme = theme;
+    root.dataset.mode = mode;
+    if (save) {
+      persist(themeKey, theme);
+      persist(modeKey, mode);
+    }
+    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
+      control.value = theme;
+    });
+    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
+      control.value = mode;
+    });
+  }
+
+  apply(
+    read(themeKey, themes, "civic-brutalist"),
+    read(modeKey, modes, "system"),
+    false,
+  );
+
+  var controlsBound = false;
+  function bindControls() {
+    if (controlsBound) return;
+    controlsBound = true;
+    var settingsDialog = document.getElementById("report-settings");
+    document.querySelectorAll("[data-theme-settings-open]").forEach(function (control) {
+      control.addEventListener("click", function () {
+        if (settingsDialog && typeof settingsDialog.showModal === "function") {
+          settingsDialog.showModal();
+        } else if (settingsDialog) {
+          settingsDialog.setAttribute("open", "");
+        }
+      });
+    });
+    function closeDialog() {
+      if (!settingsDialog) return;
+      if (typeof settingsDialog.close === "function") {
+        settingsDialog.close();
+      } else {
+        settingsDialog.removeAttribute("open");
+      }
+    }
+    document.querySelectorAll("[data-theme-settings-close]").forEach(function (control) {
+      control.addEventListener("click", closeDialog);
+    });
+    if (settingsDialog) {
+      settingsDialog.addEventListener("click", function (event) {
+        if (event.target === settingsDialog) {
+          closeDialog();
+        }
+      });
+    }
+    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
+      control.addEventListener("change", function (event) {
+        apply(event.target.value, root.dataset.mode || "system", true);
+      });
+    });
+    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
+      control.addEventListener("change", function (event) {
+        apply(root.dataset.theme || "civic-brutalist", event.target.value, true);
+      });
+    });
+    apply(root.dataset.theme || "civic-brutalist", root.dataset.mode || "system", false);
+  }
+
+  document.addEventListener("DOMContentLoaded", bindControls);
+  window.addEventListener("load", bindControls);
+  if (document.readyState !== "loading") bindControls();
+})();
+</script>
+
+  <meta name="description" content="WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.">
+  <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WP Trend Watcher">
+  <meta property="og:title" content="WordPress 7.2 Launch and 2027 Release Roadmap Overview">
+  <meta property="og:description" content="WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.">
+  <meta property="og:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+  <meta property="og:url" content="https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress 7.2 Launch and 2027 Release Roadmap Overview">
+  <meta name="twitter:description" content="WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.">
+  <meta name="twitter:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+</head>
+<body class="report-page">
+  <header class="report-header report-hero">
+  <div class="report-hero-copy">
+    <div class="report-kicker">Weekly field notes · 2026-12-14</div>
+    <h1 id="wordpress-trend-report-2026-12-14"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-12-14</h1>
+    <p class="report-description">WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.</p>
+  </div>
+  <button
+  class="settings-button"
+  type="button"
+  data-theme-settings-open
+  aria-haspopup="dialog"
+  aria-controls="report-settings"
+  aria-label="Open report settings"
+  title="Open report settings"
+>
+  <span class="settings-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h7M15 7h5M4 17h3M11 17h9M11 4v6M7 14v6"/></svg>
+  </span>
+  <span class="settings-label sr-only">Display</span>
+  <span class="sr-only">Settings</span>
+</button>
+</header>
+  <dialog class="theme-settings-dialog" id="report-settings" aria-labelledby="report-settings-title">
+  <div>
+    <div class="theme-settings-header">
+      <h2 id="report-settings-title">Report settings</h2>
+      <button class="theme-settings-close" type="button" data-theme-settings-close aria-label="Close report settings">×</button>
+    </div>
+    <div class="theme-controls" aria-label="Report display settings">
+      <label>
+        <span>Style</span>
+        <select data-theme-control="theme" aria-label="Report visual style">
+          <option value="civic-brutalist">Civic Brutalist</option>
+          <option value="ink-editorial">Ink Editorial</option>
+          <option value="neon-observatory">Neon Observatory</option>
+        </select>
+      </label>
+      <label>
+        <span>Mode</span>
+        <select data-theme-control="mode" aria-label="Report color mode">
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </div>
+    <div class="theme-settings-actions">
+      <button type="button" data-theme-settings-close>Done</button>
+    </div>
+  </div>
+</dialog>
+  <div class="report-layout">
+    <aside class="report-rail">
+      <div class="report-rail-label">This issue</div>
+      <p>2026-12-14<br>Human-reviewed report</p>
+      <nav class="toc">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#weekly-summary">Weekly Summary</a></li>
+    <li><a href="#since-last-report">Since Last Report</a></li>
+    <li><a href="#what-i-m-watching">What I'm Watching</a></li>
+    <li><a href="#source-articles">Source Articles</a></li>
+    <li><a href="#build-notes">Build Notes</a></li>
+  </ul>
+</nav>
+    </aside>
+    <main class="report-main">
+      <div class="report-body">
+      <h2 id="weekly-summary">Weekly Summary</h2>
+<details class="article-inventory" id="article-inventory">
+  <summary>Article Inventory <span class="article-inventory-count">(26 articles)</span></summary>
+<ol>
+<li><a href="https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/">What’s new for developers? (December 2026)</a> (WordPress Developer Blog) — WordPress 7.2 introduces the Entity Fields and Entity Actions APIs, PHP 8.6 support, and state-aware block styling, while bundling Gutenberg versions 23.7 through 24.3.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/">Maintaining a healthy contributor-maintainer relationship</a> (Make Core) — The Gutenberg project is facing a surge in pull requests driven by agentic AI, creating a high volume of code that risks burning out experienced maintainers who must still perform human reviews.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/14/2027-majors/">Proposal: 2027 Major Release Schedule</a> (Make Core) — The proposed 2027 schedule maintains a cadence of three major releases (7.3, 7.4, and 7.5) on April 20, July 27, and November 16, respectively.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/">Proposal: Release channels for WordPress</a> (Make Core) — This proposal introduces a Chrome-inspired release channel system (Stable, Preview, Dev, and Canary) to allow site owners to opt into predictable, automated updates of near-final features.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/">Proposal: A Suggestion Mode Experiment</a> (Make Core) — The proposal introduces a &quot;Suggestion Mode&quot; for the Gutenberg editor that allows reviewers and AI agents to propose specific text and block edits that authors can accept or reject, similar to &quot;tracked changes&quot; in Word.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/">What’s new in Gutenberg 24.6? (9 December)</a> (Make Core) — Gutenberg 24.6 introduces a new Transform panel for Group, Heading, and Video blocks, allowing for rotation, scaling, and X/Y offsets without affecting surrounding layouts.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/">X-post: Introducing the WordPress Abilities Composer Package</a> (Make Core) — The <code>wordpress/abilities</code> Composer package provides a canonical PHP library of self-describing, permission-checked abilities for core entities like posts, media, and users.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/">If an unregistered Shortcode falls in a forest, does it even exist?</a> (Make Core) — The proposal suggests changing how WordPress parses shortcodes by identifying all &quot;shortcode candidates&quot; based on syntax (e.g., <code>[...]</code>) first, rather than only matching against the set of currently registered shortcodes.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/">Dev Chat Agenda – December 9, 2026</a> (Make Core) — The December 9, 2026, Dev Chat covers the release of WordPress 7.2, including accessibility improvements, a block design tool roster, and the release of Contributor Toolkit 2.1 for Xdebug integration.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/">WordPress Contributor Toolkit 2.1: Step through Core with Xdebug</a> (Make Core) — WordPress Contributor Toolkit v2.1.0 introduces a one-click Xdebug configuration that allows developers to step through Core or Gutenberg PHP code line-by-line without manual <code>php.ini</code> editing.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/">Accessibility Improvements in WordPress 7.2</a> (Make Core) — WordPress 7.2 introduces 48 accessibility enhancements and bug fixes across the core, including improvements to the media modal, focus states, and Windows High Contrast mode.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/">WordPress 7.2 Release Day Process</a> (Make Core) — WordPress 7.2 will be released on December 8, 2026, following an extended code freeze starting December 7, 2026, at 16:00 UTC.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/">WordPress 7.2 Release Candidate 6</a> (Make Core) — WordPress 7.2 RC6 is available for testing ahead of the scheduled final release on December 8, 2026.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/">Roster of design tools per block (WordPress 7.2 edition)</a> (Make Core) — This article provides a comprehensive lookup table of design features—including typography, color, dimensions, and layout—supported by various core WordPress blocks as of version 7.2.</li>
+<li><a href="https://wordpress.org/news/2026/12/vince/">WordPress 7.2 “Vince”</a> (WordPress.org News) — WordPress 7.2 introduces &quot;Ipsum&quot; as the new default theme, which focuses on a minimal design and flexible patterns.</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/">X-post: Proposal: 2027 Major Release Schedule</a> (WordPress.org AI) — The proposed 2027 schedule targets three major releases (7.3, 7.4, and 7.5) to maintain a consistent development cadence and avoid major holiday conflicts.</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/">AI Contributor Weekly Summary – 9 December 2026</a> (WordPress.org AI) — The group discussed managing the influx of AI-assisted pull requests by prioritizing clear backlogs, repository summaries, and AI-readable contribution guidelines to ensure maintainer sustainability.</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/">AI Contributor Weekly Summary – 2 December 2026</a> (WordPress.org AI) — The WordPress/abilities package will remain below version 1.0 to allow for experimental features via the <code>core-experimental/*</code> namespace while maintaining WordPress Core as the canonical source of truth.</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/">Introducing the WordPress Abilities Composer Package</a> (WordPress.org AI) — The <code>wordpress/abilities</code> Composer package provides a canonical PHP library of self-describing, permission-checked abilities for core entities like posts, media, and users.</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/">What’s new in AI 1.6.0 (07 DECEMBER 2026)?</a> (WordPress.org AI) — AI 1.6.0 introduces the AI Workspace experiment, a conversational interface for site-specific tasks like content discovery and draft creation, and the Content Gap Suggestions experiment, which uses Jetpack Stats data to suggest post outlines based on external search terms.</li>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/">ACF 6.8.13 Security Release</a> (ACF Releases) — Version 6.8.13 introduces critical security fixes including improved HTML escaping, hardened JavaScript serialization to prevent prototype pollution, and stricter validation for front-end forms and AJAX requests.</li>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/">ACF 6.8.13 Security Release</a> (ACF Blog) — ACF version 6.8.13 introduces critical security patches including improved HTML escaping, hardened JavaScript serialization to prevent prototype pollution, and stricter validation for front-end forms and AJAX field requests.</li>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/">ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead</a> (ACF Blog) — This session covers the new ACF 6.8.12 settings page, which allows for configuration without PHP hooks, and updates to the default Abilities API behavior.</li>
+<li><a href="https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/">Release week: WordPress 7.2 “Vince”, WP-CLI 3.0, AI Experiments 1.6, Gutenberg 24.6 – Weekend Edition 381</a> (Gutenberg Times) — This release week features the launch of WordPress 7.2 &quot;Vince,&quot; WP-CLI 3.0, Gutenberg 24.6, and AI Experiments 1.6.</li>
+<li><a href="https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/">Design tools table WordPress 7.2 (v2)</a> (Gutenberg Times) — This article provides a comprehensive reference table mapping specific design tools (such as Typography, Color, Dimension, and Layout) to individual WordPress blocks for version 7.2.</li>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/">ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead</a> (ACF Chat Fridays) — The session covers the ACF 6.8.12 settings page updates, which allow for configuration without PHP hooks, and a change to the default Abilities API behavior.</li>
+</ol>
+</details>
+<h3 id="emerging-trends">Emerging Trends</h3>
+<p>The WordPress ecosystem is undergoing a coordinated major version rollout, with the release of WordPress 7.2 &quot;Vince,&quot; WP-CLI 3.0, Gutenberg 24.6, and AI Experiments 1.6 occurring simultaneously (<a href="https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/">Gutenberg Times</a>).</p>
+<p>Key release planning and architectural trends include:</p>
+<ul>
+<li><strong>2027 Release Schedule:</strong> A proposal is in place for three major releases in 2027 (7.3 on April 20, 7.4 on July 27, and 7.5 on November 16) designed to avoid holiday conflicts and provide contributor recovery time (<a href="https://make.wordpress.org/core/2026/12/14/2027-majors/">Make Core</a>).</li>
+<li><strong>Release Channels:</strong> A proposal to introduce Chrome-inspired channels (Stable, Preview, Dev, and Canary) aims to create a persistent population of real-world sites to validate features like Real-Time Collaboration (<a href="https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/">Make Core</a>).</li>
+<li><strong>AI Contribution Management:</strong> Maintainers are actively developing strategies to manage a surge in AI-generated pull requests, focusing on repository summaries and AI-readable guidelines to prevent maintainer burnout (<a href="https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/">Make Core</a>).</li>
+<li><strong>Suggestion Mode:</strong> An experiment is being planned for the Gutenberg editor to allow &quot;tracked changes&quot; style edits via the Notes API (<a href="https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/">Make Core</a>).</li>
+</ul>
+<h3 id="developer-implications">Developer Implications</h3>
+<ul>
+<li><strong>WordPress 7.2 Updates:</strong> Developers should note the introduction of the Entity Fields and Entity Actions APIs, PHP 8.6 support, and state-aware block styling (<a href="https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/">WordPress Developer Blog</a>). The new &quot;Ipsum&quot; default theme introduces Global Styles for forms and native typography controls for gradients and shadows (<a href="https://wordpress.org/news/2026/12/vince/">WordPress.org News</a>).</li>
+<li><strong>Accessibility Compliance:</strong> Version 7.2 includes 48 enhancements, including Axe-core violation fixes in the media library and improved focus states. Agencies should audit existing admin workflows against these new standards (<a href="https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/">Make Core</a>).</li>
+<li><strong>Block Design Capabilities:</strong> A new roster maps specific design tools (Typography, Color, Dimension, Layout) to core blocks. Developers can use this to identify which blocks now support specific styling without custom code (<a href="https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/">Gutenberg Times</a>).</li>
+<li><strong>Tooling and Debugging:</strong> The WordPress Contributor Toolkit 2.1 now offers a one-click Xdebug configuration, simplifying the process of stepping through Core or Gutenberg PHP code (<a href="https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/">Make Core</a>).</li>
+<li><strong>ACF Security and API Changes:</strong> ACF 6.8.13 addresses critical security issues like prototype pollution in JavaScript serialization. Additionally, ACF 6.8.12 introduces a settings page that allows for configuration without PHP hooks, which may change how some agencies manage site configurations (<a href="https://www.advancedcustomfields.com/blog/acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/">ACF Blog</a>).</li>
+<li><strong>Shortcode Parsing:</strong> A proposal to identify &quot;shortcode candidates&quot; based on syntax rather than a registered list may change how developers handle unregistered shortcodes (<a href="https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/">Make Core</a>).</li>
+</ul>
+
+
+<h2 id="since-last-report">Since Last Report</h2>
+<ul>
+<li><strong>New topic:</strong> <a href="https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/">What’s new for developers? (December 2026)</a> (WordPress Developer Blog) — WordPress 7.2 introduces the Entity Fields and Entity Actions APIs, PHP 8.6 support, and state-aware block styling, while bundling Gutenberg versions 23.7 through 24.3.</li>
+<li><strong>New topic:</strong> <a href="https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/">Maintaining a healthy contributor-maintainer relationship</a> (Make Core) — The Gutenberg project is facing a surge in pull requests driven by agentic AI, creating a high volume of code that risks burning out experienced maintainers who must still perform human reviews.</li>
+<li><strong>New topic:</strong> <a href="https://make.wordpress.org/core/2026/12/14/2027-majors/">Proposal: 2027 Major Release Schedule</a> (Make Core) — The proposed 2027 schedule maintains a cadence of three major releases (7.3, 7.4, and 7.5) on April 20, July 27, and November 16, respectively.</li>
+</ul>
+<hr>
+
+
+<h2 id="what-i-m-watching">What I'm Watching</h2>
+<p><a href="https://wordpress.org/news/2026/12/vince/">WordPress 7.2</a> has its public release last Tuesday, December 8th.</p>
+<p>Lot's of handy Abilities are available in the new <a href="https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/">Abilities Composer package</a>, which could be useful for teams and plugin authors to start integrating and extending in their own codebases.</p>
+<p>Also, the AI plugin was updated to 1.6.0 with a <a href="https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/">new AI Workspace feature</a> that &quot;introduces a dedicated conversational interface that allows users to interact with AI using the context of their own site.&quot; It is currently restricted to the Admin role only. I hope to try it out soon.</p>
+<hr>
+
+
+<h2 id="source-articles">Source Articles</h2>
+<h3 id="wordpress-developer-blog">WordPress Developer Blog</h3>
+<ul>
+<li><a href="https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/">What’s new for developers? (December 2026)</a> — 12/11/2026</li>
+</ul>
+<h3 id="make-core">Make Core</h3>
+<ul>
+<li><a href="https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/">Maintaining a healthy contributor-maintainer relationship</a> — 12/14/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/14/2027-majors/">Proposal: 2027 Major Release Schedule</a> — 12/14/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/">Proposal: Release channels for WordPress</a> — 12/14/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/">Proposal: A Suggestion Mode Experiment</a> — 12/10/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/">What’s new in Gutenberg 24.6? (9 December)</a> — 12/10/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/">X-post: Introducing the WordPress Abilities Composer Package</a> — 12/9/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/">If an unregistered Shortcode falls in a forest, does it even exist?</a> — 12/9/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/">Dev Chat Agenda – December 9, 2026</a> — 12/8/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/">WordPress Contributor Toolkit 2.1: Step through Core with Xdebug</a> — 12/8/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/">Accessibility Improvements in WordPress 7.2</a> — 12/8/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/">WordPress 7.2 Release Day Process</a> — 12/7/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/">WordPress 7.2 Release Candidate 6</a> — 12/7/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/">Roster of design tools per block (WordPress 7.2 edition)</a> — 12/7/2026</li>
+</ul>
+<h3 id="wordpress-org-news">WordPress.org News</h3>
+<ul>
+<li><a href="https://wordpress.org/news/2026/12/vince/">WordPress 7.2 “Vince”</a> — 12/8/2026</li>
+</ul>
+<h3 id="wordpress-org-ai">WordPress.org AI</h3>
+<ul>
+<li><a href="https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/">X-post: Proposal: 2027 Major Release Schedule</a> — 12/14/2026</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/">AI Contributor Weekly Summary – 9 December 2026</a> — 12/11/2026</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/">AI Contributor Weekly Summary – 2 December 2026</a> — 12/11/2026</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/">Introducing the WordPress Abilities Composer Package</a> — 12/9/2026</li>
+<li><a href="https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/">What’s new in AI 1.6.0 (07 DECEMBER 2026)?</a> — 12/7/2026</li>
+</ul>
+<h3 id="acf-releases">ACF Releases</h3>
+<ul>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/">ACF 6.8.13 Security Release</a> — 12/9/2026</li>
+</ul>
+<h3 id="acf-blog">ACF Blog</h3>
+<ul>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/">ACF 6.8.13 Security Release</a> — 12/9/2026</li>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/">ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead</a> — 12/7/2026</li>
+</ul>
+<h3 id="gutenberg-times">Gutenberg Times</h3>
+<ul>
+<li><a href="https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/">Release week: WordPress 7.2 “Vince”, WP-CLI 3.0, AI Experiments 1.6, Gutenberg 24.6 – Weekend Edition 381</a> — 12/12/2026</li>
+<li><a href="https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/">Design tools table WordPress 7.2 (v2)</a> — 12/7/2026</li>
+</ul>
+<h3 id="acf-chat-fridays">ACF Chat Fridays</h3>
+<ul>
+<li><a href="https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/">ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead</a> — 12/7/2026</li>
+</ul>
+<hr>
+
+
+<h2 id="build-notes">Build Notes</h2>
+<ul>
+<li>Articles analyzed: 26</li>
+<li>Sources: WordPress Developer Blog, Make Core, WordPress.org News, WordPress.org AI, ACF Releases, ACF Blog, Gutenberg Times, ACF Chat Fridays</li>
+<li>Model: openai-compatible/google/gemma-4-12b-qat</li>
+<li>Tokens: 30761 prompt + 2961 completion</li>
+<li>Estimated cost: $0.00 (local model)</li>
+<li>Review time: ~25 minutes</li>
+</ul>
+
+      </div>
+    </main>
+  </div>
+  <footer class="nav-footer">
+    <a href="index.html">← Back to Reports</a>
+    <span class="nav-footer-separator">·</span>
+    <a class="repo-link" href="https://github.com/colorful-tones/wp-trend-watcher">View on GitHub ↗</a>
+  </footer>
+</body>
+</html>
