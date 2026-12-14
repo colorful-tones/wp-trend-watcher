@@ -13,6 +13,7 @@
     "doctor": "tsx src/doctor/index.ts",
     "review": "tsx src/review/index.ts",
     "weekly": "tsx src/weekly/index.ts",
+    "stats": "tsx src/stats/index.ts",
     "test": "tsx --test tests/**/*.test.ts",
     "typecheck": "tsc --noEmit",
     "watch": "tsx src/dev/watch.ts",
