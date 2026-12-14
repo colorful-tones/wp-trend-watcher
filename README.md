@@ -50,6 +50,7 @@ pnpm generate-report # Regenerate the report from saved article summaries
 pnpm index-page      # Regenerate the reports index.html listing page and RSS feed
 pnpm doctor          # Check environment readiness before first summarize
 pnpm review          # Review checklist for the latest report
+pnpm stats           # Print statistics about published reports as JSON (counts, sources, models, review time)
 pnpm generate-descriptions # Fill or regenerate SEO descriptions
 pnpm weekly          # Run the full weekly workflow (doctor → collect → summarize → review → review server)
 ```
@@ -103,6 +104,7 @@ Both templates walk you through what's needed — takes about a minute.
 
 ### 0.18.0
 
+- Add `pnpm stats` for statistics about the published reports, a "year in review" editorial page type under `reports/year-in-review/`, and an archive notice that links to it.
 - Redesign reports with a single TikTok Sans and Lilex theme built from the project's brand colors, with a System / Light / Dark switch that follows the system setting by default. Fonts are self-hosted, so pages no longer load Google Fonts.
 - Remove the three selectable report themes and the display settings dialog.
 - Add the pulse W logo and favicon.
