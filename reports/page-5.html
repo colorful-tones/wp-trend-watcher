@@ -43,6 +43,22 @@
   document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
 
   <meta name="description" content="Weekly human-reviewed WordPress ecosystem trend reports.">
   <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/page-5.html">
@@ -86,21 +102,21 @@
     <div class="report-card-grid">
       <a href="2026-06-27.html" class="report-card">
       <span class="report-card-date">June 27, 2026</span>
-      <span class="report-card-title">WordPress Trend Report — 2026-06-27</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-06-27">WordPress Trend Report — 2026-06-27</span>
       <span class="report-card-description">WordPress 7.1 removes the Classic block, introduces `wp_knowledge` for site standards, and features a block-based e-commerce storefront, with feedback sought on</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H27.9 L34.3 24.3 L40.0 40.8 L45.8 37 H50.7 L57.1 28.5 L62.9 39.5 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-27"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H27.9 L34.3 24.3 L40.0 40.8 L45.8 37 H50.7 L57.1 28.5 L62.9 39.5 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-06-21.html" class="report-card">
       <span class="report-card-date">June 21, 2026</span>
-      <span class="report-card-title">WordPress Trend Report — 2026-06-21</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-06-21">WordPress Trend Report — 2026-06-21</span>
       <span class="report-card-description">WordPress 7.1 development progresses with new Notes feature, emoji reactions, and expanded responsive styling, alongside React 19 testing in Gutenberg 23.4 and</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H73.6 L80.0 15.8 L85.8 43.4 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-21"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H73.6 L80.0 15.8 L85.8 43.4 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-06-12.html" class="report-card">
       <span class="report-card-date">June 12, 2026</span>
-      <span class="report-card-title">WordPress Trend Report — 2026-06-12</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-06-12">WordPress Trend Report — 2026-06-12</span>
       <span class="report-card-description">WordPress 7.1&#39;s collaborative editing represents a significant workflow shift, alongside client-side media processing and ACF 6.8.4 updates.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 24.3 L108.6 40.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-12"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 24.3 L108.6 40.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     </div>
     <nav class="report-pagination" aria-label="Report archive pages">

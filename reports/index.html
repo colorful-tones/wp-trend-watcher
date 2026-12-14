@@ -43,6 +43,22 @@
   document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
 
   <meta name="description" content="Weekly human-reviewed WordPress ecosystem trend reports.">
   <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/index.html">
@@ -91,40 +107,40 @@
     <div class="report-card-grid">
       <a href="2026-12-14.html" class="report-card">
       <span class="report-card-date">December 14, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Launch and 2027 Release Roadmap Overview</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-12-14">WordPress 7.2 Launch and 2027 Release Roadmap Overview</span>
       <span class="report-card-description">WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.</span>
     <span class="report-card-label">Latest report</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 20.0 L17.2 42.1 L22.9 37 H27.9 L34.3 15.8 L40.0 43.4 L45.8 37 H50.7 L57.1 28.5 L62.9 39.5 L68.7 37 H73.6 L80.0 24.3 L85.8 40.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H142.2 L148.6 20.0 L154.3 42.1 L160.1 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-12-14"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 20.0 L17.2 42.1 L22.9 37 H27.9 L34.3 15.8 L40.0 43.4 L45.8 37 H50.7 L57.1 28.5 L62.9 39.5 L68.7 37 H73.6 L80.0 24.3 L85.8 40.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H142.2 L148.6 20.0 L154.3 42.1 L160.1 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-12-06.html" class="report-card">
       <span class="report-card-date">December 6, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Readiness and Core Testing Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-12-06">WordPress 7.2 Release Readiness and Core Testing Updates</span>
       <span class="report-card-description">WordPress 7.2 enters final release candidate testing with 25 updates, a new default theme, and an automated plugin compatibility testing workflow.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 28.5 L108.6 39.5 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-12-06"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 28.5 L108.6 39.5 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-12-01.html" class="report-card">
       <span class="report-card-date">December 1, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Planning and Gutenberg 24.5 Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-12-01">WordPress 7.2 Release Planning and Gutenberg 24.5 Updates</span>
       <span class="report-card-description">WordPress 7.2 prepares for a December 8 release with PHP 8.6 compatibility, a new Abilities API, and DataForm-based inspector logic for developers.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-12-01"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-11-24.html" class="report-card">
       <span class="report-card-date">November 24, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Planning and PHP 8.6 Compatibility</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-11-24">WordPress 7.2 Release Planning and PHP 8.6 Compatibility</span>
       <span class="report-card-description">WordPress 7.2 enters the RC phase with PHP 8.6 compatibility, client-side media processing, and jQuery 4 roadmap updates for the December release.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 20.0 L17.2 42.1 L22.9 37 H27.9 L34.3 11.5 L40.0 44.6 L45.8 37 H50.7 L57.1 20.0 L62.9 42.1 L68.7 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-11-24"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 20.0 L17.2 42.1 L22.9 37 H27.9 L34.3 11.5 L40.0 44.6 L45.8 37 H50.7 L57.1 20.0 L62.9 42.1 L68.7 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-11-16.html" class="report-card">
       <span class="report-card-date">November 16, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Secrets API and Notification Intent Proposals</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-11-16">WordPress 7.2 Secrets API and Notification Intent Proposals</span>
       <span class="report-card-description">WordPress 7.2 updates include a new Secrets API for credential encryption, a notification declared intent proposal, and native text shadow support.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 15.8 L40.0 43.4 L45.8 37 H73.6 L80.0 20.0 L85.8 42.1 L91.5 37 H142.2 L148.6 28.5 L154.3 39.5 L160.1 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-11-16"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 15.8 L40.0 43.4 L45.8 37 H73.6 L80.0 20.0 L85.8 42.1 L91.5 37 H142.2 L148.6 28.5 L154.3 39.5 L160.1 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-11-10.html" class="report-card">
       <span class="report-card-date">November 10, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Planning and Security Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-11-10">WordPress 7.2 Release Planning and Security Updates</span>
       <span class="report-card-description">WordPress 7.2 development focuses on SVG admin icons, a new /random/ endpoint, and tighter input validation, with critical security updates for 7.1.4.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-11-10"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     </div>
     <nav class="report-pagination" aria-label="Report archive pages">

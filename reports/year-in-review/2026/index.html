@@ -43,6 +43,22 @@
   document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
 
   <meta name="description" content="Six months and 27 weekly WordPress trend reports, from June 12 to December 14, 2026: the numbers, what I learned, and questions for the community.">
   <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/year-in-review/2026/">

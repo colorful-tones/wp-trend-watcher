@@ -43,6 +43,22 @@
   document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
 
   <meta name="description" content="Weekly human-reviewed WordPress ecosystem trend reports.">
   <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/page-2.html">
@@ -86,39 +102,39 @@
     <div class="report-card-grid">
       <a href="2026-11-02.html" class="report-card">
       <span class="report-card-date">November 2, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Roadmap and Agentic Web Readiness Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-11-02">WordPress 7.2 Roadmap and Agentic Web Readiness Updates</span>
       <span class="report-card-description">WordPress is developing agentic web readiness, automating 73% of security release steps, and preparing for the WordPress 7.2 release in December.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 20.0 L40.0 42.1 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-11-02"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 20.0 L40.0 42.1 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-10-26.html" class="report-card">
       <span class="report-card-date">October 26, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Beta 1 Release and AI Core Integration Trends</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-10-26">WordPress 7.2 Beta 1 Release and AI Core Integration Trends</span>
       <span class="report-card-description">WordPress 7.2 Beta 1 is now available, featuring client-side media processing, MCP integration, and the removal of script and style concatenation.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 11.5 L62.9 44.6 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-10-26"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 28.5 L17.2 39.5 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 11.5 L62.9 44.6 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-10-20.html" class="report-card">
       <span class="report-card-date">October 20, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Schedule and Gutenberg Sync Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-10-20">WordPress 7.2 Release Schedule and Gutenberg Sync Updates</span>
       <span class="report-card-description">WordPress 7.2 is scheduled for December 8, 2026, with Beta 1 on October 20, alongside updates to Gutenberg infrastructure and sync engines.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 24.3 L17.2 40.8 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-10-20"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 24.3 L17.2 40.8 L22.9 37 H27.9 L34.3 28.5 L40.0 39.5 L45.8 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-10-13.html" class="report-card">
       <span class="report-card-date">October 13, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Release Planning and AI Integration Updates</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-10-13">WordPress 7.2 Release Planning and AI Integration Updates</span>
       <span class="report-card-description">WordPress 7.2 planning begins with SQL mode changes, performance updates, and a December 8 release date, alongside a critical 7.1.3 security fix.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 24.3 L17.2 40.8 L22.9 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-10-13"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 24.3 L17.2 40.8 L22.9 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H73.6 L80.0 31.0 L85.8 38.8 L91.5 37 H119.3 L125.7 28.5 L131.5 39.5 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-10-04.html" class="report-card">
       <span class="report-card-date">October 4, 2026</span>
-      <span class="report-card-title">Gutenberg 24.1 Updates and Presence API Expansion</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-10-04">Gutenberg 24.1 Updates and Presence API Expansion</span>
       <span class="report-card-description">Gutenberg 24.1 adds consistent design controls to core blocks, while the Presence API v0.14.0 expands support for multisite and Site Editor content.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H96.5 L102.9 28.5 L108.6 39.5 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-10-04"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H27.9 L34.3 31.0 L40.0 38.8 L45.8 37 H50.7 L57.1 31.0 L62.9 38.8 L68.7 37 H96.5 L102.9 28.5 L108.6 39.5 L114.4 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     <a href="2026-09-27.html" class="report-card">
       <span class="report-card-date">September 27, 2026</span>
-      <span class="report-card-title">WordPress 7.2 Roadmap, Ipsum Theme, and Vitest Migration</span>
+      <span class="report-card-title" style="view-transition-name: report-title-2026-09-27">WordPress 7.2 Roadmap, Ipsum Theme, and Vitest Migration</span>
       <span class="report-card-description">WordPress 7.2 will introduce the Ipsum default theme, while the 7.1.2 update addresses a critical RCE vulnerability and Gutenberg adopts Vitest.</span>
-      <span class="report-card-pulse"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 11.5 L40.0 44.6 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-2026-09-27"><svg class="pulse" viewBox="0 0 160 48" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 37 H5.0 L11.4 31.0 L17.2 38.8 L22.9 37 H27.9 L34.3 11.5 L40.0 44.6 L45.8 37 H50.7 L57.1 24.3 L62.9 40.8 L68.7 37 H73.6 L80.0 28.5 L85.8 39.5 L91.5 37 H96.5 L102.9 31.0 L108.6 38.8 L114.4 37 H119.3 L125.7 31.0 L131.5 38.8 L137.2 37 H160" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></span>
     </a>
     </div>
     <nav class="report-pagination" aria-label="Report archive pages">

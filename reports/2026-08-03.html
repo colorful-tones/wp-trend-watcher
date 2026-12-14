@@ -43,6 +43,22 @@
   document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
 
   <meta name="description" content="WordPress 7.1 Beta 4 introduces an always-iframed post editor, Abilities API enhancements, and new JSON schema tools to improve client compatibility and develop">
   <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/2026-08-03.html">
@@ -71,10 +87,10 @@
   <header class="report-header report-hero">
   <div class="report-hero-copy">
     <div class="report-kicker">Weekly field notes · 2026-08-03</div>
-    <h1 id="wordpress-trend-report-2026-08-03"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-08-03</h1>
+    <h1 id="wordpress-trend-report-2026-08-03" style="view-transition-name: report-title-2026-08-03"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-08-03</h1>
     <p class="report-description">WordPress 7.1 Beta 4 introduces an always-iframed post editor, Abilities API enhancements, and new JSON schema tools to improve client compatibility and develop</p>
   </div>
-  <div class="report-hero-pulse"><svg class="pulse" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 56 H71.7 L85.7 34.8 L98.3 62.4 L110.9 56 H243.1 L257.1 13.6 L269.7 68.7 L282.3 56 H414.6 L428.6 34.8 L441.2 62.4 L453.8 56 H586.0 L600.0 3.0 L612.6 70.0 L625.2 56 H928.9 L942.9 45.4 L955.5 59.2 L968.1 56 H1100.3 L1114.3 45.4 L1126.9 59.2 L1139.5 56 H1200" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></div>
+  <div class="report-hero-pulse" style="view-transition-name: report-pulse-2026-08-03"><svg class="pulse" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 56 H71.7 L85.7 34.8 L98.3 62.4 L110.9 56 H243.1 L257.1 13.6 L269.7 68.7 L282.3 56 H414.6 L428.6 34.8 L441.2 62.4 L453.8 56 H586.0 L600.0 3.0 L612.6 70.0 L625.2 56 H928.9 L942.9 45.4 L955.5 59.2 L968.1 56 H1100.3 L1114.3 45.4 L1126.9 59.2 L1139.5 56 H1200" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></div>
 </header>
   <div class="report-layout">
     <aside class="report-rail">
