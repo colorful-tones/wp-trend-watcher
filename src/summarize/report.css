@@ -248,43 +248,46 @@ pre code {
   width: 1.7rem;
 }
 
-.mode-toggle {
-  align-items: center;
+/* Three-way color mode switch: System, Light, Dark. */
+.mode-switch {
   background: var(--surface);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius);
-  color: var(--text);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+}
+
+.mode-switch button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 2px;
+  color: var(--muted);
   cursor: pointer;
   display: inline-flex;
-  font: inherit;
-  gap: 0.5rem;
-  height: 2.5rem;
+  height: 2.1rem;
   justify-content: center;
-  padding: 0 0.85rem 0 0.7rem;
+  width: 2.1rem;
 }
 
-.mode-toggle:hover {
-  border-color: var(--link);
+.mode-switch button:hover {
+  color: var(--text);
 }
 
-.mode-toggle svg {
+.mode-switch button[aria-pressed="true"] {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.mode-switch svg {
   fill: none;
-  height: 1.15rem;
+  height: 1.1rem;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.8;
-  width: 1.15rem;
-}
-
-.mode-toggle .mode-fill {
-  fill: currentColor;
-  stroke: none;
-}
-
-.mode-toggle-label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  width: 1.1rem;
 }
 
 /* Hero --------------------------------------------------------------- */
@@ -1121,14 +1124,6 @@ pre code {
     margin-top: 0.5rem;
   }
 
-  .mode-toggle-label {
-    display: none;
-  }
-
-  .mode-toggle {
-    padding: 0;
-    width: 2.5rem;
-  }
 }
 
 /* Cross-document view transitions (progressive enhancement). The masthead

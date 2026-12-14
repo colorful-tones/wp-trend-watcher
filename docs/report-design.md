@@ -4,7 +4,7 @@ Generated reports, the archive index, and editorial pages share one stylesheet, 
 
 ## Light and dark
 
-There is one theme with two modes. The page follows the system color scheme. The masthead toggle switches mode and stores only that explicit choice (`light` or `dark`) in `localStorage` under `wp-trend-watcher-mode`. A small inline script in `<head>` applies it before first paint. Without JavaScript the page still follows the system setting.
+There is one theme with two modes and three choices. The masthead has a System / Light / Dark switch. System (the default) follows the reader's color scheme live; Light and Dark override it. Only an explicit Light or Dark choice is stored in `localStorage` under `wp-trend-watcher-mode`, and choosing System removes it. A small inline script in `<head>` applies the stored choice to `<html data-mode>` before first paint. Without JavaScript the page still follows the system setting.
 
 Every color is declared once with `light-dark()` in the `:root` token block, so there is no second set of dark overrides to keep in sync.
 

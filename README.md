@@ -103,7 +103,7 @@ Both templates walk you through what's needed — takes about a minute.
 
 ### 0.18.0
 
-- Redesign reports with a single TikTok Sans and Lilex theme built from the project's brand colors, with a light/dark toggle that follows the system setting by default. Fonts are self-hosted, so pages no longer load Google Fonts.
+- Redesign reports with a single TikTok Sans and Lilex theme built from the project's brand colors, with a System / Light / Dark switch that follows the system setting by default. Fonts are self-hosted, so pages no longer load Google Fonts.
 - Remove the three selectable report themes and the display settings dialog.
 - Add the pulse W logo and favicon.
 - Add pulse traces built from each report's article dates and the archive's weekly counts, turn the archive into a field log with the latest report as a lime panel, and tighten corner radii.

@@ -452,7 +452,7 @@ test("generateHtmlReport links a shared external stylesheet", { concurrency: fal
   assert.ok(html.includes('<body class="report-page">'));
   assert.ok(!html.includes("<style>"));
   assert.ok(html.includes('class="site-masthead"'));
-  assert.ok(html.includes("data-mode-toggle"));
+  assert.ok(html.includes('data-mode-option="system"') && html.includes('data-mode-option="light"') && html.includes('data-mode-option="dark"'));
   assert.ok(html.includes("wp-trend-watcher-mode"));
   assert.ok(html.includes('<path pathLength="1"'), "logo path should be animatable");
   assert.ok(html.includes('<link rel="icon" href="assets/favicon.svg"'));
@@ -477,7 +477,7 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('<body class="report-index">'));
   assert.ok(!html.includes("<style>"));
   assert.ok(html.includes('class="site-masthead"'));
-  assert.ok(html.includes("data-mode-toggle"));
+  assert.ok(html.includes('data-mode-option="system"') && html.includes('data-mode-option="light"') && html.includes('data-mode-option="dark"'));
   assert.ok(html.includes('href="https://nomadigital.dev"'));
   assert.ok(!html.includes("data-theme"));
   assert.ok(html.includes('class="report-hero-pulse"'));
