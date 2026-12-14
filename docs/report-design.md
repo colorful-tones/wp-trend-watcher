@@ -64,3 +64,13 @@ The `.site-mark` pulse W draws itself with a stroke-dash animation (`pathLength=
 ## Archive hero hierarchy
 
 The archive hero reads in one column: kicker, headline, intro, then a quiet stat line (report count in lime, "weekly reports", and the first-to-last report date range, computed from the archive) sitting just above the pulse trace. The count is a caption for the trace, not a second headline, so it no longer competes with the title at any width. On narrow screens the date range wraps to its own line.
+
+## Design source (Paper)
+
+The design lives in the "WP Trend Watcher" Paper file (https://app.paper.design/file/01M730X3GWZ3PGT3T6JG9KG1PQ), organized in three pages:
+
+- **Brand**: the social image (the 1200x630 card, exported to `assets/WP-Trend-Watcher_1200x630.png`), the archived v1 card, and the logo and icon sheet.
+- **System**: Foundations (brand colors, light/dark color roles with contrast, type scale, shape and motion notes) and Components in dark and light (masthead and mode switch, archive hero, notices and banners, archive field log, section heading, pager, footer).
+- **Pages**: report page mockups in dark and light.
+
+Design tokens in the file mirror `src/summarize/report.css`; update both together. If you re-export the social image, keep the filename so Open Graph URLs stay stable (scrapers may cache the old card for a while).

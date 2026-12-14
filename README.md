@@ -108,7 +108,7 @@ Both templates walk you through what's needed — takes about a minute.
 - Add the pulse W logo and favicon.
 - Add pulse traces built from each report's article dates and the archive's weekly counts, turn the archive into a field log with the latest report as a lime panel, and tighten corner radii.
 - Lead reports with their SEO headline, add numbered sections, a sweep-in animation on the hero pulse, color-block banners, violet lens rings, a paper grain in light mode, and the tagline in the page footers.
-- Add previous/next report links on each report page, a self-drawing logo, and a structured footer with project links and a credit to damonacook.com and nomadigital.dev.
+- Add previous/next report links on each report page, a self-drawing logo, a refreshed social card with the new mark, and a structured footer with project links and a credit to damonacook.com and nomadigital.dev.
 - Add page transitions where the browser supports them: archive rows morph into the report hero, and previous/next report links slide in the direction of time.
 
 ### 0.17.0
