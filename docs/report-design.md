@@ -46,7 +46,7 @@ The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, 
 
 ## Report navigation and footer
 
-Each report page ends with previous/next links to the neighboring dated reports (headline and date). Generating a report also rewrites its predecessor's HTML so the older page gains its "Next report" link; `pnpm regen-html` rebuilds all of them. Every footer credits the maintainer with links to damonacook.com and nomadigital.dev (`FOOTER_CREDIT` in `src/summarize/html.ts`).
+Each report page ends with previous/next links to the neighboring dated reports (headline and date). Generating a report also rewrites its predecessor's HTML so the older page gains its "Next report" link; `pnpm regen-html` rebuilds all of them. Every page shares one footer (`renderFooter` in `src/summarize/html.ts`): the mark and tagline, a Reports column (all reports, RSS), a Project column (GitHub, suggest a source, send feedback), and a base bar crediting the maintainer with links to damonacook.com and nomadigital.dev.
 
 ## Page transitions
 

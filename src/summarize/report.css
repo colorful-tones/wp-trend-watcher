@@ -868,15 +868,6 @@ pre code {
   text-transform: uppercase;
 }
 
-/* Footer -------------------------------------------------------------- */
-.nav-footer {
-  border-top: 1px solid var(--rule);
-  color: var(--muted);
-  font-size: 0.9rem;
-  margin-top: 4rem;
-  padding-top: 1.25rem;
-}
-
 /* Previous / next report ------------------------------------------- */
 .report-pager {
   border-top: 1px solid var(--rule-strong);
@@ -932,18 +923,101 @@ pre code {
   max-width: 24rem;
 }
 
-/* Footer tagline
-.nav-footer-credit {
-  font-size: 0.9rem;
-  margin: 1rem 0 0;
+/* Footer -------------------------------------------------------------- */
+.nav-footer {
+  border-top: 1px solid var(--rule-strong);
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-top: 5rem;
+  padding-top: 3rem;
+}
+
+.site-footer-main {
+  display: grid;
+  gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(9rem, 1fr));
+}
+
+.site-footer-brand .site-mark {
+  color: var(--mark);
+  display: block;
+  height: 2.25rem;
+  margin-bottom: 1.25rem;
+  width: 2.25rem;
 }
 
 .nav-footer-tagline {
   color: var(--text);
-  font-size: 1.15rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.75rem;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 0.9rem;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.site-footer-blurb {
+  line-height: 1.5;
+  margin: 0;
+  max-width: 24rem;
+}
+
+.site-footer-heading {
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  margin: 0.4rem 0 1rem;
+  text-transform: uppercase;
+}
+
+.site-footer-col ul {
+  list-style: none;
+  margin: 0;
+}
+
+.site-footer-col li {
+  margin-bottom: 0.65rem;
+}
+
+.site-footer-col a {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-footer-col a:hover {
+  color: var(--link);
+}
+
+.site-footer-base {
+  align-items: baseline;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  justify-content: space-between;
+  margin-top: 3rem;
+  padding: 1.25rem 0 0.5rem;
+}
+
+.nav-footer-credit {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.nav-footer-credit a,
+.site-footer-top {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.site-footer-top {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 /* Small screens ------------------------------------------------------- */
@@ -989,6 +1063,14 @@ pre code {
 
   .report-pager {
     grid-template-columns: 1fr;
+  }
+
+  .site-footer-main {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .site-footer-brand {
+    grid-column: 1 / -1;
   }
 
   .report-pager-next {

@@ -317,8 +317,45 @@ async function readArchiveSeries(reportsDir: string): Promise<number[]> {
   return series;
 }
 
-/** Author credit linking to the maintainer's sites, shown in every footer. */
-const FOOTER_CREDIT = `<p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>`;
+/**
+ * Render the shared site footer: brand and tagline, two link columns, and a
+ * base bar with the maintainer credit.
+ *
+ * @param prefix - Relative path from the page to the reports directory ("" or "../../")
+ * @returns Footer markup
+ */
+function renderFooter(prefix: string): string {
+  const issue = (template: string): string =>
+    `${GITHUB_REPO_URL}/issues/new?template=${template}`;
+  return `<footer class="nav-footer">
+    <div class="site-footer-main">
+      <div class="site-footer-brand">
+        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+        <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
+        <p class="site-footer-blurb">A weekly, human-reviewed read of the WordPress ecosystem.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Reports">
+        <p class="site-footer-heading">Reports</p>
+        <ul>
+          <li><a href="${prefix}index.html">All reports</a></li>
+          <li><a href="${SITE_BASE_URL}feed.xml">Subscribe via RSS</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-label="Project">
+        <p class="site-footer-heading">Project</p>
+        <ul>
+          <li><a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a></li>
+          <li><a href="${issue("source-suggestion.yml")}">Suggest a source</a></li>
+          <li><a href="${issue("report-feedback.yml")}">Send feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer-base">
+      <p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>
+      <a class="site-footer-top" href="#">↑ Back to top</a>
+    </div>
+  </footer>`;
+}
 
 /**
  * Format a YYYY-MM-DD report date for display.
@@ -507,13 +544,7 @@ ${analyticsScript}
       ${pagerHtml}
     </main>
   </div>
-  <footer class="nav-footer">
-    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
-    <a href="index.html">← Back to Reports</a>
-    <span class="nav-footer-separator">·</span>
-    <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
-    ${FOOTER_CREDIT}
-  </footer>
+  ${renderFooter("")}
 </body>
 </html>`;
 
@@ -665,13 +696,7 @@ ${buildAnalyticsScript()}
       </div>
     </main>
   </div>
-  <footer class="nav-footer">
-    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
-    <a href="${depthPrefix}index.html">← Back to Reports</a>
-    <span class="nav-footer-separator">·</span>
-    <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
-    ${FOOTER_CREDIT}
-  </footer>
+  ${renderFooter(depthPrefix)}
 </body>
 </html>`;
 
@@ -824,19 +849,7 @@ ${page === 1 ? renderYearInReviewNotice(yearInReview) : ""}  <section class="rep
     </div>
 ${renderIndexPagination(page, pageCount)}
   </section>
-  <footer class="nav-footer">
-    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
-    <p>
-      <a class="repo-link" href="${GITHUB_REPO_URL}">View the project on GitHub ↗</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml">Suggest a source</a>
-      &nbsp;·&nbsp;
-      <a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=report-feedback.yml">Send feedback</a>
-      &nbsp;·&nbsp;
-      <a href="${SITE_BASE_URL}feed.xml">Subscribe via RSS</a>
-    </p>
-    ${FOOTER_CREDIT}
-  </footer>
+  ${renderFooter("")}
 </body>
 </html>`;
     await writeFile(join(reportsDir, filename), indexHtml, "utf8");
