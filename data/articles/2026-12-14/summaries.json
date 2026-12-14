@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-14",
+  "provider": "openai-compatible",
+  "model": "google/gemma-4-12b-qat",
+  "articleCount": 26,
+  "summaries": [
+    {
+      "articleId": "wordpress-developer-blog:https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/",
+      "title": "What’s new for developers? (December 2026)",
+      "sourceName": "WordPress Developer Blog",
+      "url": "https://developer.wordpress.org/news/2026/12/whats-new-for-developers-december-2026/",
+      "summary": "WordPress 7.2 introduces the Entity Fields and Entity Actions APIs, PHP 8.6 support, and state-aware block styling, while bundling Gutenberg versions 23.7 through 24.3. Developers must rebuild plugins bundling `@wordpress/build` packages to fix CSS module class name collisions and update Interactivity API syntax to use three hyphens for unique IDs.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1277,
+      "completionTokens": 78
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/",
+      "title": "Maintaining a healthy contributor-maintainer relationship",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/14/maintaining-a-healthy-contributor-maintainer-relationship/",
+      "summary": "The Gutenberg project is facing a surge in pull requests driven by agentic AI, creating a high volume of code that risks burning out experienced maintainers who must still perform human reviews. The project is currently seeking a sustainable path to manage this influx, emphasizing that while AI usage is encouraged, contributors must still be able to personally own, explain, and defend their code.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1105,
+      "completionTokens": 74
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/14/2027-majors/",
+      "title": "Proposal: 2027 Major Release Schedule",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/14/2027-majors/",
+      "summary": "The proposed 2027 schedule maintains a cadence of three major releases (7.3, 7.4, and 7.5) on April 20, July 27, and November 16, respectively. The plan prioritizes healthy development cycles by avoiding major holidays and aligning release dates to provide contributors time to recover from WordCamps and Contributor Days.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1168,
+      "completionTokens": 81
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/",
+      "title": "Proposal: Release channels for WordPress",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/14/proposal-release-channels-for-wordpress/",
+      "summary": "This proposal introduces a Chrome-inspired release channel system (Stable, Preview, Dev, and Canary) to allow site owners to opt into predictable, automated updates of near-final features. The technical goal is to create a persistent population of real-world sites to validate major features like Real-Time Collaboration before they reach the general public.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1026,
+      "completionTokens": 68
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/",
+      "title": "Proposal: A Suggestion Mode Experiment",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/10/proposal-a-suggestion-mode-experiment/",
+      "summary": "The proposal introduces a \"Suggestion Mode\" for the Gutenberg editor that allows reviewers and AI agents to propose specific text and block edits that authors can accept or reject, similar to \"tracked changes\" in Word. The feature will be built on the Notes API, providing a dedicated mode switcher and a sidebar list of suggestions to keep the editorial workflow within WordPress. Developers can find testing instructions and technical tracking in Gutenberg issue #73411.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1054,
+      "completionTokens": 89
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/",
+      "title": "What’s new in Gutenberg 24.6? (9 December)",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/10/whats-new-in-gutenberg-24-6-9-december/",
+      "summary": "Gutenberg 24.6 introduces a new Transform panel for Group, Heading, and Video blocks, allowing for rotation, scaling, and X/Y offsets without affecting surrounding layouts. The release also adds border and shadow support to Site Logo and Video blocks, text shadow to Post Titles, and ensures image captions persist within the lightbox view. Technically, the entire block library has been migrated to TypeScript.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1134,
+      "completionTokens": 82
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/",
+      "title": "X-post: Introducing the WordPress Abilities Composer Package",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/09/xpost-introducing-the-wordpress-abilities-composer-package/",
+      "summary": "The `wordpress/abilities` Composer package provides a canonical PHP library of self-describing, permission-checked abilities for core entities like posts, media, and users. It allows developers to consume standardized ability schemas for AI agents and automation tools without reinventing fragmented implementations for each plugin.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 985,
+      "completionTokens": 58
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/",
+      "title": "If an unregistered Shortcode falls in a forest, does it even exist?",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/09/if-an-unregistered-shortcode-falls-in-a-forest-does-it-even-exist/",
+      "summary": "The proposal suggests changing how WordPress parses shortcodes by identifying all \"shortcode candidates\" based on syntax (e.g., `[...]`) first, rather than only matching against the set of currently registered shortcodes. This change aims to prevent unregistered shortcodes from structurally impacting the parsing of other shortcodes and to ensure consistent behavior across different text-handling functions like `wpautop()` and `wptexturize()`.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1112,
+      "completionTokens": 85
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/",
+      "title": "Dev Chat Agenda – December 9, 2026",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/09/dev-chat-agenda-dec-09-2026/",
+      "summary": "The December 9, 2026, Dev Chat covers the release of WordPress 7.2, including accessibility improvements, a block design tool roster, and the release of Contributor Toolkit 2.1 for Xdebug integration. Key technical highlights include five months of unit test speed improvements and a call for 7.2.x release managers.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 810,
+      "completionTokens": 74
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/",
+      "title": "WordPress Contributor Toolkit 2.1: Step through Core with Xdebug",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/08/wordpress-contributor-toolkit-2-1-step-through-core-with-xdebug/",
+      "summary": "WordPress Contributor Toolkit v2.1.0 introduces a one-click Xdebug configuration that allows developers to step through Core or Gutenberg PHP code line-by-line without manual `php.ini` editing. The update also adds a configurable Code Editor setting to automatically open files in preferred IDEs like VS Code, PhpStorm, and Zed while filtering out editor-specific configuration folders.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1149,
+      "completionTokens": 79
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/",
+      "title": "Accessibility Improvements in WordPress 7.2",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/08/accessibility-improvements-in-wordpress-7-2/",
+      "summary": "WordPress 7.2 introduces 48 accessibility enhancements and bug fixes across the core, including improvements to the media modal, focus states, and Windows High Contrast mode. Key technical updates include resolving Axe-core violations in the media library, fixing keyboard navigation for image editor buttons, and adding skip links and proper ARIA attributes to the admin bar and various admin screens.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1063,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/",
+      "title": "WordPress 7.2 Release Day Process",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-day-process/",
+      "summary": "WordPress 7.2 will be released on December 8, 2026, following an extended code freeze starting December 7, 2026, at 16:00 UTC. During this freeze, only critical blockers can be addressed; otherwise, bugs are deferred to version 7.2.1. Developers are encouraged to test .zip packages on less common server configurations, specifically IIS and older PHP/MySQL versions, during the RC phase.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1129,
+      "completionTokens": 98
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/",
+      "title": "WordPress 7.2 Release Candidate 6",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/07/wordpress-7-2-release-candidate-6/",
+      "summary": "WordPress 7.2 RC6 is available for testing ahead of the scheduled final release on December 8, 2026. Key technical updates include fixes for mobile admin menu overlaps, \"Select All\" translation update bugs, and updates to the new default \"Ipsum\" theme and previous default themes.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1084,
+      "completionTokens": 64
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/",
+      "title": "Roster of design tools per block (WordPress 7.2 edition)",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/07/roster-of-design-tools-per-block-wordpress-7-2/",
+      "summary": "This article provides a comprehensive lookup table of design features—including typography, color, dimensions, and layout—supported by various core WordPress blocks as of version 7.2. It highlights specific updates between versions 6.1 and 7.2, identifying new blocks and newly added design capabilities for existing ones.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1447,
+      "completionTokens": 64
+    },
+    {
+      "articleId": "wordpress-org-news:https://wordpress.org/news/2026/12/vince/",
+      "title": "WordPress 7.2 “Vince”",
+      "sourceName": "WordPress.org News",
+      "url": "https://wordpress.org/news/2026/12/vince/",
+      "summary": "WordPress 7.2 introduces \"Ipsum\" as the new default theme, which focuses on a minimal design and flexible patterns. Key technical updates include a new `/?random` endpoint for content discovery, Global Styles support for consistent form styling, and native typography controls for gradients and shadows.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1079,
+      "completionTokens": 59
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/",
+      "title": "X-post: Proposal: 2027 Major Release Schedule",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/14/xpost-2027-majors/",
+      "summary": "The proposed 2027 schedule targets three major releases (7.3, 7.4, and 7.5) to maintain a consistent development cadence and avoid major holiday conflicts. Key dates include WordPress 7.3 on April 20, 7.4 on July 27, and 7.5 on November 16, with specific beta and RC milestones provided for each cycle to ensure contributor availability.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1177,
+      "completionTokens": 91
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/",
+      "title": "AI Contributor Weekly Summary – 9 December 2026",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-9-december-2026/",
+      "summary": "The group discussed managing the influx of AI-assisted pull requests by prioritizing clear backlogs, repository summaries, and AI-readable contribution guidelines to ensure maintainer sustainability. Technical focus is shifting toward an MCP-based approach to codify contribution requirements and migrate the MCP Access experiment into the MCP Adapter plugin for standardized ability discovery.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 901,
+      "completionTokens": 65
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/",
+      "title": "AI Contributor Weekly Summary – 2 December 2026",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/11/ai-contributor-weekly-summary-2-december-2026/",
+      "summary": "The WordPress/abilities package will remain below version 1.0 to allow for experimental features via the `core-experimental/*` namespace while maintaining WordPress Core as the canonical source of truth. Key technical updates include the MCP Adapter exposing 7.3 scope Abilities by default and ongoing discussions on delegating permissions to \"Agent Users\" via low-privileged roles and OAuth.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 946,
+      "completionTokens": 75
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/",
+      "title": "Introducing the WordPress Abilities Composer Package",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/09/introducing-the-wordpress-abilities-composer-package/",
+      "summary": "The `wordpress/abilities` Composer package provides a canonical PHP library of self-describing, permission-checked abilities for core entities like posts, media, and users. It allows developers to consume standardized ability schemas for AI agents and automation tools without reinventing implementations or installing a user-facing plugin.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 980,
+      "completionTokens": 61
+    },
+    {
+      "articleId": "wordpress-org-ai:https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/",
+      "title": "What’s new in AI 1.6.0 (07 DECEMBER 2026)?",
+      "sourceName": "WordPress.org AI",
+      "url": "https://make.wordpress.org/ai/2026/12/08/whats-new-in-ai-1-6-0/",
+      "summary": "AI 1.6.0 introduces the AI Workspace experiment, a conversational interface for site-specific tasks like content discovery and draft creation, and the Content Gap Suggestions experiment, which uses Jetpack Stats data to suggest post outlines based on external search terms. Key technical updates include embedding-powered Content Classification, natural-language admin navigation, role-based access controls, and enhanced Comment Moderation.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1016,
+      "completionTokens": 80
+    },
+    {
+      "articleId": "acf-releases:https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "title": "ACF 6.8.13 Security Release",
+      "sourceName": "ACF Releases",
+      "url": "https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "summary": "Version 6.8.13 introduces critical security fixes including improved HTML escaping, hardened JavaScript serialization to prevent prototype pollution, and stricter validation for front-end forms and AJAX requests. Key technical changes include the requirement of valid render tokens for `acf_register_form()`, host validation for submission return URLs, and new filters like `acf/form/allow_registered_target_change` and `acf/shortcode/cross_object_capability` to manage these security constraints.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1158,
+      "completionTokens": 100
+    },
+    {
+      "articleId": "acf-blog:https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "title": "ACF 6.8.13 Security Release",
+      "sourceName": "ACF Blog",
+      "url": "https://www.advancedcustomfields.com/blog/acf-6-8-13-security-release/",
+      "summary": "ACF version 6.8.13 introduces critical security patches including improved HTML escaping, hardened JavaScript serialization to prevent prototype pollution, and stricter validation for front-end forms and AJAX field requests. Key technical changes include new filters for form token management (`acf/form/allow_registered_target_change`), AJAX key limits (`acf/validate_save_post/max_keys`), and capability checks for shortcodes in non-standard contexts.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1158,
+      "completionTokens": 92
+    },
+    {
+      "articleId": "acf-blog:https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "title": "ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead",
+      "sourceName": "ACF Blog",
+      "url": "https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "summary": "This session covers the new ACF 6.8.12 settings page, which allows for configuration without PHP hooks, and updates to the default Abilities API behavior. It also previews ACF 6.9 features, specifically focusing on AI agents and Smart Field Suggestions for development workflows.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 439,
+      "completionTokens": 57
+    },
+    {
+      "articleId": "gutenberg-times:https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/",
+      "title": "Release week: WordPress 7.2 “Vince”, WP-CLI 3.0, AI Experiments 1.6, Gutenberg 24.6 – Weekend Edition 381",
+      "sourceName": "Gutenberg Times",
+      "url": "https://gutenbergtimes.com/release-week-7-2-wp-cli-3-0-gutenberg-24-6-weekend-edition-381/",
+      "summary": "This release week features the launch of WordPress 7.2 \"Vince,\" WP-CLI 3.0, Gutenberg 24.6, and AI Experiments 1.6. The key technical takeaway is the simultaneous rollout of major version updates across the core WordPress ecosystem, including the command-line interface and the block editor.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 514,
+      "completionTokens": 69
+    },
+    {
+      "articleId": "gutenberg-times:https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/",
+      "title": "Design tools table WordPress 7.2 (v2)",
+      "sourceName": "Gutenberg Times",
+      "url": "https://gutenbergtimes.com/design-tools-table-wordpress-7-2-v2/",
+      "summary": "This article provides a comprehensive reference table mapping specific design tools (such as Typography, Color, Dimension, and Layout) to individual WordPress blocks for version 7.2. The key technical takeaway is the identification of which blocks support specific styling capabilities, highlighting new features and updates to the block documentation.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1952,
+      "completionTokens": 60
+    },
+    {
+      "articleId": "acf-chat-fridays:https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "title": "ACF Chat Fridays: ACF 6.8.12 settings page, 2026 year in review, and a look ahead",
+      "sourceName": "ACF Chat Fridays",
+      "url": "https://www.advancedcustomfields.com/blog/acf-chat-fridays-acf-6-8-12-settings-page-2026-year-in-review-and-a-look-ahead/",
+      "summary": "The session covers the ACF 6.8.12 settings page updates, which allow for configuration without PHP hooks, and a change to the default Abilities API behavior. It also previews ACF 6.9 features, specifically focusing on AI agents and Smart Field Suggestions for development workflows.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 440,
+      "completionTokens": 58
+    }
+  ],
+  "totalPromptTokens": 27303,
+  "totalCompletionTokens": 1936
+}

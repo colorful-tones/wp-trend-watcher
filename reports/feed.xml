@@ -6,12 +6,19 @@
     <description>Weekly human-reviewed WordPress ecosystem trend reports.</description>
     <language>en-us</language>
     <atom:link href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>WordPress 7.2 Launch and 2027 Release Roadmap Overview</title>
+      <link>https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html</link>
+      <guid isPermaLink="true">https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html</guid>
+      <description>Weekly human-reviewed analysis of changes across the WordPress ecosystem, covering releases, tools, and developer implications.</description>
+      <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>WordPress 7.2 Release Readiness and Core Testing Updates</title>
       <link>https://colorful-tones.github.io/wp-trend-watcher/2026-12-06.html</link>
       <guid isPermaLink="true">https://colorful-tones.github.io/wp-trend-watcher/2026-12-06.html</guid>
-      <description>Weekly human-reviewed analysis of changes across the WordPress ecosystem, covering releases, tools, and developer implications.</description>
+      <description>WordPress 7.2 enters final release candidate testing with 25 updates, a new default theme, and an automated plugin compatibility testing workflow.</description>
       <pubDate>Sun, 06 Dec 2026 12:00:00 GMT</pubDate>
     </item>
     <item>
