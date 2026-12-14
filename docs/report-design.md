@@ -60,3 +60,7 @@ Pages opt in to cross-document view transitions with `@view-transition { navigat
 ## Logo animation
 
 The `.site-mark` pulse W draws itself with a stroke-dash animation (`pathLength="1"`, CSS only): once on the first page of a browser session (the head script sets `.mark-intro` and remembers it in `sessionStorage`), again whenever the masthead brand is hovered or focused, and as the footer mark scrolls into view where scroll-driven animations are supported. Reduced-motion readers see the static mark.
+
+## Archive hero hierarchy
+
+The archive hero reads in one column: kicker, headline, intro, then a quiet stat line (report count in lime, "weekly reports", and the first-to-last report date range, computed from the archive) sitting just above the pulse trace. The count is a caption for the trace, not a second headline, so it no longer competes with the title at any width. On narrow screens the date range wraps to its own line.

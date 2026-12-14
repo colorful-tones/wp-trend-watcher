@@ -382,6 +382,29 @@ function formatReportDate(dateStr: string): string {
   });
 }
 
+/**
+ * Format the span of the archive, such as `Jun 12 – Dec 14, 2026`.
+ *
+ * @param first - Oldest report date, YYYY-MM-DD
+ * @param last - Newest report date, YYYY-MM-DD
+ * @returns Short date range; years appear on both ends only when they differ
+ */
+function formatReportRange(first: string, last: string): string {
+  const parse = (value: string): Date => {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  };
+  const start = parse(first);
+  const end = parse(last);
+  const short = { month: "short", day: "numeric" } as const;
+  const startText = start.toLocaleDateString("en-US", {
+    ...short,
+    ...(start.getFullYear() === end.getFullYear() ? {} : { year: "numeric" }),
+  });
+  const endText = end.toLocaleDateString("en-US", { ...short, year: "numeric" });
+  return first === last ? endText : `${startText} – ${endText}`;
+}
+
 /** A neighboring report shown in the previous/next navigation. */
 interface ReportNeighbor {
   date: string;
@@ -774,6 +797,10 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
     .reverse();
 
   const reportCount = htmlFiles.length;
+  const archiveStat =
+    reportCount > 0
+      ? `<p class="report-index-count"><strong>${reportCount}</strong><span>${reportCount === 1 ? "weekly report" : "weekly reports"}</span><span class="report-index-range">${formatReportRange(htmlFiles[htmlFiles.length - 1].replace(".html", ""), htmlFiles[0].replace(".html", ""))}</span></p>`
+      : "";
   const reportLabel =
     reportCount === 1
       ? "1 weekly WordPress ecosystem trend report."
@@ -845,8 +872,8 @@ ${analyticsScript}
       <div class="report-kicker">Weekly field notes · archive</div>
       <h1>What’s moving<br>in WordPress?</h1>
       <p class="report-description">${REPORT_TAGLINE} A weekly read of the WordPress ecosystem for people who build with it: releases, tools, and what they mean. Summarized by a local model, reviewed by me.</p>
+      ${archiveStat}
     </div>
-    <div class="report-index-count"><strong>${reportCount}</strong><span>weekly reports<br>in the archive</span></div>
     ${renderHeroPulse(archiveSeries)}
   </header>
 ${page === 1 ? renderYearInReviewNotice(yearInReview) : ""}  <section class="report-index-archive" aria-labelledby="recent-reports-title">

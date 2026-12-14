@@ -333,8 +333,7 @@ pre code {
 }
 
 .report-kicker,
-.report-rail-label,
-.report-index-count span {
+.report-rail-label {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 600;
@@ -633,31 +632,34 @@ pre code {
 }
 
 /* Archive index ------------------------------------------------------- */
-.report-index-hero {
-  align-items: flex-end;
-}
-
+/* Archive stat: a quiet caption under the intro, not a second headline. */
 .report-index-count {
-  align-items: flex-start;
+  align-items: baseline;
+  color: var(--muted);
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  min-width: 10rem;
-  position: relative;
-  z-index: 1;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  gap: 0.4rem 0.75rem;
+  letter-spacing: 0.12em;
+  margin: 1.75rem 0 0;
+  text-transform: uppercase;
 }
 
 .report-index-count strong {
   color: var(--accent-text);
-  font-size: clamp(4rem, 9vw, 6.5rem);
+  font-family: var(--font-sans);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.85;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
-.report-index-count span {
-  color: var(--muted);
+.report-index-range {
+  border-left: 1px solid var(--rule-strong);
+  padding-left: 0.75rem;
 }
 
 .report-index-notice {
@@ -1027,8 +1029,10 @@ pre code {
     display: block;
   }
 
-  .report-index-count {
-    margin-top: 2rem;
+  .report-index-range {
+    border-left: 0;
+    flex-basis: 100%;
+    padding-left: 0;
   }
 
   .report-layout {

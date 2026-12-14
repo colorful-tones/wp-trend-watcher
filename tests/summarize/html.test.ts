@@ -484,7 +484,7 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-21"'));
   assert.ok(html.includes('style="view-transition-name: report-title-2026-06-21"'));
   assert.ok(css.includes("@view-transition"));
-  assert.ok(css.includes(".report-index-hero"));
+  assert.ok(html.includes('class="report-index-count"><strong>1</strong>'));
 });
 
 test("ensureReportStylesheet copies the brand fonts, licenses and favicon into assets/", async () => {
