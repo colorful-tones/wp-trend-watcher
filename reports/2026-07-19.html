@@ -5,103 +5,42 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WordPress Trend Report — 2026-07-19</title>
   <link rel="stylesheet" href="assets/report.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Bodoni+Moda:wght@400&display=swap&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/tiktok-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
 (function () {
   var root = document.documentElement;
-  var themeKey = "wp-trend-watcher-theme";
-  var modeKey = "wp-trend-watcher-mode";
-  var themes = ["civic-brutalist", "ink-editorial", "neon-observatory"];
-  var modes = ["system", "light", "dark"];
-
-  function read(key, allowed, fallback) {
+  var key = "wp-trend-watcher-mode";
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") root.dataset.mode = saved;
+  } catch (_error) {
+    // Follow the system setting when storage is unavailable.
+  }
+  function effective() {
+    if (root.dataset.mode) return root.dataset.mode;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function sync() {
+    document.querySelectorAll("[data-mode-toggle]").forEach(function (button) {
+      var dark = effective() === "dark";
+      button.setAttribute("aria-pressed", dark ? "true" : "false");
+      button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest("[data-mode-toggle]");
+    if (!button) return;
+    var next = effective() === "dark" ? "light" : "dark";
+    root.dataset.mode = next;
     try {
-      var value = window.localStorage.getItem(key);
-      return allowed.indexOf(value) >= 0 ? value : fallback;
+      window.localStorage.setItem(key, next);
     } catch (_error) {
-      return fallback;
+      // Continue without persistence.
     }
-  }
-
-  function persist(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch (_error) {
-      // Continue without persistence when storage is unavailable.
-    }
-  }
-
-  function apply(theme, mode, save) {
-    root.dataset.theme = theme;
-    root.dataset.mode = mode;
-    if (save) {
-      persist(themeKey, theme);
-      persist(modeKey, mode);
-    }
-    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
-      control.value = theme;
-    });
-    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
-      control.value = mode;
-    });
-  }
-
-  apply(
-    read(themeKey, themes, "civic-brutalist"),
-    read(modeKey, modes, "system"),
-    false,
-  );
-
-  var controlsBound = false;
-  function bindControls() {
-    if (controlsBound) return;
-    controlsBound = true;
-    var settingsDialog = document.getElementById("report-settings");
-    document.querySelectorAll("[data-theme-settings-open]").forEach(function (control) {
-      control.addEventListener("click", function () {
-        if (settingsDialog && typeof settingsDialog.showModal === "function") {
-          settingsDialog.showModal();
-        } else if (settingsDialog) {
-          settingsDialog.setAttribute("open", "");
-        }
-      });
-    });
-    function closeDialog() {
-      if (!settingsDialog) return;
-      if (typeof settingsDialog.close === "function") {
-        settingsDialog.close();
-      } else {
-        settingsDialog.removeAttribute("open");
-      }
-    }
-    document.querySelectorAll("[data-theme-settings-close]").forEach(function (control) {
-      control.addEventListener("click", closeDialog);
-    });
-    if (settingsDialog) {
-      settingsDialog.addEventListener("click", function (event) {
-        if (event.target === settingsDialog) {
-          closeDialog();
-        }
-      });
-    }
-    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
-      control.addEventListener("change", function (event) {
-        apply(event.target.value, root.dataset.mode || "system", true);
-      });
-    });
-    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
-      control.addEventListener("change", function (event) {
-        apply(root.dataset.theme || "civic-brutalist", event.target.value, true);
-      });
-    });
-    apply(root.dataset.theme || "civic-brutalist", root.dataset.mode || "system", false);
-  }
-
-  document.addEventListener("DOMContentLoaded", bindControls);
-  window.addEventListener("load", bindControls);
-  if (document.readyState !== "loading") bindControls();
+    sync();
+  });
+  document.addEventListener("DOMContentLoaded", sync);
 })();
 </script>
 
@@ -119,57 +58,23 @@
   <meta name="twitter:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
 </head>
 <body class="report-page">
+  <div class="site-masthead">
+    <a class="site-brand" href="index.html" title="All reports">
+      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+      <span>WP Trend Watcher</span>
+    </a>
+    <button class="mode-toggle" type="button" data-mode-toggle aria-pressed="false" aria-label="Toggle light or dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path class="mode-fill" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/></svg>
+      <span class="mode-toggle-label">Mode</span>
+    </button>
+  </div>
   <header class="report-header report-hero">
   <div class="report-hero-copy">
     <div class="report-kicker">Weekly field notes · 2026-07-19</div>
     <h1 id="wordpress-trend-report-2026-07-19"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-07-19</h1>
     <p class="report-description">WordPress 7.1 Beta 1 now available, featuring persistent toolbar, iframed post editor, and enhanced styling controls, with testing encouraged for developers.</p>
   </div>
-  <button
-  class="settings-button"
-  type="button"
-  data-theme-settings-open
-  aria-haspopup="dialog"
-  aria-controls="report-settings"
-  aria-label="Open report settings"
-  title="Open report settings"
->
-  <span class="settings-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h7M15 7h5M4 17h3M11 17h9M11 4v6M7 14v6"/></svg>
-  </span>
-  <span class="settings-label sr-only">Display</span>
-  <span class="sr-only">Settings</span>
-</button>
 </header>
-  <dialog class="theme-settings-dialog" id="report-settings" aria-labelledby="report-settings-title">
-  <div>
-    <div class="theme-settings-header">
-      <h2 id="report-settings-title">Report settings</h2>
-      <button class="theme-settings-close" type="button" data-theme-settings-close aria-label="Close report settings">×</button>
-    </div>
-    <div class="theme-controls" aria-label="Report display settings">
-      <label>
-        <span>Style</span>
-        <select data-theme-control="theme" aria-label="Report visual style">
-          <option value="civic-brutalist">Civic Brutalist</option>
-          <option value="ink-editorial">Ink Editorial</option>
-          <option value="neon-observatory">Neon Observatory</option>
-        </select>
-      </label>
-      <label>
-        <span>Mode</span>
-        <select data-theme-control="mode" aria-label="Report color mode">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-    </div>
-    <div class="theme-settings-actions">
-      <button type="button" data-theme-settings-close>Done</button>
-    </div>
-  </div>
-</dialog>
   <div class="report-layout">
     <aside class="report-rail">
       <div class="report-rail-label">This issue</div>
