@@ -877,7 +877,67 @@ pre code {
   padding-top: 1.25rem;
 }
 
-/* Footer tagline */
+/* Previous / next report ------------------------------------------- */
+.report-pager {
+  border-top: 1px solid var(--rule-strong);
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+}
+
+.report-pager-link {
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.report-pager-next {
+  align-items: flex-end;
+  grid-column: 2;
+  text-align: right;
+}
+
+.report-pager-link:hover {
+  text-decoration: none;
+}
+
+.report-pager-link:hover .report-pager-title {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.report-pager-label {
+  color: var(--accent-text);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.report-pager-date {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.report-pager-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  max-width: 24rem;
+}
+
+/* Footer tagline
+.nav-footer-credit {
+  font-size: 0.9rem;
+  margin: 1rem 0 0;
+}
+
 .nav-footer-tagline {
   color: var(--text);
   font-size: 1.15rem;
@@ -925,6 +985,16 @@ pre code {
 
   .report-body {
     font-size: 1.0625rem;
+  }
+
+  .report-pager {
+    grid-template-columns: 1fr;
+  }
+
+  .report-pager-next {
+    align-items: flex-start;
+    grid-column: 1;
+    text-align: left;
   }
 
   .report-body table {
