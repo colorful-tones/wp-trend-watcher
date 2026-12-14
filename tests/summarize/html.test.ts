@@ -25,7 +25,7 @@ test("slugify produces stable lowercase-hyphenated strings", async () => {
   );
 
   // h1 id should be "weekly-summary"
-  assert.ok(html.includes('<h1 id="weekly-summary">'));
+  assert.ok(html.includes('<h1 id="weekly-summary"'));
   // h2 id should be "build-notes"
   assert.ok(html.includes('<h2 id="build-notes">'));
 });
@@ -184,10 +184,9 @@ test("generateHtmlReport wraps report header with h1 inside .report-header", asy
     fs.readFile(htmlPath, "utf8"),
   );
 
-  assert.ok(
-    html.includes(
-      '<h1 id="my-report-title"><a href="index.html" title="Back to all reports">My Report Title</a></h1>',
-    ),
+  assert.match(
+    html,
+    /<h1 id="my-report-title" style="[^"]*"><a href="index.html" title="Back to all reports">My Report Title<\/a><\/h1>/,
   );
 });
 
@@ -203,10 +202,9 @@ test("generateHtmlReport links only the title portion of the h1, leaving the dat
   const html = await readFile(htmlPath, "utf8");
 
   // Only "WordPress Trend Report" is inside the anchor.
-  assert.ok(
-    html.includes(
-      '<h1 id="wordpress-trend-report-2026-07-05"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-07-05</h1>',
-    ),
+  assert.match(
+    html,
+    /<h1 id="wordpress-trend-report-2026-07-05" style="[^"]*"><a href="index.html" title="Back to all reports">WordPress Trend Report<\/a> — 2026-07-05<\/h1>/,
     "h1 should link only the title, not the date",
   );
   // The date must not be inside the anchor (anchor closes before it).
@@ -226,7 +224,12 @@ test("generateHtmlReport leads with the SEO headline when the report has one", a
   );
   const html = await readFile(await generateHtmlReport(mdPath), "utf8");
 
-  assert.ok(html.includes('<h1 id="wordpress-trend-report-2026-07-05">A Real Headline</h1>'));
+  assert.ok(
+    html.includes(
+      '<h1 id="wordpress-trend-report-2026-07-05" style="view-transition-name: report-title-2026-07-05">A Real Headline</h1>',
+    ),
+  );
+  assert.ok(html.includes('class="report-hero-pulse" style="view-transition-name: report-pulse-2026-07-05"'));
   assert.ok(html.includes("The dek."));
 });
 
@@ -319,7 +322,7 @@ test("generateIndexPage renders generated report titles and descriptions on card
   const indexPath = await generateIndexPage(tmpDir);
   const html = await readFile(indexPath, "utf8");
 
-  assert.ok(html.includes('<span class="report-card-title">Block editor workflow changes</span>'));
+  assert.match(html, /<span class="report-card-title" style="[^"]*">Block editor workflow changes<\/span>/);
   assert.ok(html.includes('<span class="report-card-description">This week&#39;s changes affect editor testing and client delivery.</span>'));
 });
 
@@ -477,7 +480,9 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('href="https://nomadigital.dev"'));
   assert.ok(!html.includes("data-theme"));
   assert.ok(html.includes('class="report-hero-pulse"'));
-  assert.ok(html.includes('class="report-card-pulse"'));
+  assert.ok(html.includes('class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-21"'));
+  assert.ok(html.includes('style="view-transition-name: report-title-2026-06-21"'));
+  assert.ok(css.includes("@view-transition"));
   assert.ok(css.includes(".report-index-hero"));
 });
 

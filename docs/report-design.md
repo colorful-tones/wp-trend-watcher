@@ -47,3 +47,12 @@ The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, 
 ## Report navigation and footer
 
 Each report page ends with previous/next links to the neighboring dated reports (headline and date). Generating a report also rewrites its predecessor's HTML so the older page gains its "Next report" link; `pnpm regen-html` rebuilds all of them. Every footer credits the maintainer with links to damonacook.com and nomadigital.dev (`FOOTER_CREDIT` in `src/summarize/html.ts`).
+
+## Page transitions
+
+Pages opt in to cross-document view transitions with `@view-transition { navigation: auto }` (inside `prefers-reduced-motion: no-preference`). Browsers without support, and readers who prefer reduced motion, get ordinary navigation.
+
+- The masthead has its own transition name and stays fixed while the rest of the page changes.
+- Archive rows and report heroes share per-date names (`report-pulse-YYYY-MM-DD`, `report-title-YYYY-MM-DD`), so opening a report morphs the row's pulse and title into the hero. Names must be unique per page, so each date appears once.
+- Moving between two dated reports slides with time (older to newer slides left). A small `pagereveal` script in `<head>` picks the direction with a view transition type and skips the hero pulse sweep when arriving from the archive.
+- Everything else uses a short fade and rise.

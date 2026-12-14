@@ -94,6 +94,31 @@ const REPORT_MODE_SCRIPT = `<script>
 </script>`;
 
 /**
+ * Inline head script that tunes cross-document view transitions.
+ *
+ * Moving between two dated reports slides in the direction of time; arriving
+ * from the archive skips the hero pulse sweep because the archive row's pulse
+ * has already morphed into it. Browsers without cross-document view
+ * transitions never fire `pagereveal`, so nothing changes for them.
+ */
+const REPORT_TRANSITION_SCRIPT = `<script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\\d{4}-\\d{2}-\\d{2})\\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\\/)(index|page-\\d+)\\.html$|\\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>`;
+
+/**
  * Build the shared <head> assets: favicon, preloaded font, and mode script.
  *
  * @param prefix - Relative path from the page to the reports directory ("" or "../../")
@@ -104,6 +129,7 @@ function renderHeadAssets(prefix: string): string {
     `<link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">`,
     `<link rel="preload" href="${prefix}assets/${REPORT_PRIMARY_FONT_FILE}" as="font" type="font/woff2" crossorigin>`,
     REPORT_MODE_SCRIPT,
+    REPORT_TRANSITION_SCRIPT,
   ].join("\n  ");
 }
 
@@ -266,10 +292,13 @@ const REPORT_TAGLINE = "Keep the signal. Skip the noise.";
  * hero's bottom rule.
  *
  * @param values - One value per slot, oldest first
+ * @param reportDate - Report date; names the pulse so it can morph from the
+ *   archive row's pulse during a view transition
  * @returns Hero pulse markup
  */
-function renderHeroPulse(values: number[]): string {
-  return `<div class="report-hero-pulse">${renderPulse(values, { width: 1200, height: 72 })}</div>`;
+function renderHeroPulse(values: number[], reportDate?: string): string {
+  const name = reportDate ? ` style="view-transition-name: report-pulse-${reportDate}"` : "";
+  return `<div class="report-hero-pulse"${name}>${renderPulse(values, { width: 1200, height: 72 })}</div>`;
 }
 
 /**
@@ -428,9 +457,9 @@ async function writeReportHtml(
     const h1Inner = hasHeadline
       ? escapeHtml(seo.title)
       : `<a href="index.html" title="Back to all reports">${linkText}</a>${restText}`;
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}">${h1Inner}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}" style="view-transition-name: report-title-${date}">${h1Inner}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date), date)}\n</header>`;
   } else {
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 style="view-transition-name: report-title-${date}"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date), date)}\n</header>`;
   }
 
   // Build table of contents from h2 headings (if 2 or more exist)
@@ -738,9 +767,9 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
           : "";
       return `    <a href="${f}" class="report-card">
       <span class="report-card-date">${formattedDate}</span>
-      <span class="report-card-title">${escapeHtml(seo.title)}</span>
+      <span class="report-card-title" style="view-transition-name: report-title-${dateStr}">${escapeHtml(seo.title)}</span>
       <span class="report-card-description">${escapeHtml(seo.description)}</span>${labelHtml}
-      <span class="report-card-pulse">${renderPulse(pulseValues, { width: 160, height: 48, max: 8 })}</span>
+      <span class="report-card-pulse" style="view-transition-name: report-pulse-${dateStr}">${renderPulse(pulseValues, { width: 160, height: 48, max: 8 })}</span>
     </a>`;
     }),
   );
