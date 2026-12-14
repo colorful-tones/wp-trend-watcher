@@ -211,7 +211,10 @@
 <li><strong>PHP 8.6 Compatibility:</strong> Developers should begin testing existing plugins and themes against PHP 8.6 requirements as discussed in the recent Dev Chat (<a href="https://make.wordpress.org/core/2026/11/25/dev-chat-agenda-nov-25-2026/">Dev Chat Agenda</a>).</li>
 <li><strong>New Permissions API:</strong> Developers can now use <code>wp_get_ability()-&gt;execute()</code> to fetch content, users, and settings. This replaces manual permission checks with a standardized method that enforces data privacy automatically (<a href="https://make.wordpress.org/core/2026/11/24/core-abilities-for-content-users-and-settings-in-wordpress-7-2/">Core abilities for content, users, and settings in WordPress 7.2</a>).</li>
 <li><strong>Unified Inspector Logic:</strong> Because the editor inspector is now built with DataForm, developers must use the dual-registration approach (PHP for declaration and JS for logic) to ensure custom fields sync correctly between the Site Editor, Quick Edit, and Post Editor (<a href="https://make.wordpress.org/core/2026/11/24/extending-the-inspector-and-site-editor-screens-in-wordpress-7-2/">Extending the Inspector and Site Editor screens in WordPress 7.2</a>).</li>
-<li><strong>Revision Handling:</strong> For projects dealing with very large content changes, the new limits on <code>max_word_diff_line_length</code> and <code>max_changed_lines</code> will prevent memory crashes during revision diffing (<a href="https://make.wordpress.org/core/2026/11/25/revision-diffs-now-stop-before-they-time-out/">Revision diffs now stop before they time out</a>).</li>
+</ul>
+<p><strong>Coming in WordPress 7.3</strong></p>
+<ul>
+<li><strong>Revision Handling (ships in WordPress 7.3, not 7.2):</strong> For projects dealing with very large content changes, the new limits on <code>max_word_diff_line_length</code> and <code>max_changed_lines</code> will prevent memory crashes during revision diffing (<a href="https://make.wordpress.org/core/2026/11/25/revision-diffs-now-stop-before-they-time-out/">Revision diffs now stop before they time out</a>).</li>
 </ul>
 <p><strong>Gutenberg 24.5 Updates</strong></p>
 <ul>
