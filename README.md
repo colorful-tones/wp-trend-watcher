@@ -107,6 +107,7 @@ Both templates walk you through what's needed — takes about a minute.
 - Remove the three selectable report themes and the display settings dialog.
 - Add the pulse W logo and favicon.
 - Add pulse traces built from each report's article dates and the archive's weekly counts, turn the archive into a field log with the latest report as a lime panel, and tighten corner radii.
+- Add a highlighter title, numbered sections, color-block banners, violet lens rings, a paper grain in light mode, and the tagline in the page footers.
 
 ### 0.17.0
 

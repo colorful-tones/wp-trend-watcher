@@ -68,12 +68,15 @@
   --link: light-dark(#4f3fd0, #a99fff);
   --accent-text: light-dark(#5c7000, #b4d900);
   --mark: light-dark(#242238, #b4d900);
+  --violet-block: #4f3fd0;
+  --ring: light-dark(rgb(107 92 231 / 0.45), rgb(107 92 231 / 0.7));
   --dots: light-dark(rgb(36 34 56 / 0.2), rgb(244 241 232 / 0.2));
 
   --font-sans: "TikTok Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Lilex", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
   --radius: 3px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.4 -0.35'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
   --spike: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 14' fill='none'%3E%3Cpath d='M0 13H12L18 2L25 13L31 7L35 13H56' stroke='%23000' stroke-width='2' stroke-miterlimit='3'/%3E%3C/svg%3E");
   --measure: 42.5rem;
   --gutter: clamp(1rem, 4vw, 3rem);
@@ -95,8 +98,21 @@
 }
 
 html {
+  position: relative;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+}
+
+/* Very light paper grain in light mode only (transparent in dark). */
+html::before {
+  background: light-dark(rgb(36 34 56 / 0.07), transparent);
+  content: "";
+  inset: 0;
+  -webkit-mask: var(--grain);
+  mask: var(--grain);
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
 }
 
 body {
@@ -282,7 +298,20 @@ pre code {
 .report-hero {
   align-items: flex-end;
   padding: clamp(2.5rem, 7vw, 5rem) 0 calc(clamp(1.5rem, 4vw, 2.5rem) + 4.5rem);
+  overflow-x: clip;
   position: relative;
+}
+
+/* The lens from the social image: two violet rings behind the hero. */
+.report-hero::after {
+  background: radial-gradient(circle, transparent 0 60%, var(--ring) 60% 60.6%, transparent 60.6% 78%, var(--ring) 78% 78.4%, transparent 78.4%);
+  content: "";
+  height: 30rem;
+  pointer-events: none;
+  position: absolute;
+  right: -7rem;
+  top: -9rem;
+  width: 30rem;
 }
 
 /* Quiet dot-grid texture, fading toward the left edge. Static CSS. */
@@ -348,10 +377,21 @@ pre code {
 
 .report-hero h1 {
   font-size: clamp(2.4rem, 6.2vw, 4.25rem);
-  letter-spacing: -0.025em;
-  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
   margin: 0 0 1.25rem;
   text-wrap: balance;
+}
+
+/* Highlighter swipe: lime block, ink text in both modes. */
+.hero-mark {
+  background: var(--lime);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--ink);
+  padding: 0 0.12em;
+  white-space: nowrap;
 }
 
 .report-hero h1 a {
@@ -399,6 +439,7 @@ pre code {
 }
 
 .toc ul {
+  counter-reset: toc;
   list-style: none;
   margin: 0;
 }
@@ -416,6 +457,17 @@ pre code {
   padding: 0.3rem 0 0.3rem 0.75rem;
 }
 
+.toc a::before {
+  color: var(--accent-text);
+  content: counter(toc, decimal-leading-zero);
+  counter-increment: toc;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-right: 0.6rem;
+}
+
 .toc a:hover {
   border-left-color: var(--lime);
   color: var(--text);
@@ -428,6 +480,7 @@ pre code {
 
 /* Reading column ------------------------------------------------------ */
 .report-body {
+  counter-reset: section;
   font-size: 1.125rem;
   line-height: 1.65;
 }
@@ -462,6 +515,23 @@ pre code {
 
 .report-body > h2:not(:first-child) {
   margin-top: 3.75rem;
+}
+
+/* Section numbers in Lilex, on the rule opposite the spike. */
+.report-body > h2 {
+  counter-increment: section;
+}
+
+.report-body > h2::after {
+  color: var(--muted);
+  content: counter(section, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  position: absolute;
+  right: 0;
+  top: 0.9rem;
 }
 
 /* A single signal spike sitting on each section rule. */
@@ -532,12 +602,16 @@ pre code {
 
 /* Editorial pages: scope banner and data tables */
 .report-body blockquote {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--lime);
+  background: var(--lime);
   border-radius: var(--radius);
-  margin: 1.25rem 0 1.5rem;
-  padding: 1rem 1.25rem 0.1rem;
+  color: var(--ink);
+  margin: 1.5rem 0 2rem;
+  padding: 1.25rem 1.5rem 0.4rem;
+}
+
+.report-body blockquote a {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .report-body table {
@@ -593,15 +667,14 @@ pre code {
 
 .report-index-notice {
   align-items: baseline;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-left: 4px solid var(--lime);
+  background: var(--violet-block);
   border-radius: var(--radius);
+  color: var(--cream);
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 0.85rem;
   margin-top: 2rem;
-  padding: 0.85rem 1.1rem;
+  padding: 1rem 1.4rem;
 }
 
 .report-index-notice-label {
@@ -617,12 +690,17 @@ pre code {
 }
 
 .report-index-notice a {
-  font-weight: 700;
+  color: var(--cream);
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .report-index-notice-meta {
-  color: var(--muted);
+  color: var(--cream);
   font-size: 0.9rem;
+  opacity: 0.85;
 }
 
 .report-index-archive {
@@ -802,6 +880,15 @@ pre code {
   font-size: 0.9rem;
   margin-top: 4rem;
   padding-top: 1.25rem;
+}
+
+/* Footer tagline */
+.nav-footer-tagline {
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
 }
 
 /* Small screens ------------------------------------------------------- */

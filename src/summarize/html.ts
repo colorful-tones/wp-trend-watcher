@@ -259,6 +259,20 @@ async function ensureReportStylesheet(reportsDir: string): Promise<string> {
 }
 
 /**
+ * Wrap the first occurrence of a phrase in a highlighter mark.
+ *
+ * @param html - Heading markup (already escaped where needed)
+ * @param phrase - Plain phrase to highlight
+ * @returns The markup with the phrase wrapped in `<mark class="hero-mark">`
+ */
+function markPhrase(html: string, phrase: string): string {
+  return html.replace(phrase, `<mark class="hero-mark">${phrase}</mark>`);
+}
+
+/** Tagline shown in the footer and contents rail. */
+const REPORT_TAGLINE = "Keep the signal. Skip the noise.";
+
+/**
  * Render the full-width pulse that closes a page hero. It doubles as the
  * hero's bottom rule.
  *
@@ -315,9 +329,9 @@ export async function generateHtmlReport(mdPath: string): Promise<string> {
     const dashIdx = h1Match[1].indexOf(" — ");
     const linkText = dashIdx >= 0 ? h1Match[1].slice(0, dashIdx) : h1Match[1];
     const restText = dashIdx >= 0 ? h1Match[1].slice(dashIdx) : "";
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}"><a href="index.html" title="Back to all reports">${linkText}</a>${restText}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}"><a href="index.html" title="Back to all reports">${markPhrase(linkText, "Trend Report")}</a>${restText}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
   } else {
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1><a href="index.html" title="Back to all reports">WordPress ${markPhrase("Trend Report", "Trend Report")}</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
   }
 
   // Build table of contents from h2 headings (if 2 or more exist)
@@ -355,7 +369,7 @@ ${analyticsScript}
   <div class="report-layout">
     <aside class="report-rail">
       <div class="report-rail-label">This issue</div>
-      <p>${date}<br>Human-reviewed report</p>
+      <p>${date}<br>${REPORT_TAGLINE}</p>
       ${tocHtml}
     </aside>
     <main class="report-main">
@@ -365,6 +379,7 @@ ${analyticsScript}
     </main>
   </div>
   <footer class="nav-footer">
+    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
     <a href="index.html">← Back to Reports</a>
     <span class="nav-footer-separator">·</span>
     <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
@@ -496,7 +511,7 @@ ${buildAnalyticsScript()}
   <header class="report-header report-hero">
   <div class="report-hero-copy">
     <div class="report-kicker">${escapeHtml(kicker)}</div>
-    <h1><a href="${depthPrefix}index.html" title="Back to all reports">${escapeHtml(h1)}</a></h1>
+    <h1><a href="${depthPrefix}index.html" title="Back to all reports">${markPhrase(escapeHtml(h1), "2026")}</a></h1>
     <p class="report-description">${escapeHtml(seo.description)}</p>
   </div>
   ${renderHeroPulse(await readArchiveSeries(reportsDir))}
@@ -514,6 +529,7 @@ ${buildAnalyticsScript()}
     </main>
   </div>
   <footer class="nav-footer">
+    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
     <a href="${depthPrefix}index.html">← Back to Reports</a>
     <span class="nav-footer-separator">·</span>
     <a class="repo-link" href="${GITHUB_REPO_URL}">View on GitHub ↗</a>
@@ -661,8 +677,8 @@ ${analyticsScript}
   <header class="report-header report-hero report-index-hero">
     <div class="report-hero-copy">
       <div class="report-kicker">Weekly field notes · archive</div>
-      <h1>What’s moving<br>in WordPress?</h1>
-      <p class="report-description">A browsable archive of human-reviewed reports for people who build, maintain, and think about WordPress for a living.</p>
+      <h1>What’s moving<br>in <mark class="hero-mark">WordPress</mark>?</h1>
+      <p class="report-description">${REPORT_TAGLINE} A weekly read of the WordPress ecosystem for people who build with it: releases, tools, and what they mean. Summarized by a local model, reviewed by me.</p>
     </div>
     <div class="report-index-count"><strong>${reportCount}</strong><span>weekly reports<br>in the archive</span></div>
     ${renderHeroPulse(archiveSeries)}
@@ -678,6 +694,7 @@ ${page === 1 ? renderYearInReviewNotice(yearInReview) : ""}  <section class="rep
 ${renderIndexPagination(page, pageCount)}
   </section>
   <footer class="nav-footer">
+    <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
     <p>
       <a class="repo-link" href="${GITHUB_REPO_URL}">View the project on GitHub ↗</a>
       &nbsp;·&nbsp;

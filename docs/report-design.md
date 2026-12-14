@@ -33,3 +33,11 @@ The mark is a lime pulse line drawn as a W. Source files are in `assets/logo/`; 
 ## Pulse traces
 
 Decorative SVG traces are generated at build time by `src/summarize/pulse.ts`, with no JavaScript. A report's hero and its archive row show articles published per day in the report's week (from the dates in Source Articles). The archive and year-in-review heroes show articles analyzed per weekly report, oldest first. A small spike on each section rule echoes the logo.
+
+## Personality
+
+- Hero titles are weight 800 with one phrase on a lime highlighter block (ink text in both modes, so it keeps contrast).
+- Sections are numbered in Lilex, in the contents rail and on each section rule.
+- Violet lens rings from the social image sit behind heroes; light mode has a very light paper grain (transparent in dark).
+- Color blocks mark the moments that matter: the latest report, the year-in-review scope banner (lime), and the archive's year-in-review notice (violet).
+- The tagline "Keep the signal. Skip the noise." appears in the contents rail, the index intro and every footer. The index intro copy is first person; edit it in `generateIndexPage` in `src/summarize/html.ts`.
