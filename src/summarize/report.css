@@ -1218,6 +1218,42 @@ pre code {
   }
 }
 
+/* The logo draws itself: once on the first page of a session (the head script
+   sets .mark-intro), again whenever the brand is hovered or focused, and as
+   the footer mark scrolls into view where scroll-driven animation exists. */
+@keyframes mark-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.site-mark path {
+  stroke-dasharray: 1 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark-intro .site-masthead .site-mark path {
+    animation: mark-draw 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) 0.15s both;
+  }
+
+  .site-brand:hover .site-mark path,
+  .site-brand:focus-visible .site-mark path {
+    animation: mark-draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .site-footer-brand .site-mark path {
+      animation: mark-draw linear both;
+      animation-range: entry 20% entry 100%;
+      animation-timeline: view();
+    }
+  }
+}
+
 /* The hero pulse sweeps in left to right, like a monitor trace. */
 @keyframes pulse-sweep {
   from {

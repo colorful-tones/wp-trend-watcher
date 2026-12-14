@@ -54,12 +54,22 @@ const REPORTS_PER_INDEX_PAGE = 6;
  *
  * The page follows the system color scheme by default. Only an explicit
  * choice made with the toggle is stored (`light` or `dark`), and it is applied
- * to `<html data-mode>` before first paint to avoid a flash.
+ * to `<html data-mode>` before first paint to avoid a flash. It also flags the
+ * first page of a session so the logo can draw itself once.
  */
 const REPORT_MODE_SCRIPT = `<script>
 (function () {
   var root = document.documentElement;
   var key = "wp-trend-watcher-mode";
+  try {
+    // Draw the logo once per browsing session, on the first page viewed.
+    if (!window.sessionStorage.getItem("wp-trend-watcher-intro")) {
+      root.classList.add("mark-intro");
+      window.sessionStorage.setItem("wp-trend-watcher-intro", "1");
+    }
+  } catch (_error) {
+    // Skip the intro when storage is unavailable.
+  }
   try {
     var saved = window.localStorage.getItem(key);
     if (saved === "light" || saved === "dark") root.dataset.mode = saved;
@@ -145,7 +155,7 @@ function renderHeadAssets(prefix: string): string {
 function renderMasthead(prefix: string): string {
   return `<div class="site-masthead">
     <a class="site-brand" href="${prefix}index.html" title="All reports">
-      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
       <span>WP Trend Watcher</span>
     </a>
     <button class="mode-toggle" type="button" data-mode-toggle aria-pressed="false" aria-label="Toggle light or dark mode">
@@ -330,7 +340,7 @@ function renderFooter(prefix: string): string {
   return `<footer class="nav-footer">
     <div class="site-footer-main">
       <div class="site-footer-brand">
-        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
         <p class="nav-footer-tagline">${REPORT_TAGLINE}</p>
         <p class="site-footer-blurb">A weekly, human-reviewed read of the WordPress ecosystem.</p>
       </div>

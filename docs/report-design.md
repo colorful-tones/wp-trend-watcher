@@ -56,3 +56,7 @@ Pages opt in to cross-document view transitions with `@view-transition { navigat
 - Archive rows and report heroes share per-date names (`report-pulse-YYYY-MM-DD`, `report-title-YYYY-MM-DD`), so opening a report morphs the row's pulse and title into the hero. Names must be unique per page, so each date appears once.
 - Moving between two dated reports slides with time (older to newer slides left). A small `pagereveal` script in `<head>` picks the direction with a view transition type and skips the hero pulse sweep when arriving from the archive.
 - Everything else uses a short fade and rise.
+
+## Logo animation
+
+The `.site-mark` pulse W draws itself with a stroke-dash animation (`pathLength="1"`, CSS only): once on the first page of a browser session (the head script sets `.mark-intro` and remembers it in `sessionStorage`), again whenever the masthead brand is hovered or focused, and as the footer mark scrolls into view where scroll-driven animations are supported. Reduced-motion readers see the static mark.

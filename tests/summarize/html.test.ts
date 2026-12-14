@@ -454,6 +454,7 @@ test("generateHtmlReport links a shared external stylesheet", { concurrency: fal
   assert.ok(html.includes('class="site-masthead"'));
   assert.ok(html.includes("data-mode-toggle"));
   assert.ok(html.includes("wp-trend-watcher-mode"));
+  assert.ok(html.includes('<path pathLength="1"'), "logo path should be animatable");
   assert.ok(html.includes('<link rel="icon" href="assets/favicon.svg"'));
   assert.ok(!html.includes("data-theme"));
   assert.ok(!html.includes("<dialog"));
