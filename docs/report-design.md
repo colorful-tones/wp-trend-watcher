@@ -29,3 +29,7 @@ TikTok Sans (text and display) and Lilex (kickers, dates, code) are self-hosted 
 ## Logo
 
 The mark is a lime pulse line drawn as a W. Source files are in `assets/logo/`; the favicon is copied to `reports/assets/favicon.svg`, and the masthead draws the mark inline so it can change color with the mode.
+
+## Pulse traces
+
+Decorative SVG traces are generated at build time by `src/summarize/pulse.ts`, with no JavaScript. A report's hero and its archive row show articles published per day in the report's week (from the dates in Source Articles). The archive and year-in-review heroes show articles analyzed per weekly report, oldest first. A small spike on each section rule echoes the logo.

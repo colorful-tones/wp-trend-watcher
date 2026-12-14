@@ -4,6 +4,8 @@ import {
   extractReportSeoMetadata,
   type ReportSeoMetadata,
 } from "./report.js";
+import { parseReportFacts } from "../stats/compute.js";
+import { countArticlesByDay, renderPulse } from "./pulse.js";
 import {
   renderMarkdown,
   renderReportBody,
@@ -257,6 +259,33 @@ async function ensureReportStylesheet(reportsDir: string): Promise<string> {
 }
 
 /**
+ * Render the full-width pulse that closes a page hero. It doubles as the
+ * hero's bottom rule.
+ *
+ * @param values - One value per slot, oldest first
+ * @returns Hero pulse markup
+ */
+function renderHeroPulse(values: number[]): string {
+  return `<div class="report-hero-pulse">${renderPulse(values, { width: 1200, height: 72 })}</div>`;
+}
+
+/**
+ * Read articles analyzed for every weekly report, oldest first.
+ *
+ * @param reportsDir - Absolute path to the reports directory
+ * @returns One value per report with a Markdown source and a Build Notes count
+ */
+async function readArchiveSeries(reportsDir: string): Promise<number[]> {
+  const files = (await readdir(reportsDir)).filter((f) => /^\d{4}-\d{2}-\d{2}\.md$/.test(f)).sort();
+  const series: number[] = [];
+  for (const file of files) {
+    const facts = parseReportFacts(file, await readFile(join(reportsDir, file), "utf8"));
+    if (facts?.articlesAnalyzed != null) series.push(facts.articlesAnalyzed);
+  }
+  return series;
+}
+
+/**
  * Generate a styled HTML report from a Markdown report file.
  *
  * Reads the Markdown, converts to HTML via the shared renderer, writes the
@@ -286,9 +315,9 @@ export async function generateHtmlReport(mdPath: string): Promise<string> {
     const dashIdx = h1Match[1].indexOf(" — ");
     const linkText = dashIdx >= 0 ? h1Match[1].slice(0, dashIdx) : h1Match[1];
     const restText = dashIdx >= 0 ? h1Match[1].slice(dashIdx) : "";
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}"><a href="index.html" title="Back to all reports">${linkText}</a>${restText}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1 id="${h1Id}"><a href="index.html" title="Back to all reports">${linkText}</a>${restText}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
   } else {
-    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n</header>`;
+    headerHtml = `<header class="report-header report-hero">\n  <div class="report-hero-copy">\n    <div class="report-kicker">Weekly field notes · ${date}</div>\n    <h1><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — ${date}</h1>\n    <p class="report-description">${escapeHtml(seo.description)}</p>\n  </div>\n  ${renderHeroPulse(countArticlesByDay(md, date))}\n</header>`;
   }
 
   // Build table of contents from h2 headings (if 2 or more exist)
@@ -470,6 +499,7 @@ ${buildAnalyticsScript()}
     <h1><a href="${depthPrefix}index.html" title="Back to all reports">${escapeHtml(h1)}</a></h1>
     <p class="report-description">${escapeHtml(seo.description)}</p>
   </div>
+  ${renderHeroPulse(await readArchiveSeries(reportsDir))}
 </header>
   <div class="report-layout">
     <aside class="report-rail">
@@ -548,6 +578,7 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
   const analyticsScript = buildAnalyticsScript();
   const files = await readdir(reportsDir);
   const yearInReview = (await findYearInReviewPages(reportsDir))[0];
+  const archiveSeries = await readArchiveSeries(reportsDir);
   const htmlFiles = files
     .filter((f) => f.endsWith(".html") && f !== "index.html" && !/^page-\d+\.html$/.test(f))
     .sort()
@@ -567,11 +598,11 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
         description: REPORT_SEO_DESCRIPTION,
       };
       let seo = fallback;
+      let pulseValues: number[] = [];
       try {
-        seo = extractReportSeoMetadata(
-          await readFile(join(reportsDir, `${dateStr}.md`), "utf8"),
-          fallback,
-        );
+        const markdown = await readFile(join(reportsDir, `${dateStr}.md`), "utf8");
+        seo = extractReportSeoMetadata(markdown, fallback);
+        pulseValues = countArticlesByDay(markdown, dateStr);
       } catch {
         // Older generated reports may not have a Markdown source beside them.
       }
@@ -591,6 +622,7 @@ export async function generateIndexPage(reportsDir: string): Promise<string> {
       <span class="report-card-date">${formattedDate}</span>
       <span class="report-card-title">${escapeHtml(seo.title)}</span>
       <span class="report-card-description">${escapeHtml(seo.description)}</span>${labelHtml}
+      <span class="report-card-pulse">${renderPulse(pulseValues, { width: 160, height: 48, max: 8 })}</span>
     </a>`;
     }),
   );
@@ -633,6 +665,7 @@ ${analyticsScript}
       <p class="report-description">A browsable archive of human-reviewed reports for people who build, maintain, and think about WordPress for a living.</p>
     </div>
     <div class="report-index-count"><strong>${reportCount}</strong><span>weekly reports<br>in the archive</span></div>
+    ${renderHeroPulse(archiveSeries)}
   </header>
 ${page === 1 ? renderYearInReviewNotice(yearInReview) : ""}  <section class="report-index-archive" aria-labelledby="recent-reports-title">
     <div class="report-index-heading">

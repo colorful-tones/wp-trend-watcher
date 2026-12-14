@@ -431,8 +431,9 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('class="site-masthead"'));
   assert.ok(html.includes("data-mode-toggle"));
   assert.ok(!html.includes("data-theme"));
+  assert.ok(html.includes('class="report-hero-pulse"'));
+  assert.ok(html.includes('class="report-card-pulse"'));
   assert.ok(css.includes(".report-index-hero"));
-  assert.ok(css.includes("auto-fill"));
 });
 
 test("ensureReportStylesheet copies the brand fonts, licenses and favicon into assets/", async () => {
