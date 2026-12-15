@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WP Trend Watcher: 2026 in Review (Six Months of Reports)</title>
+  <link rel="stylesheet" href="../../assets/report.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../../assets/tiktok-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var key = "wp-trend-watcher-mode";
+  try {
+    // Draw the logo once per browsing session, on the first page viewed.
+    if (!window.sessionStorage.getItem("wp-trend-watcher-intro")) {
+      root.classList.add("mark-intro");
+      window.sessionStorage.setItem("wp-trend-watcher-intro", "1");
+    }
+  } catch (_error) {
+    // Skip the intro when storage is unavailable.
+  }
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") root.dataset.mode = saved;
+  } catch (_error) {
+    // Follow the system setting when storage is unavailable.
+  }
+  function choice() {
+    return root.dataset.mode || "system";
+  }
+  function sync() {
+    document.querySelectorAll("[data-mode-option]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.dataset.modeOption === choice() ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest("[data-mode-option]");
+    if (!button) return;
+    var next = button.dataset.modeOption;
+    try {
+      if (next === "light" || next === "dark") {
+        root.dataset.mode = next;
+        window.localStorage.setItem(key, next);
+      } else {
+        delete root.dataset.mode;
+        window.localStorage.removeItem(key);
+      }
+    } catch (_error) {
+      // Continue without persistence.
+    }
+    sync();
+  });
+  document.addEventListener("DOMContentLoaded", sync);
+})();
+</script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
+
+  <meta name="description" content="Six months and 27 weekly WordPress trend reports, from June 12 to December 14, 2026: the numbers, what I learned, and questions for the community.">
+  <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/year-in-review/2026/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WP Trend Watcher">
+  <meta property="og:title" content="WP Trend Watcher: 2026 in Review (Six Months of Reports)">
+  <meta property="og:description" content="Six months and 27 weekly WordPress trend reports, from June 12 to December 14, 2026: the numbers, what I learned, and questions for the community.">
+  <meta property="og:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+  <meta property="og:url" content="https://colorful-tones.github.io/wp-trend-watcher/year-in-review/2026/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WP Trend Watcher: 2026 in Review (Six Months of Reports)">
+  <meta name="twitter:description" content="Six months and 27 weekly WordPress trend reports, from June 12 to December 14, 2026: the numbers, what I learned, and questions for the community.">
+  <meta name="twitter:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+</head>
+<body class="report-page">
+  <div class="site-masthead">
+    <a class="site-brand" href="../../index.html" title="All reports">
+      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+      <span>WP Trend Watcher</span>
+    </a>
+<div class="mode-switch" role="group" aria-label="Color mode">
+      <button type="button" data-mode-option="system" aria-pressed="false" title="Match system" aria-label="System">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" data-mode-option="light" aria-pressed="false" title="Light" aria-label="Light">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-mode-option="dark" aria-pressed="false" title="Dark" aria-label="Dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+  <header class="report-header report-hero">
+  <div class="report-hero-copy">
+    <div class="report-kicker">Six months of weekly reports · June 12 – December 14, 2026</div>
+    <h1><a href="../../index.html" title="Back to all reports">WP Trend Watcher: 2026 in Review</a></h1>
+    <p class="report-description">Six months and 27 weekly WordPress trend reports, from June 12 to December 14, 2026: the numbers, what I learned, and questions for the community.</p>
+  </div>
+  <div class="report-hero-pulse"><svg class="pulse" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 56 H9.8 L22.2 41.7 L33.4 60.3 L44.6 56 H54.2 L66.7 31.5 L77.9 63.3 L89.1 56 H98.7 L111.1 41.7 L122.3 60.3 L133.5 56 H143.1 L155.6 23.4 L166.8 65.8 L178.0 56 H187.6 L200.0 39.7 L211.2 60.9 L222.4 56 H232.0 L244.4 31.5 L255.6 63.3 L266.8 56 H276.4 L288.9 23.4 L300.1 65.8 L311.3 56 H320.9 L333.3 23.4 L344.5 65.8 L355.7 56 H365.3 L377.8 17.3 L389.0 67.6 L400.2 56 H409.8 L422.2 29.5 L433.4 64.0 L444.6 56 H454.2 L466.7 29.5 L477.9 64.0 L489.1 56 H498.7 L511.1 37.7 L522.3 61.5 L533.5 56 H543.1 L555.6 33.6 L566.8 62.7 L578.0 56 H587.6 L600.0 27.5 L611.2 64.6 L622.4 56 H632.0 L644.4 31.5 L655.6 63.3 L666.8 56 H676.4 L688.9 27.5 L700.1 64.6 L711.3 56 H720.9 L733.3 47.8 L744.5 58.4 L755.7 56 H765.3 L777.8 31.5 L789.0 63.3 L800.2 56 H809.8 L822.2 37.7 L833.4 61.5 L844.6 56 H854.2 L866.7 29.5 L877.9 64.0 L889.1 56 H898.7 L911.1 35.6 L922.3 62.1 L933.5 56 H943.1 L955.6 35.6 L966.8 62.1 L978.0 56 H987.6 L1000.0 29.5 L1011.2 64.0 L1022.4 56 H1032.0 L1044.4 5.0 L1055.6 70.0 L1066.8 56 H1076.4 L1088.9 37.7 L1100.1 61.5 L1111.3 56 H1120.9 L1133.3 43.8 L1144.5 59.7 L1155.7 56 H1165.3 L1177.8 3.0 L1189.0 70.0 L1200.2 56 H1200" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></div>
+</header>
+  <div class="report-layout">
+    <aside class="report-rail">
+      <div class="report-rail-label">Scope</div>
+      <p>Six months, not a full year<br>Human-reviewed</p>
+      <nav class="toc">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#scope-this-is-six-months-not-a-full-year">Scope: this is six months, not a full year</a></li>
+    <li><a href="#the-numbers">The numbers</a></li>
+    <li><a href="#themes-across-the-reports">Themes across the reports</a></li>
+    <li><a href="#what-the-reports-got-wrong-or-missed">What the reports got wrong or missed</a></li>
+    <li><a href="#what-i-use-this-for">What I use this for</a></li>
+    <li><a href="#questions-for-you">Questions for you</a></li>
+    <li><a href="#what-s-next">What's next</a></li>
+  </ul>
+</nav>
+    </aside>
+    <main class="report-main">
+      <div class="report-body">
+      <h2 id="scope-this-is-six-months-not-a-full-year">Scope: this is six months, not a full year</h2>
+<blockquote>
+<p><strong>This is not a full year.</strong> WP Trend Watcher published its first report on June 12, 2026, so this review covers <strong>27 weekly reports over about six months</strong> (June 12 – December 14, 2026). I'm calling it a year in review because it's the end of the year and a good moment to look back, and because I want your input before planning what comes next. Every count below means &quot;since June&quot;, not &quot;this year&quot;.</p>
+</blockquote>
+<h2 id="the-numbers">The numbers</h2>
+<p>Window: June 12 – December 14, 2026 (185 days). Counts come from the reports' own Build Notes and Source Articles sections in this repository (<code>pnpm stats</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weekly reports published</td>
+<td>27</td>
+</tr>
+<tr>
+<td>Gap between reports</td>
+<td>5–9 days (about 7 on average)</td>
+</tr>
+<tr>
+<td>Articles analyzed</td>
+<td>336 (4–26 per report, 12.4 on average)</td>
+</tr>
+<tr>
+<td>Tokens used</td>
+<td>368,264 prompt + 57,485 completion</td>
+</tr>
+<tr>
+<td>Estimated model cost</td>
+<td>$0.00 (every report used a local model)</td>
+</tr>
+<tr>
+<td>Human review time</td>
+<td>about 437 minutes in total (about 16 per report), self-reported</td>
+</tr>
+<tr>
+<td>Reports with a &quot;What I'm Watching&quot; note</td>
+<td>27 of 27</td>
+</tr>
+</tbody>
+</table>
+<h3 id="reports-per-month">Reports per month</h3>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>June (from the 12th)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>July</td>
+<td>4</td>
+</tr>
+<tr>
+<td>August</td>
+<td>5</td>
+</tr>
+<tr>
+<td>September</td>
+<td>4</td>
+</tr>
+<tr>
+<td>October</td>
+<td>4</td>
+</tr>
+<tr>
+<td>November</td>
+<td>4</td>
+</tr>
+<tr>
+<td>December (through the 14th)</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="where-the-articles-came-from">Where the articles came from</h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Articles</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Make Core</td>
+<td>203</td>
+<td>60%</td>
+</tr>
+<tr>
+<td>WordPress.org News</td>
+<td>40</td>
+<td>12%</td>
+</tr>
+<tr>
+<td>ACF Blog</td>
+<td>31</td>
+<td>9%</td>
+</tr>
+<tr>
+<td>Gutenberg Times</td>
+<td>23</td>
+<td>7%</td>
+</tr>
+<tr>
+<td>WordPress.org AI</td>
+<td>19</td>
+<td>6%</td>
+</tr>
+<tr>
+<td>WordPress Developer Blog</td>
+<td>12</td>
+<td>4%</td>
+</tr>
+<tr>
+<td>ACF Chat Fridays</td>
+<td>5</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>ACF Releases</td>
+<td>3</td>
+<td>1%</td>
+</tr>
+</tbody>
+</table>
+<p>Three caveats. &quot;Articles analyzed&quot; counts what the collector picked up for that week, not everything published about WordPress. Review time is my own rounded estimate from each report's Build Notes. And Make Core is 60% of the mix, which is a strength (first-party signal) and also a blind spot (few community or agency voices).</p>
+<h2 id="themes-across-the-reports">Themes across the reports</h2>
+<p>These six themes come from reading the Emerging Trends section of all 27 reports. Each links to the reports that support it. Report counts are keyword matches, a rough measure of how often a topic came up and not of how important it was.</p>
+<h3 id="1-two-release-cycles-tracked-from-planning-to-launch">1. Two release cycles, tracked from planning to launch</h3>
+<p>Most weeks, the biggest story was where WordPress was in its release cycle. The reports followed WordPress 7.1 from roadmap (June) through betas and release candidates to its August 19 launch, then WordPress 7.2 from its September kickoff to the December 8 release. The latest report covers a proposed 2027 schedule of three major releases. Reports: <a href="../../2026-06-21.html">2026-06-21</a>, <a href="../../2026-07-05.html">2026-07-05</a>, <a href="../../2026-08-10.html">2026-08-10</a>, <a href="../../2026-08-24.html">2026-08-24</a>, <a href="../../2026-09-13.html">2026-09-13</a>, <a href="../../2026-10-13.html">2026-10-13</a>, <a href="../../2026-11-24.html">2026-11-24</a>, <a href="../../2026-12-14.html">2026-12-14</a>.</p>
+<h3 id="2-ai-plumbing-arriving-in-core">2. AI plumbing arriving in core</h3>
+<p>&quot;AI&quot; here mostly means infrastructure, not features. The Abilities API shows up by name in 9 reports, from the read-only abilities planned for 7.1 to the core abilities for content, users, and settings in 7.2. The MCP Adapter, the move toward &quot;agentic&quot; workflows, and the question of how maintainers handle AI-generated pull requests round it out. One report also pointed out that AI tooling for security scanning and a public policy letter on open-weight models are different things and shouldn't be read as one trend. Reports: <a href="../../2026-07-05.html">2026-07-05</a>, <a href="../../2026-08-03.html">2026-08-03</a>, <a href="../../2026-08-30.html">2026-08-30</a>, <a href="../../2026-10-13.html">2026-10-13</a>, <a href="../../2026-10-26.html">2026-10-26</a>, <a href="../../2026-11-02.html">2026-11-02</a>, <a href="../../2026-12-01.html">2026-12-01</a>, <a href="../../2026-12-14.html">2026-12-14</a>.</p>
+<h3 id="3-the-editor-keeps-getting-more-capable-styling-and-structure">3. The editor keeps getting more capable styling and structure</h3>
+<p>7.1 added responsive styling and pseudo-state styles for blocks, with the post editor always iframed. 7.2 moved the editor inspector to DataForm and added Entity Fields and Entity Actions APIs. Gutenberg releases kept adding consistent design controls across blocks. For theme and block developers this theme carried the most &quot;test your blocks again&quot; items. Reports: <a href="../../2026-06-21.html">2026-06-21</a>, <a href="../../2026-07-19.html">2026-07-19</a>, <a href="../../2026-08-03.html">2026-08-03</a>, <a href="../../2026-08-10.html">2026-08-10</a>, <a href="../../2026-08-24.html">2026-08-24</a>, <a href="../../2026-09-20.html">2026-09-20</a>, <a href="../../2026-10-04.html">2026-10-04</a>, <a href="../../2026-12-01.html">2026-12-01</a>.</p>
+<h3 id="4-security-work-moved-from-reaction-to-process">4. Security work moved from reaction to process</h3>
+<p>The reports tracked WordPress security releases (7.0.2 in July, 7.0.3 in August) and ACF 6.8.5 security fixes. Later reports shifted to process: the Core Security Initiative's automation of a security release, the Secrets API for credentials (named in 5 reports), and an automated plugin compatibility test run against the top 100 plugins. Reports: <a href="../../2026-07-05.html">2026-07-05</a>, <a href="../../2026-07-19.html">2026-07-19</a>, <a href="../../2026-08-10.html">2026-08-10</a>, <a href="../../2026-08-30.html">2026-08-30</a>, <a href="../../2026-11-02.html">2026-11-02</a>, <a href="../../2026-11-16.html">2026-11-16</a>, <a href="../../2026-12-06.html">2026-12-06</a>.</p>
+<h3 id="5-real-time-collaboration-is-still-being-designed">5. Real-time collaboration is still being designed</h3>
+<p>Collaboration came up from July through December, and the approach changed. Reports from September describe a move from a client-side CRDT model to a server-aware one, and October's report covers testing three sync engines. The most recent report adds a proposal for release channels (Stable, Preview, Dev, Canary) partly to test features like this on real sites. Reports: <a href="../../2026-07-19.html">2026-07-19</a>, <a href="../../2026-09-20.html">2026-09-20</a>, <a href="../../2026-09-27.html">2026-09-27</a>, <a href="../../2026-10-20.html">2026-10-20</a>, <a href="../../2026-12-14.html">2026-12-14</a>.</p>
+<h3 id="6-compatibility-changes-that-land-on-your-plugins-and-themes">6. Compatibility changes that land on your plugins and themes</h3>
+<p>Smaller items with real upgrade work: the React 19 upgrade (delayed beyond 7.1, then on the 7.2 roadmap), the jQuery 4 roadmap and jQuery Migrate in 7.2, PHP 8.6 compatibility, Dashicons moving to SVG, script concatenation defaulting to off, and the <code>NO_BACKSLASH_ESCAPES</code> SQL mode change. Reports: <a href="../../2026-06-21.html">2026-06-21</a>, <a href="../../2026-07-26.html">2026-07-26</a>, <a href="../../2026-09-20.html">2026-09-20</a>, <a href="../../2026-10-13.html">2026-10-13</a>, <a href="../../2026-11-10.html">2026-11-10</a>, <a href="../../2026-11-24.html">2026-11-24</a>.</p>
+<h3 id="behind-the-scenes-contributor-infrastructure">Behind the scenes: contributor infrastructure</h3>
+<p>A quieter thread, mostly from Make Core: Gutenberg and core sync issues, GitHub Actions hardening, the move from Jest to Vitest, and PHPUnit time falling from 32 to 21 minutes. Reports: <a href="../../2026-06-21.html">2026-06-21</a>, <a href="../../2026-07-19.html">2026-07-19</a>, <a href="../../2026-09-27.html">2026-09-27</a>, <a href="../../2026-10-20.html">2026-10-20</a>, <a href="../../2026-12-06.html">2026-12-06</a>.</p>
+<h2 id="what-the-reports-got-wrong-or-missed">What the reports got wrong or missed</h2>
+<p>Every report is reviewed by a person, and mistakes still got through. I haven't audited all 27 reports claim by claim. This is what I found by re-checking suspicious claims against their source articles, plus the corrections already made in this repository.</p>
+<h3 id="mistakes-i-found">Mistakes I found</h3>
+<ul>
+<li><strong>A beta and a final release mixed up (<a href="../../2026-11-10.html">November 10</a>).</strong> The report said Beta 4 was &quot;scheduled for December 8, 2026&quot;. The <a href="https://wordpress.org/news/2026/11/wordpress-7-2-beta-4/">Beta 4 announcement</a> was published on November 3, and December 8 is the date of the final 7.2 release. Corrected in <a href="https://github.com/colorful-tones/wp-trend-watcher/pull/93">#93</a>. The same report also cited a &quot;November 10th Beta A release&quot;, which came from a glossary link in the Dev Chat Agenda and not from the source, and that is fixed too.</li>
+<li><strong>A 7.3 change filed under 7.2 (<a href="../../2026-12-01.html">December 1</a>).</strong> The Developer Implications section listed the new revision-diff limits under &quot;WordPress 7.2 Readiness&quot;. The <a href="https://make.wordpress.org/core/2026/11/25/revision-diffs-now-stop-before-they-time-out/">source dev note</a> says the change will ship in WordPress 7.3. The article summary in the same report had it right, so the error came from how items were grouped. Corrected in <a href="https://github.com/colorful-tones/wp-trend-watcher/pull/94">#94</a>: the item now sits in its own &quot;Coming in WordPress 7.3&quot; group.</li>
+<li><strong>Wrong version number in my own note (<a href="../../2026-12-01.html">December 1</a>).</strong> My &quot;What I'm Watching&quot; note said WordPress 7.4 instead of 7.2. This was a human typo, and it was corrected in <a href="https://github.com/colorful-tones/wp-trend-watcher/pull/89">#89</a>.</li>
+</ul>
+<h3 id="things-that-changed-after-i-wrote-them">Things that changed after I wrote them</h3>
+<p>Not every correction is an error. The <a href="../../2026-06-27.html">June 27 report</a> said the Classic block would be hidden from the inserter in WordPress 7.1. The <a href="../../2026-07-11.html">July 11 report</a> covered the reversal, after user feedback, when it stayed. Release dates also moved: the 7.2 release was floated as December 9 in the <a href="../../2026-08-18.html">August 18 report</a> and later confirmed as December 8.</p>
+<h3 id="what-the-reports-missed-by-design">What the reports missed by design</h3>
+<ul>
+<li><strong>Narrow sources.</strong> Eight sources, with Make Core supplying 60% of articles. The only third-party plugin vendor is ACF. No articles from hosts, agencies, WooCommerce, or the wider plugin ecosystem.</li>
+<li><strong>Announcements, not outcomes.</strong> The reports describe what was announced or proposed. They rarely follow up on whether a proposal shipped, which is how the Classic block reversal can get a second report instead of a correction.</li>
+<li><strong>Version confusion.</strong> All three mistakes above involve a release label or version number, which suggests a check to add to review: does each version and release stage match its source?</li>
+</ul>
+<h2 id="what-i-use-this-for">What I use this for</h2>
+<p>The report is a weekly filter, and the part I write myself, &quot;What I'm Watching&quot;, is where I decide what matters. Reading those 27 notes back, they fall into a few habits.</p>
+<p><strong>Telling people to update.</strong> In roughly seven notes I flagged a security release or a must-update version, from <a href="../../2026-07-19.html">WordPress 7.0.2 in July</a> to <a href="../../2026-11-24.html">7.1.5 in November</a>, plus an ACF security release in <a href="../../2026-09-13.html">September</a>. A weekly rhythm is good at catching these, and it's probably the most practical thing the reports do.</p>
+<p><strong>Asking for testing.</strong> Roughly ten notes ask readers to test something: responsive styling during the 7.1 betas, the iframed editor, the Dashicons-to-SVG change, the Secrets API, and the 7.2 betas and release candidates. Early testing is where a developer can influence a release, and it's easy to miss in the noise.</p>
+<p><strong>Following a few threads that matter to me.</strong> I kept coming back to design tokens and the admin design system, SVG and icon APIs, the Abilities API and MCP Adapter, the Secrets API, and Block Runner for converting HTML to blocks. I'm not neutral here. The notes are where I say so.</p>
+<p><strong>Pushing back.</strong> Not everything gets applause. I questioned the <code>/random/</code> endpoint, asked how a &quot;flagship&quot; theme would work and what it would add to core's size, and noted that growing security reports are &quot;challenging and beneficial all at the same time&quot;.</p>
+<p>What I haven't measured is whether anyone else uses the reports this way. That is the main reason for the questions below.</p>
+<h2 id="questions-for-you">Questions for you</h2>
+<p>I'd like to hear from developers, agencies, and open source contributors. The most useful answers are specific.</p>
+<ol>
+<li>Which sources are missing, and which should I drop?</li>
+<li>Would a short &quot;what to check, prepare, or watch&quot; summary at the top of each report help you?</li>
+<li>Is weekly the right pace, or would a monthly digest serve you better?</li>
+<li>Would you run this yourself, and what would get in the way?</li>
+<li>What would make you share it with a team or client?</li>
+</ol>
+<p>Share your answers through the <a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=year-in-review-feedback.yml">year in review feedback form</a>, or <a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml">suggest a source</a>.</p>
+<h2 id="what-s-next">What's next</h2>
+<p>Nothing here is promised. I'd rather let your answers decide the order, but this is what I'm already looking at:</p>
+<ul>
+<li><strong>A short action summary at the top of each report.</strong> A small &quot;act now, prepare, watch, no action&quot; list so a busy reader can see what to do before reading the detail. It's an open pull request (<a href="https://github.com/colorful-tones/wp-trend-watcher/pull/68">#68</a>) that I'm testing on real reports. The labels are editorial guidance, not an automated score, and the project still won't call anything &quot;critical&quot; on the model's say-so. Question 2 above asks whether it's worth keeping.</li>
+<li><strong>A version and release-stage check in review.</strong> All three mistakes I found were a wrong version number or release stage. A check that each version and stage in a report matches its linked source is a small, deterministic addition to <code>pnpm review</code>.</li>
+<li><strong>Source changes.</strong> Make Core is 60% of the articles. I'll act on suggestions for missing sources, and I'll consider dropping ones that don't earn their place.</li>
+<li><strong>Keeping it boring and easy to run.</strong> The pipeline stays local-first, file-based, and human-reviewed. There are no plans for a dashboard, autonomous publishing, or social automation. I'd like to hear what stops you from running it yourself.</li>
+</ul>
+
+      </div>
+    </main>
+  </div>
+  <footer class="nav-footer">
+    <div class="site-footer-main">
+      <div class="site-footer-brand">
+        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+        <p class="nav-footer-tagline">Keep the signal. Skip the noise.</p>
+        <p class="site-footer-blurb">A weekly, human-reviewed read of the WordPress ecosystem.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Reports">
+        <p class="site-footer-heading">Reports</p>
+        <ul>
+          <li><a href="../../index.html">All reports</a></li>
+          <li><a href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml">Subscribe via RSS</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-label="Project">
+        <p class="site-footer-heading">Project</p>
+        <ul>
+          <li><a class="repo-link" href="https://github.com/colorful-tones/wp-trend-watcher">View on GitHub ↗</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml">Suggest a source</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=report-feedback.yml">Send feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer-base">
+      <p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>
+      <a class="site-footer-top" href="#">↑ Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
