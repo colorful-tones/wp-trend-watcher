@@ -44,7 +44,7 @@ Summarization requires a local LLM provider (see Requirements above). LM Studio 
 ## What This Does
 
 ```bash
-pnpm collect         # Fetch RSS feeds from 6 sources (4 Tier 1 + 2 Tier 2), store articles as JSON
+pnpm collect         # Fetch RSS feeds from the configured sources (7 in `sources.example.yaml`: 4 Tier 1 + 3 Tier 2), store articles as JSON
 pnpm summarize       # Fetch article content, generate summaries, synthesize the weekly report, and build HTML + index
 pnpm generate-report # Regenerate the report from saved article summaries
 pnpm index-page      # Regenerate the reports index.html listing page and RSS feed
@@ -65,7 +65,7 @@ Individual commands remain available for diagnosis and recovery — for example,
 
 The `reports/feed.xml` RSS feed is rebuilt alongside the reports index by `pnpm index-page`, `pnpm summarize`, `pnpm generate-report`, and `pnpm regen-html`, so subscribers always see the current archive.
 
-Generated report pages include Style and Mode controls for Aurora Blueprint, Aurora Mesh, and Signal Stripe, with Light, Dark, and System modes. The selected preferences are saved in the browser's local storage and reused across the report index and individual reports.
+Generated report pages use a single theme (TikTok Sans and Lilex, self-hosted) with a System, Light, and Dark mode switch in the masthead. An explicit Light or Dark choice is saved in the browser's local storage and reused across the report index and individual reports; System follows the operating system. See [Report Design](docs/report-design.md).
 
 Generated reports also include concise SEO metadata in the canonical Markdown source. The title is created during report synthesis; the description is created after human review notes are saved. The description is used for page metadata, Open Graph/Twitter cards, the visible report introduction, and report index-card summaries. If generation is unavailable, the human save still succeeds and HTML uses a safe generic fallback.
 
