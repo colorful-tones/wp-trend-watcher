@@ -5,104 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>WordPress Trend Report — 2026-08-03</title>
   <link rel="stylesheet" href="assets/report.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500&family=Bodoni+Moda:wght@400&display=swap&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/tiktok-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
 (function () {
   var root = document.documentElement;
-  var themeKey = "wp-trend-watcher-theme";
-  var modeKey = "wp-trend-watcher-mode";
-  var themes = ["civic-brutalist", "ink-editorial", "neon-observatory"];
-  var modes = ["system", "light", "dark"];
-
-  function read(key, allowed, fallback) {
+  var key = "wp-trend-watcher-mode";
+  try {
+    // Draw the logo once per browsing session, on the first page viewed.
+    if (!window.sessionStorage.getItem("wp-trend-watcher-intro")) {
+      root.classList.add("mark-intro");
+      window.sessionStorage.setItem("wp-trend-watcher-intro", "1");
+    }
+  } catch (_error) {
+    // Skip the intro when storage is unavailable.
+  }
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") root.dataset.mode = saved;
+  } catch (_error) {
+    // Follow the system setting when storage is unavailable.
+  }
+  function choice() {
+    return root.dataset.mode || "system";
+  }
+  function sync() {
+    document.querySelectorAll("[data-mode-option]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.dataset.modeOption === choice() ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest("[data-mode-option]");
+    if (!button) return;
+    var next = button.dataset.modeOption;
     try {
-      var value = window.localStorage.getItem(key);
-      return allowed.indexOf(value) >= 0 ? value : fallback;
-    } catch (_error) {
-      return fallback;
-    }
-  }
-
-  function persist(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch (_error) {
-      // Continue without persistence when storage is unavailable.
-    }
-  }
-
-  function apply(theme, mode, save) {
-    root.dataset.theme = theme;
-    root.dataset.mode = mode;
-    if (save) {
-      persist(themeKey, theme);
-      persist(modeKey, mode);
-    }
-    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
-      control.value = theme;
-    });
-    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
-      control.value = mode;
-    });
-  }
-
-  apply(
-    read(themeKey, themes, "civic-brutalist"),
-    read(modeKey, modes, "system"),
-    false,
-  );
-
-  var controlsBound = false;
-  function bindControls() {
-    if (controlsBound) return;
-    controlsBound = true;
-    var settingsDialog = document.getElementById("report-settings");
-    document.querySelectorAll("[data-theme-settings-open]").forEach(function (control) {
-      control.addEventListener("click", function () {
-        if (settingsDialog && typeof settingsDialog.showModal === "function") {
-          settingsDialog.showModal();
-        } else if (settingsDialog) {
-          settingsDialog.setAttribute("open", "");
-        }
-      });
-    });
-    function closeDialog() {
-      if (!settingsDialog) return;
-      if (typeof settingsDialog.close === "function") {
-        settingsDialog.close();
+      if (next === "light" || next === "dark") {
+        root.dataset.mode = next;
+        window.localStorage.setItem(key, next);
       } else {
-        settingsDialog.removeAttribute("open");
+        delete root.dataset.mode;
+        window.localStorage.removeItem(key);
       }
+    } catch (_error) {
+      // Continue without persistence.
     }
-    document.querySelectorAll("[data-theme-settings-close]").forEach(function (control) {
-      control.addEventListener("click", closeDialog);
-    });
-    if (settingsDialog) {
-      settingsDialog.addEventListener("click", function (event) {
-        if (event.target === settingsDialog) {
-          closeDialog();
-        }
-      });
-    }
-    document.querySelectorAll("[data-theme-control='theme']").forEach(function (control) {
-      control.addEventListener("change", function (event) {
-        apply(event.target.value, root.dataset.mode || "system", true);
-      });
-    });
-    document.querySelectorAll("[data-theme-control='mode']").forEach(function (control) {
-      control.addEventListener("change", function (event) {
-        apply(root.dataset.theme || "civic-brutalist", event.target.value, true);
-      });
-    });
-    apply(root.dataset.theme || "civic-brutalist", root.dataset.mode || "system", false);
-  }
-
-  document.addEventListener("DOMContentLoaded", bindControls);
-  window.addEventListener("load", bindControls);
-  if (document.readyState !== "loading") bindControls();
+    sync();
+  });
+  document.addEventListener("DOMContentLoaded", sync);
 })();
+</script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
 </script>
 
   <meta name="description" content="WordPress 7.1 Beta 4 introduces an always-iframed post editor, Abilities API enhancements, and new JSON schema tools to improve client compatibility and develop">
@@ -119,61 +85,35 @@
   <meta name="twitter:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
 </head>
 <body class="report-page">
+  <div class="site-masthead">
+    <a class="site-brand" href="index.html" title="All reports">
+      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+      <span>WP Trend Watcher</span>
+    </a>
+<div class="mode-switch" role="group" aria-label="Color mode">
+      <button type="button" data-mode-option="system" aria-pressed="false" title="Match system" aria-label="System">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" data-mode-option="light" aria-pressed="false" title="Light" aria-label="Light">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-mode-option="dark" aria-pressed="false" title="Dark" aria-label="Dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
   <header class="report-header report-hero">
   <div class="report-hero-copy">
     <div class="report-kicker">Weekly field notes · 2026-08-03</div>
-    <h1 id="wordpress-trend-report-2026-08-03"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-08-03</h1>
+    <h1 id="wordpress-trend-report-2026-08-03" style="view-transition-name: report-title-2026-08-03"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-08-03</h1>
     <p class="report-description">WordPress 7.1 Beta 4 introduces an always-iframed post editor, Abilities API enhancements, and new JSON schema tools to improve client compatibility and develop</p>
   </div>
-  <button
-  class="settings-button"
-  type="button"
-  data-theme-settings-open
-  aria-haspopup="dialog"
-  aria-controls="report-settings"
-  aria-label="Open report settings"
-  title="Open report settings"
->
-  <span class="settings-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h7M15 7h5M4 17h3M11 17h9M11 4v6M7 14v6"/></svg>
-  </span>
-  <span class="settings-label sr-only">Display</span>
-  <span class="sr-only">Settings</span>
-</button>
+  <div class="report-hero-pulse" style="view-transition-name: report-pulse-2026-08-03"><svg class="pulse" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 56 H71.7 L85.7 34.8 L98.3 62.4 L110.9 56 H243.1 L257.1 13.6 L269.7 68.7 L282.3 56 H414.6 L428.6 34.8 L441.2 62.4 L453.8 56 H586.0 L600.0 3.0 L612.6 70.0 L625.2 56 H928.9 L942.9 45.4 L955.5 59.2 L968.1 56 H1100.3 L1114.3 45.4 L1126.9 59.2 L1139.5 56 H1200" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></div>
 </header>
-  <dialog class="theme-settings-dialog" id="report-settings" aria-labelledby="report-settings-title">
-  <div>
-    <div class="theme-settings-header">
-      <h2 id="report-settings-title">Report settings</h2>
-      <button class="theme-settings-close" type="button" data-theme-settings-close aria-label="Close report settings">×</button>
-    </div>
-    <div class="theme-controls" aria-label="Report display settings">
-      <label>
-        <span>Style</span>
-        <select data-theme-control="theme" aria-label="Report visual style">
-          <option value="civic-brutalist">Civic Brutalist</option>
-          <option value="ink-editorial">Ink Editorial</option>
-          <option value="neon-observatory">Neon Observatory</option>
-        </select>
-      </label>
-      <label>
-        <span>Mode</span>
-        <select data-theme-control="mode" aria-label="Report color mode">
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-    </div>
-    <div class="theme-settings-actions">
-      <button type="button" data-theme-settings-close>Done</button>
-    </div>
-  </div>
-</dialog>
   <div class="report-layout">
     <aside class="report-rail">
       <div class="report-rail-label">This issue</div>
-      <p>2026-08-03<br>Human-reviewed report</p>
+      <p>2026-08-03<br>Keep the signal. Skip the noise.</p>
       <nav class="toc">
   <h2>Contents</h2>
   <ul>
@@ -281,12 +221,45 @@
 </ul>
 
       </div>
+      <nav class="report-pager" aria-label="Previous and next reports">
+    <a class="report-pager-link report-pager-prev" rel="prev" href="2026-07-26.html">
+      <span class="report-pager-label">← Previous report</span>
+      <span class="report-pager-date">July 26, 2026</span>
+    </a>
+    <a class="report-pager-link report-pager-next" rel="next" href="2026-08-10.html">
+      <span class="report-pager-label">Next report →</span>
+      <span class="report-pager-date">August 10, 2026</span>
+    </a>
+  </nav>
     </main>
   </div>
   <footer class="nav-footer">
-    <a href="index.html">← Back to Reports</a>
-    <span class="nav-footer-separator">·</span>
-    <a class="repo-link" href="https://github.com/colorful-tones/wp-trend-watcher">View on GitHub ↗</a>
+    <div class="site-footer-main">
+      <div class="site-footer-brand">
+        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+        <p class="nav-footer-tagline">Keep the signal. Skip the noise.</p>
+        <p class="site-footer-blurb">A weekly, human-reviewed read of the WordPress ecosystem.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Reports">
+        <p class="site-footer-heading">Reports</p>
+        <ul>
+          <li><a href="index.html">All reports</a></li>
+          <li><a href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml">Subscribe via RSS</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-label="Project">
+        <p class="site-footer-heading">Project</p>
+        <ul>
+          <li><a class="repo-link" href="https://github.com/colorful-tones/wp-trend-watcher">View on GitHub ↗</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml">Suggest a source</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=report-feedback.yml">Send feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer-base">
+      <p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>
+      <a class="site-footer-top" href="#">↑ Back to top</a>
+    </div>
   </footer>
 </body>
 </html>

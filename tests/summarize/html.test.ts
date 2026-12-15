@@ -25,7 +25,7 @@ test("slugify produces stable lowercase-hyphenated strings", async () => {
   );
 
   // h1 id should be "weekly-summary"
-  assert.ok(html.includes('<h1 id="weekly-summary">'));
+  assert.ok(html.includes('<h1 id="weekly-summary"'));
   // h2 id should be "build-notes"
   assert.ok(html.includes('<h2 id="build-notes">'));
 });
@@ -184,10 +184,9 @@ test("generateHtmlReport wraps report header with h1 inside .report-header", asy
     fs.readFile(htmlPath, "utf8"),
   );
 
-  assert.ok(
-    html.includes(
-      '<h1 id="my-report-title"><a href="index.html" title="Back to all reports">My Report Title</a></h1>',
-    ),
+  assert.match(
+    html,
+    /<h1 id="my-report-title" style="[^"]*"><a href="index.html" title="Back to all reports">My Report Title<\/a><\/h1>/,
   );
 });
 
@@ -203,10 +202,9 @@ test("generateHtmlReport links only the title portion of the h1, leaving the dat
   const html = await readFile(htmlPath, "utf8");
 
   // Only "WordPress Trend Report" is inside the anchor.
-  assert.ok(
-    html.includes(
-      '<h1 id="wordpress-trend-report-2026-07-05"><a href="index.html" title="Back to all reports">WordPress Trend Report</a> — 2026-07-05</h1>',
-    ),
+  assert.match(
+    html,
+    /<h1 id="wordpress-trend-report-2026-07-05" style="[^"]*"><a href="index.html" title="Back to all reports">WordPress Trend Report<\/a> — 2026-07-05<\/h1>/,
     "h1 should link only the title, not the date",
   );
   // The date must not be inside the anchor (anchor closes before it).
@@ -214,6 +212,55 @@ test("generateHtmlReport links only the title portion of the h1, leaving the dat
     !html.includes('<a href="index.html" title="Back to all reports">WordPress Trend Report — 2026-07-05</a>'),
     "date should remain outside the link",
   );
+});
+
+test("generateHtmlReport leads with the SEO headline when the report has one", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "html-test-"));
+  const mdPath = join(tmpDir, "2026-07-05.md");
+  await writeFile(
+    mdPath,
+    "<!-- SEO_TITLE: A Real Headline -->\n<!-- SEO_DESCRIPTION: The dek. -->\n# WordPress Trend Report — 2026-07-05\n\n## Summary\n\nText.",
+    "utf8",
+  );
+  const html = await readFile(await generateHtmlReport(mdPath), "utf8");
+
+  assert.ok(
+    html.includes(
+      '<h1 id="wordpress-trend-report-2026-07-05" style="view-transition-name: report-title-2026-07-05">A Real Headline</h1>',
+    ),
+  );
+  assert.ok(html.includes('class="report-hero-pulse" style="view-transition-name: report-pulse-2026-07-05"'));
+  assert.ok(html.includes("The dek."));
+});
+
+test("generateHtmlReport links previous and next reports and refreshes the previous page", async () => {
+  const tmpDir = await mkdtemp(join(tmpdir(), "pager-test-"));
+  const write = (date: string, title: string) =>
+    writeFile(
+      join(tmpDir, `${date}.md`),
+      `<!-- SEO_TITLE: ${title} -->\n# WordPress Trend Report — ${date}\n\n## Summary\n\nText.`,
+      "utf8",
+    );
+  await write("2026-07-05", "First headline");
+  await write("2026-07-11", "Second headline");
+
+  await generateHtmlReport(join(tmpDir, "2026-07-05.md"));
+  const first = await readFile(join(tmpDir, "2026-07-05.html"), "utf8");
+  assert.ok(!first.includes('rel="prev"'), "the oldest report has no previous link");
+  assert.ok(first.includes('rel="next" href="2026-07-11.html"'));
+  assert.ok(first.includes("Second headline"));
+
+  await generateHtmlReport(join(tmpDir, "2026-07-11.md"));
+  await write("2026-07-19", "Third headline");
+  await generateHtmlReport(join(tmpDir, "2026-07-19.md"));
+  const third = await readFile(join(tmpDir, "2026-07-19.html"), "utf8");
+  assert.ok(third.includes('rel="prev" href="2026-07-11.html"'));
+  assert.ok(!third.includes('rel="next"'), "the newest report has no next link");
+
+  const second = await readFile(join(tmpDir, "2026-07-11.html"), "utf8");
+  assert.ok(second.includes('rel="next" href="2026-07-19.html"'), "the previous page gains a next link");
+  assert.ok(third.includes('href="https://damonacook.com"'));
+  assert.ok(third.includes('href="https://nomadigital.dev"'));
 });
 
 test("generateIndexPage renders report cards sorted by date descending", async () => {
@@ -275,7 +322,7 @@ test("generateIndexPage renders generated report titles and descriptions on card
   const indexPath = await generateIndexPage(tmpDir);
   const html = await readFile(indexPath, "utf8");
 
-  assert.ok(html.includes('<span class="report-card-title">Block editor workflow changes</span>'));
+  assert.match(html, /<span class="report-card-title" style="[^"]*">Block editor workflow changes<\/span>/);
   assert.ok(html.includes('<span class="report-card-description">This week&#39;s changes affect editor testing and client delivery.</span>'));
 });
 
@@ -340,7 +387,10 @@ test("generateIndexPage skips index.html itself", async () => {
   assert.equal(cardCount, 2, "index.html should not be counted as a report card");
 
   // Also verify no card links to index.html
-  assert.ok(!html.includes('href="index.html"'), "no card should link to index.html");
+  assert.ok(
+    !html.includes('<a href="index.html" class="report-card">'),
+    "no card should link to index.html",
+  );
 });
 
 test("generateHtmlReport includes back-to-index footer link", { concurrency: false }, async () => {
@@ -401,23 +451,18 @@ test("generateHtmlReport links a shared external stylesheet", { concurrency: fal
   assert.ok(html.includes('<link rel="stylesheet" href="assets/report.css">'));
   assert.ok(html.includes('<body class="report-page">'));
   assert.ok(!html.includes("<style>"));
-  assert.ok(html.includes('data-theme-control="theme"'));
-  assert.ok(html.includes('data-theme-control="mode"'));
-  assert.ok(html.includes("data-theme-settings-open"));
-  assert.ok(html.includes('aria-label="Open report settings"'));
-  assert.ok(html.includes('class="settings-icon" aria-hidden="true"'));
-  assert.ok(html.includes('<span class="settings-label sr-only">Display</span>'));
-  assert.ok(html.includes('<dialog class="theme-settings-dialog"'));
-  assert.ok(html.includes("wp-trend-watcher-theme"));
+  assert.ok(html.includes('class="site-masthead"'));
+  assert.ok(html.includes('data-mode-option="system"') && html.includes('data-mode-option="light"') && html.includes('data-mode-option="dark"'));
+  assert.ok(html.includes("wp-trend-watcher-mode"));
+  assert.ok(html.includes('<path pathLength="1"'), "logo path should be animatable");
+  assert.ok(html.includes('<link rel="icon" href="assets/favicon.svg"'));
+  assert.ok(!html.includes("data-theme"));
+  assert.ok(!html.includes("<dialog"));
+  assert.ok(!html.includes("fonts.googleapis.com"));
   assert.ok(css.includes(".report-header"));
-  assert.ok(css.includes('[data-theme="civic-brutalist"]'));
-  assert.ok(css.includes('[data-theme="ink-editorial"]'));
-  assert.ok(css.includes('[data-theme="neon-observatory"]'));
-  assert.ok(css.includes('--font-display: "Bricolage Grotesque"'));
-  assert.ok(css.includes("background-repeat: no-repeat"));
-  assert.ok(css.includes("position: fixed"));
-  assert.ok(css.includes("width: min(28rem, calc(100vw - 2rem))"));
-  assert.ok(css.includes("padding-inline: 0.25rem"));
+  assert.ok(css.includes("light-dark("));
+  assert.ok(css.includes('--font-sans: "TikTok Sans"'));
+  assert.ok(!css.includes("data-theme"));
 });
 
 test("generateIndexPage links a shared external stylesheet", async () => {
@@ -431,45 +476,40 @@ test("generateIndexPage links a shared external stylesheet", async () => {
   assert.ok(html.includes('<link rel="stylesheet" href="assets/report.css">'));
   assert.ok(html.includes('<body class="report-index">'));
   assert.ok(!html.includes("<style>"));
-  assert.ok(html.includes('data-theme-control="theme"'));
-  assert.ok(html.includes('data-theme-control="mode"'));
-  assert.ok(html.includes("data-theme-settings-open"));
-  assert.ok(html.includes('aria-label="Open report settings"'));
-  assert.ok(html.includes('class="settings-icon" aria-hidden="true"'));
-  assert.ok(html.includes('<span class="settings-label sr-only">Display</span>'));
-  assert.ok(html.includes('<dialog class="theme-settings-dialog"'));
-  assert.ok(css.includes(".report-index h1"));
-  assert.ok(css.includes("max-width: 960px"));
-  assert.ok(css.includes("grid-template-columns: repeat(3"));
+  assert.ok(html.includes('class="site-masthead"'));
+  assert.ok(html.includes('data-mode-option="system"') && html.includes('data-mode-option="light"') && html.includes('data-mode-option="dark"'));
+  assert.ok(html.includes('href="https://nomadigital.dev"'));
+  assert.ok(!html.includes("data-theme"));
+  assert.ok(html.includes('class="report-hero-pulse"'));
+  assert.ok(html.includes('class="report-card-pulse" style="view-transition-name: report-pulse-2026-06-21"'));
+  assert.ok(html.includes('style="view-transition-name: report-title-2026-06-21"'));
+  assert.ok(css.includes("@view-transition"));
+  assert.ok(html.includes('class="report-index-count"><strong>1</strong>'));
 });
 
-test("ensureReportStylesheet copies the Radio Canada font into assets/", async () => {
+test("ensureReportStylesheet copies the brand fonts, licenses and favicon into assets/", async () => {
   const tmpDir = await mkdtemp(join(tmpdir(), "font-test-"));
   await writeFile(join(tmpDir, "2026-06-21.html"), "<html></html>", "utf8");
 
   await generateIndexPage(tmpDir);
 
-  const src = await readFile(
-    join(process.cwd(), "assets/fonts/RadioCanada-VariableFont_wdth,wght.woff2"),
-  );
-  const copied = await readFile(
-    join(tmpDir, "assets/RadioCanada-VariableFont_wdth,wght.woff2"),
-  );
-  assert.equal(copied.byteLength, src.byteLength, "font should be copied verbatim");
-
   const css = await readFile(join(tmpDir, "assets", "report.css"), "utf8");
-  assert.ok(
-    css.includes('@font-face'),
-    "stylesheet should declare the Radio Canada @font-face rule",
-  );
-  assert.ok(
-    css.includes('font-family: "Radio Canada"'),
-    "stylesheet should register the Radio Canada family",
-  );
-  assert.ok(
-    css.includes("RadioCanada-VariableFont_wdth,wght.woff2"),
-    "stylesheet should reference the copied font file",
-  );
+  const files = [
+    "tiktok-sans-latin-opsz-normal.woff2",
+    "tiktok-sans-latin-ext-opsz-normal.woff2",
+    "lilex-latin-wght-normal.woff2",
+    "lilex-latin-ext-wght-normal.woff2",
+  ];
+  for (const file of files) {
+    const copied = await readFile(join(tmpDir, "assets", file));
+    assert.ok(copied.byteLength > 0, `${file} should be copied`);
+    assert.ok(css.includes(file), `stylesheet should reference ${file}`);
+  }
+  assert.ok(css.includes('font-family: "TikTok Sans"'));
+  assert.ok(css.includes('font-family: "Lilex"'));
+  await readFile(join(tmpDir, "assets", "tiktok-sans-OFL.txt"));
+  await readFile(join(tmpDir, "assets", "lilex-OFL.txt"));
+  await readFile(join(tmpDir, "assets", "favicon.svg"));
 });
 
 test("ensureReportStylesheet copies the OG image and emits SEO meta", async () => {

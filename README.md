@@ -50,6 +50,7 @@ pnpm generate-report # Regenerate the report from saved article summaries
 pnpm index-page      # Regenerate the reports index.html listing page and RSS feed
 pnpm doctor          # Check environment readiness before first summarize
 pnpm review          # Review checklist for the latest report
+pnpm stats           # Print statistics about published reports as JSON (counts, sources, models, review time)
 pnpm generate-descriptions # Fill or regenerate SEO descriptions
 pnpm weekly          # Run the full weekly workflow (doctor → collect → summarize → review → review server)
 ```
@@ -60,7 +61,7 @@ Use `pnpm weekly -- --no-open` to skip the automatic browser launch. Pass collec
 
 Individual commands remain available for diagnosis and recovery — for example, running `pnpm collect` or `pnpm summarize` separately when you only need that step.
 
-`pnpm summarize` produces an HTML report alongside the Markdown file and writes shared report styles to `reports/assets/report.css`. The Radio Canada variable font is copied to `reports/assets/` alongside it. Reports are deployed to [GitHub Pages](https://colorful-tones.github.io/wp-trend-watcher/) on every push to `main` via the `pages.yml` workflow. Configure GitHub Pages to deploy from the `github-pages` environment (Settings → Pages → Source: GitHub Actions).
+`pnpm summarize` produces an HTML report alongside the Markdown file and writes shared report styles to `reports/assets/report.css`. The self-hosted TikTok Sans and Lilex fonts, their licenses, and the favicon are copied to `reports/assets/` alongside it. Reports are deployed to [GitHub Pages](https://colorful-tones.github.io/wp-trend-watcher/) on every push to `main` via the `pages.yml` workflow. Configure GitHub Pages to deploy from the `github-pages` environment (Settings → Pages → Source: GitHub Actions).
 
 The `reports/feed.xml` RSS feed is rebuilt alongside the reports index by `pnpm index-page`, `pnpm summarize`, `pnpm generate-report`, and `pnpm regen-html`, so subscribers always see the current archive.
 
@@ -87,7 +88,7 @@ See:
 - [Sources](docs/sources.md)
 - [Summarization](docs/summarization.md)
 - [Human Review](docs/human-review.md)
-- [Report Themes](docs/report-themes.md)
+- [Report Design](docs/report-design.md)
 - [Cost Notes](docs/cost-notes.md)
 - [Contributing](CONTRIBUTING.md)
 
@@ -101,6 +102,17 @@ Both templates walk you through what's needed — takes about a minute.
 
 ## Changelog
 
+### 0.18.0
+
+- Add `pnpm stats` for statistics about the published reports, a "year in review" editorial page type under `reports/year-in-review/`, and an archive notice that links to it.
+- Redesign reports with a single TikTok Sans and Lilex theme built from the project's brand colors, with a System / Light / Dark switch that follows the system setting by default. Fonts are self-hosted, so pages no longer load Google Fonts.
+- Remove the three selectable report themes and the display settings dialog.
+- Add the pulse W logo and favicon.
+- Add pulse traces built from each report's article dates and the archive's weekly counts, turn the archive into a field log with the latest report as a lime panel, and tighten corner radii.
+- Lead reports with their SEO headline, add numbered sections, a sweep-in animation on the hero pulse, color-block banners, violet lens rings, a paper grain in light mode, and the tagline in the page footers.
+- Add previous/next report links on each report page, a self-drawing logo, a refreshed social card with the new mark, and a structured footer with project links and a credit to damonacook.com and nomadigital.dev.
+- Add page transitions where the browser supports them: archive rows morph into the report hero, and previous/next report links slide in the direction of time.
+
 ### 0.17.0
 
 - Require Node.js 24 for local commands and GitHub Pages builds; align the doctor runtime check with this requirement.
@@ -109,10 +121,5 @@ Both templates walk you through what's needed — takes about a minute.
 ### 0.16.0
 
 - Fix weekly collect option forwarding (#79)
-
-### 0.15.1
-
-- Swap `Ink Editorial` theme's Instrument Serif with Bodoni Moda font
-- CSS adjustments for spacing and typography
 
 For older releases, see the [GitHub Releases page](https://github.com/colorful-tones/wp-trend-watcher/releases).
