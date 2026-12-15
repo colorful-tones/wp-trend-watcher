@@ -42,7 +42,7 @@ Decorative SVG traces are generated at build time by `src/summarize/pulse.ts`, w
 - Color blocks mark the moments that matter: the latest report, the year-in-review scope banner (lime), and the archive's year-in-review notice (violet).
 - The tagline "Keep the signal. Skip the noise." appears in the contents rail, the index intro and every footer. The index intro copy is first person; edit it in `generateIndexPage` in `src/summarize/html.ts`.
 
-The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, skipped when the reader prefers reduced motion).
+The hero pulse sweeps in left to right once on load (CSS `clip-path` animation, skipped when the reader prefers reduced motion). An archive card's trace replays the same sweep when the card is hovered or keyboard-focused.
 
 ## Report navigation and footer
 
@@ -59,7 +59,9 @@ Pages opt in to cross-document view transitions with `@view-transition { navigat
 
 ## Logo animation
 
-The `.site-mark` pulse W draws itself with a stroke-dash animation (`pathLength="1"`, CSS only): once on the first page of a browser session (the head script sets `.mark-intro` and remembers it in `sessionStorage`), again whenever the masthead brand is hovered or focused, and as the footer mark scrolls into view where scroll-driven animations are supported. Reduced-motion readers see the static mark.
+The `.site-mark` pulse W draws itself with a stroke-dash animation (`pathLength="1"`, CSS only): once on the first page of a browser session (the head script sets `.mark-intro` and remembers it in `sessionStorage`), again whenever the masthead brand is hovered or focused, and as the footer mark scrolls into view where scroll-driven animations are supported. Hovering or focusing the footer mark replays the draw.
+
+On report pages the spike on each section rule travels left to right as the page scrolls (a scroll-driven `left` animation on `.report-body > h2::before`): at the top of the page it sits at the left edge, at the bottom it reaches the right edge. Without scroll-driven animation support it stays at the left. Reduced-motion readers see the static mark.
 
 ## Archive hero hierarchy
 

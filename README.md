@@ -102,6 +102,10 @@ Both templates walk you through what's needed — takes about a minute.
 
 ## Changelog
 
+### 0.18.1
+
+- Replay an archive card's pulse trace on hover and keyboard focus, replay the footer logo draw on hover and focus, and move each section's spike across its rule as the page scrolls.
+
 ### 0.18.0
 
 - Add `pnpm stats` for statistics about the published reports, a "year in review" editorial page type under `reports/year-in-review/`, and an archive notice that links to it.
@@ -117,9 +121,5 @@ Both templates walk you through what's needed — takes about a minute.
 
 - Require Node.js 24 for local commands and GitHub Pages builds; align the doctor runtime check with this requirement.
 - Update pnpm 11 and compatible dependency releases, retaining Node.js 24 types.
-
-### 0.16.0
-
-- Fix weekly collect option forwarding (#79)
 
 For older releases, see the [GitHub Releases page](https://github.com/colorful-tones/wp-trend-watcher/releases).

@@ -792,7 +792,8 @@ pre code {
   height: 3rem;
 }
 
-.report-card:hover .report-card-pulse {
+.report-card:hover .report-card-pulse,
+.report-card:focus-visible .report-card-pulse {
   color: var(--accent-text);
 }
 
@@ -1251,6 +1252,13 @@ pre code {
       animation-timeline: view();
     }
   }
+
+  /* Hovering or focusing the footer mark replays the draw, like the header. */
+  .site-footer-brand .site-mark:hover path,
+  .site-footer-brand .site-mark:focus-visible path {
+    animation: mark-draw 0.8s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+    animation-timeline: auto;
+  }
 }
 
 /* The hero pulse sweeps in left to right, like a monitor trace. */
@@ -1267,6 +1275,34 @@ pre code {
 @media (prefers-reduced-motion: no-preference) {
   html:not(.from-archive) .report-hero-pulse .pulse {
     animation: pulse-sweep 1.8s cubic-bezier(0.3, 0.7, 0.2, 1) 0.25s both;
+  }
+}
+
+/* An archive card's trace redraws left to right when the card is hovered or
+   focused, reusing the hero sweep. */
+@media (prefers-reduced-motion: no-preference) {
+  .report-card:hover .report-card-pulse .pulse,
+  .report-card:focus-visible .report-card-pulse .pulse {
+    animation: pulse-sweep 0.9s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+
+  /* Section spikes travel across the rule as the page scrolls: at the top
+     they sit at the left edge, at the bottom they reach the right edge. */
+  @supports (animation-timeline: scroll()) {
+    @keyframes spike-travel {
+      from {
+        left: 0;
+      }
+
+      to {
+        left: calc(100% - 56px);
+      }
+    }
+
+    .report-body > h2::before {
+      animation: spike-travel linear both;
+      animation-timeline: scroll(root block);
+    }
   }
 }
 
