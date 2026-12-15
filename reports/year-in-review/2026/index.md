@@ -50,7 +50,7 @@ Three caveats. "Articles analyzed" counts what the collector picked up for that 
 
 ## Themes across the reports
 
-*Draft note: these six themes come from reading the Emerging Trends section of all 27 reports. Each links to the reports that support it. Report counts are keyword matches, a rough measure of how often a topic came up and not of how important it was.*
+These six themes come from reading the Emerging Trends section of all 27 reports. Each links to the reports that support it. Report counts are keyword matches, a rough measure of how often a topic came up and not of how important it was.
 
 ### 1. Two release cycles, tracked from planning to launch
 
@@ -102,13 +102,11 @@ Not every correction is an error. The [June 27 report](../../2026-06-27.html) sa
 
 ## What I use this for
 
-*Draft note: written from the "What I'm Watching" notes in all 27 reports. Edit freely; these are my words from those notes, regrouped.*
-
 The report is a weekly filter, and the part I write myself, "What I'm Watching", is where I decide what matters. Reading those 27 notes back, they fall into a few habits.
 
-**Telling people to update.** In seven notes I flagged a security release or a must-update version, from [WordPress 7.0.2 in July](../../2026-07-19.html) to [7.1.5 in November](../../2026-11-24.html), plus an ACF security release in [September](../../2026-09-13.html). A weekly rhythm is good at catching these, and it's probably the most practical thing the reports do.
+**Telling people to update.** In roughly seven notes I flagged a security release or a must-update version, from [WordPress 7.0.2 in July](../../2026-07-19.html) to [7.1.5 in November](../../2026-11-24.html), plus an ACF security release in [September](../../2026-09-13.html). A weekly rhythm is good at catching these, and it's probably the most practical thing the reports do.
 
-**Asking for testing.** Ten notes ask readers to test something: responsive styling during the 7.1 betas, the iframed editor, the Dashicons-to-SVG change, the Secrets API, and the 7.2 betas and release candidates. Early testing is where a developer can influence a release, and it's easy to miss in the noise.
+**Asking for testing.** Roughly ten notes ask readers to test something: responsive styling during the 7.1 betas, the iframed editor, the Dashicons-to-SVG change, the Secrets API, and the 7.2 betas and release candidates. Early testing is where a developer can influence a release, and it's easy to miss in the noise.
 
 **Following a few threads that matter to me.** I kept coming back to design tokens and the admin design system, SVG and icon APIs, the Abilities API and MCP Adapter, the Secrets API, and Block Runner for converting HTML to blocks. I'm not neutral here. The notes are where I say so.
 
@@ -130,9 +128,7 @@ Share your answers through the [year in review feedback form](https://github.com
 
 ## What's next
 
-*Draft note: these are proposals for you to confirm, cut, or reword. Nothing here is promised yet.*
-
-I'd rather let your answers decide the order, but this is what I'm already looking at:
+Nothing here is promised. I'd rather let your answers decide the order, but this is what I'm already looking at:
 
 - **A short action summary at the top of each report.** A small "act now, prepare, watch, no action" list so a busy reader can see what to do before reading the detail. It's an open pull request ([#68](https://github.com/colorful-tones/wp-trend-watcher/pull/68)) that I'm testing on real reports. The labels are editorial guidance, not an automated score, and the project still won't call anything "critical" on the model's say-so. Question 2 above asks whether it's worth keeping.
 - **A version and release-stage check in review.** All three mistakes I found were a wrong version number or release stage. A check that each version and stage in a report matches its linked source is a small, deterministic addition to `pnpm review`.
