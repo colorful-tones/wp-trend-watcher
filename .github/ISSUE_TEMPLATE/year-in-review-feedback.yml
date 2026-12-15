@@ -1,0 +1,114 @@
+name: Year in Review Feedback
+description: Share feedback on WP Trend Watcher after its first six months of weekly reports
+title: "[Year in Review] "
+labels: ["year-in-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Feedback after six months
+
+        WP Trend Watcher has published weekly reports since June 12, 2026. This is **not** a full year of data, and the [year in review](https://colorful-tones.github.io/wp-trend-watcher/year-in-review/2026/) says so. I'd like to know what to keep, change, or drop.
+
+        Every question is optional except the first. Short, specific answers are the most useful. This issue will be **public**, so please don't include private or client details.
+
+        For feedback about one specific report, use the [report feedback form](https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=report-feedback.yml). To propose a feed, use the [source suggestion form](https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml).
+
+  - type: dropdown
+    id: role
+    attributes:
+      label: How do you use WordPress?
+      description: Pick the closest match. It helps me read your answers in context.
+      options:
+        - Freelance developer
+        - Agency developer
+        - Plugin or theme author
+        - WordPress core or open source contributor
+        - In-house developer or site owner
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: reading
+    attributes:
+      label: How often do you read the reports?
+      options:
+        - Every week
+        - Most weeks
+        - Occasionally
+        - I've only read one or two
+        - I haven't read them, but I'm interested
+    validations:
+      required: false
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Which sources are missing, and which should be dropped?
+      description: Make Core is about 60% of the articles so far. ACF is the only plugin vendor. Links are welcome.
+      placeholder: "e.g., Add the WooCommerce developer blog. Drop ACF Chat Fridays."
+    validations:
+      required: false
+
+  - type: dropdown
+    id: action-summary
+    attributes:
+      label: Would a short "what to check, prepare for, or watch" summary at the top of each report help?
+      options:
+        - Yes, I'd read it first
+        - Maybe, depending on how it's written
+        - No, the report is fine as it is
+        - No, I'd prefer a shorter report overall
+    validations:
+      required: false
+
+  - type: dropdown
+    id: cadence
+    attributes:
+      label: What pace works best?
+      options:
+        - Weekly, as now
+        - Every two weeks
+        - A monthly digest
+        - Weekly, plus a monthly summary
+        - Other (explain below)
+    validations:
+      required: false
+
+  - type: dropdown
+    id: run-it-yourself
+    attributes:
+      label: Would you run WP Trend Watcher yourself?
+      description: It's an open source, local-first TypeScript pipeline that works with local models such as LM Studio.
+      options:
+        - Yes, I already do
+        - Yes, if setup were easier
+        - Maybe, I'd need to know more
+        - No, I'd rather just read the reports
+    validations:
+      required: false
+
+  - type: textarea
+    id: blockers
+    attributes:
+      label: If setup or running it is a hurdle, what's the main obstacle?
+      placeholder: "e.g., I don't have a local model. The setup steps weren't clear."
+    validations:
+      required: false
+
+  - type: textarea
+    id: shareable
+    attributes:
+      label: What would make you share the reports with a team or client?
+      placeholder: "e.g., A one-page version I could forward."
+    validations:
+      required: false
+
+  - type: textarea
+    id: anything-else
+    attributes:
+      label: Anything else?
+      description: Features, formats, topics, mistakes, or anything the year in review missed.
+    validations:
+      required: false
