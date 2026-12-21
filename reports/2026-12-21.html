@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WordPress 7.3 Release Planning and Multilingual API Proposals</title>
+  <link rel="stylesheet" href="assets/report.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/tiktok-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+(function () {
+  var root = document.documentElement;
+  var key = "wp-trend-watcher-mode";
+  try {
+    // Draw the logo once per browsing session, on the first page viewed.
+    if (!window.sessionStorage.getItem("wp-trend-watcher-intro")) {
+      root.classList.add("mark-intro");
+      window.sessionStorage.setItem("wp-trend-watcher-intro", "1");
+    }
+  } catch (_error) {
+    // Skip the intro when storage is unavailable.
+  }
+  try {
+    var saved = window.localStorage.getItem(key);
+    if (saved === "light" || saved === "dark") root.dataset.mode = saved;
+  } catch (_error) {
+    // Follow the system setting when storage is unavailable.
+  }
+  function choice() {
+    return root.dataset.mode || "system";
+  }
+  function sync() {
+    document.querySelectorAll("[data-mode-option]").forEach(function (button) {
+      button.setAttribute("aria-pressed", button.dataset.modeOption === choice() ? "true" : "false");
+    });
+  }
+  document.addEventListener("click", function (event) {
+    var button = event.target.closest && event.target.closest("[data-mode-option]");
+    if (!button) return;
+    var next = button.dataset.modeOption;
+    try {
+      if (next === "light" || next === "dark") {
+        root.dataset.mode = next;
+        window.localStorage.setItem(key, next);
+      } else {
+        delete root.dataset.mode;
+        window.localStorage.removeItem(key);
+      }
+    } catch (_error) {
+      // Continue without persistence.
+    }
+    sync();
+  });
+  document.addEventListener("DOMContentLoaded", sync);
+})();
+</script>
+  <script>
+window.addEventListener("pagereveal", function (event) {
+  var nav = window.navigation;
+  if (!event.viewTransition || !nav || !nav.activation || !nav.activation.from) return;
+  var from = new URL(nav.activation.from.url).pathname;
+  var to = new URL(nav.activation.entry.url).pathname;
+  var dated = /(\d{4}-\d{2}-\d{2})\.html$/;
+  var a = from.match(dated);
+  var b = to.match(dated);
+  if (a && b && a[1] !== b[1]) {
+    if (event.viewTransition.types) event.viewTransition.types.add(a[1] < b[1] ? "forwards" : "backwards");
+  } else if (b && /(^|\/)(index|page-\d+)\.html$|\/$/.test(from)) {
+    document.documentElement.classList.add("from-archive");
+  }
+});
+</script>
+
+  <meta name="description" content="WordPress 7.3 planning begins with a call for volunteers, while a new proposal seeks to standardize multilingual content via a canonical plugin.">
+  <link rel="canonical" href="https://colorful-tones.github.io/wp-trend-watcher/2026-12-21.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="WP Trend Watcher">
+  <meta property="og:title" content="WordPress 7.3 Release Planning and Multilingual API Proposals">
+  <meta property="og:description" content="WordPress 7.3 planning begins with a call for volunteers, while a new proposal seeks to standardize multilingual content via a canonical plugin.">
+  <meta property="og:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+  <meta property="og:url" content="https://colorful-tones.github.io/wp-trend-watcher/2026-12-21.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WordPress 7.3 Release Planning and Multilingual API Proposals">
+  <meta name="twitter:description" content="WordPress 7.3 planning begins with a call for volunteers, while a new proposal seeks to standardize multilingual content via a canonical plugin.">
+  <meta name="twitter:image" content="https://colorful-tones.github.io/wp-trend-watcher/assets/WP-Trend-Watcher_1200x630.png">
+</head>
+<body class="report-page">
+  <div class="site-masthead">
+    <a class="site-brand" href="index.html" title="All reports">
+      <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+      <span>WP Trend Watcher</span>
+    </a>
+<div class="mode-switch" role="group" aria-label="Color mode">
+      <button type="button" data-mode-option="system" aria-pressed="false" title="Match system" aria-label="System">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      </button>
+      <button type="button" data-mode-option="light" aria-pressed="false" title="Light" aria-label="Light">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button type="button" data-mode-option="dark" aria-pressed="false" title="Dark" aria-label="Dark">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+    </div>
+  </div>
+  <header class="report-header report-hero">
+  <div class="report-hero-copy">
+    <div class="report-kicker">Weekly field notes · 2026-12-21</div>
+    <h1 id="wordpress-trend-report-2026-12-21" style="view-transition-name: report-title-2026-12-21">WordPress 7.3 Release Planning and Multilingual API Proposals</h1>
+    <p class="report-description">WordPress 7.3 planning begins with a call for volunteers, while a new proposal seeks to standardize multilingual content via a canonical plugin.</p>
+  </div>
+  <div class="report-hero-pulse" style="view-transition-name: report-pulse-2026-12-21"><svg class="pulse" viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none" aria-hidden="true" focusable="false"><path d="M0 56 H71.7 L85.7 3.0 L98.3 70.0 L110.9 56 H243.1 L257.1 42.8 L269.7 60.0 L282.3 56 H414.6 L428.6 42.8 L441.2 60.0 L453.8 56 H757.4 L771.4 42.8 L784.0 60.0 L796.6 56 H1100.3 L1114.3 29.5 L1126.9 64.0 L1139.5 56 H1200" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="3" vector-effect="non-scaling-stroke"/></svg></div>
+</header>
+  <div class="report-layout">
+    <aside class="report-rail">
+      <div class="report-rail-label">This issue</div>
+      <p>2026-12-21<br>Keep the signal. Skip the noise.</p>
+      <nav class="toc">
+  <h2>Contents</h2>
+  <ul>
+    <li><a href="#weekly-summary">Weekly Summary</a></li>
+    <li><a href="#since-last-report">Since Last Report</a></li>
+    <li><a href="#what-i-m-watching">What I'm Watching</a></li>
+    <li><a href="#source-articles">Source Articles</a></li>
+    <li><a href="#build-notes">Build Notes</a></li>
+  </ul>
+</nav>
+    </aside>
+    <main class="report-main">
+      <div class="report-body">
+      <h2 id="weekly-summary">Weekly Summary</h2>
+<details class="article-inventory" id="article-inventory">
+  <summary>Article Inventory <span class="article-inventory-count">(10 articles)</span></summary>
+<ol>
+<li><a href="https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/">Nominations for Core Team Reps: 2027 Edition</a> (Make Core) — The Core Team is seeking nominations for 2027 Team Reps, an administrative role requiring at least two hours per week to coordinate cross-team efforts, host Dev Chats, and communicate release updates.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/">X-post: Proposal: a canonical plugin for multilingual content</a> (Make Core) — This proposal suggests creating a canonical plugin to provide a shared API for identifying content languages and locating translations across various existing models (e.g., separate posts, taxonomies, multisite, or same-post fields).</li>
+<li><a href="https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/">Dev Chat Agenda – December 16, 2026</a> (Make Core) — The December 16, 2026, Dev Chat covers the 2027 Major Release Schedule proposal, a WordPress 7.3 call for volunteers, and a discussion on implementing release channels for WordPress.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/">Performance Chat Summary: 15 December 2026</a> (Make Core) — The team identified ticket #66642 as a high-priority item for continuing admin and super admin navigation improvements from version 7.2.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/">WordPress 7.2 Release Retrospective</a> (Make Core) — The WordPress Core team is seeking feedback on the WordPress 7.2 release cycle, including processes and squad performance, via a survey and comment section.</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/">WordPress 7.3 Call for Volunteers</a> (Make Core) — WordPress 7.3 is proposed for a final release on April 20, 2027, with a milestone schedule beginning Alpha on November 24, 2026, and moving through multiple Beta and Release Candidate stages.</li>
+<li><a href="https://wordpress.org/news/2026/12/wp-browser-extension-firefox/">WordPress Browser Extension Now Available for Firefox</a> (WordPress.org News) — The official WordPress Browser Extension is now available for Firefox 140+ and includes features like block boundary outlines, a mobile preview window, and a cache-busting reload.</li>
+<li><a href="https://wordpress.org/news/2026/12/wp-ski-club-collection/">The WordPress Ski Club Collection Is Now Available</a> (WordPress.org News) — The WordPress Ski Club collection is now available at WordPress Mercantile, featuring apparel and accessories inspired by retro alpine fashion.</li>
+<li><a href="https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/">WordCamp India 2027 is Coming to Ahmedabad</a> (WordPress.org News) — WordCamp India 2027 is scheduled for November 2027 in Ahmedabad, marking the first flagship WordCamp for the country.</li>
+<li><a href="https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/">Release schedule 2027, Suggestions, Patterns and Studio 2.7  – Weekend Edition 382</a> (Gutenberg Times) — The article outlines the 2027 WordPress release schedule and provides updated tutorials on Block Patterns and Style variations.</li>
+</ol>
+</details>
+<h3 id="emerging-trends">Emerging Trends</h3>
+<p>The primary trend this week is the formalization of the 2027 WordPress release roadmap. Multiple sources highlight the planning for WordPress 7.3, which is proposed for a final release on April 20, 2027, with an Alpha milestone starting November 24, 2026 (<a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/">WordPress 7.3 Call for Volunteers</a>). This planning includes a discussion on implementing release channels and a call for volunteers for various leadership roles by January 8, 2027 (<a href="https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/">Dev Chat Agenda – December 16, 2026</a>).</p>
+<p>Additionally, there is a move toward standardizing multilingual content. A proposal was submitted to create a canonical plugin that provides a shared API for identifying content languages and locating translations across different models, such as multisite or same-post fields (<a href="https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/">X-post: Proposal: a canonical plugin for multilingual content</a>).</p>
+<h3 id="developer-implications">Developer Implications</h3>
+<p>Freelance and agency developers should note the following specific technical and project-related updates:</p>
+<ul>
+<li><strong>Release Planning &amp; Testing:</strong> Developers should monitor the 7.3 release cycle closely. The project is seeking volunteers for Tech Leads (Core, Gutenberg, Triage) and Release Leads by January 8, 2027. The streamlined Release Squad structure will rely on Make Team Reps for cross-team coordination (<a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/">WordPress 7.3 Call for Volunteers</a>).</li>
+<li><strong>Multilingual Development:</strong> If you develop plugins for multilingual sites, monitor the progress of the &quot;canonical plugin&quot; proposal. This could change how you interact with translation data and may eventually provide a standardized API for language identification (<a href="https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/">X-post: Proposal: a canonical plugin for multilingual content</a>).</li>
+<li><strong>Admin Improvements:</strong> High-priority work is continuing on admin and super admin navigation improvements (ticket #66642) following version 7.2 (<a href="https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/">Performance Chat Summary: 15 December 2026</a>).</li>
+<li><strong>Tooling:</strong> The WordPress Browser Extension is now available for Firefox 140+, which may be useful for clients or developers who prefer Firefox for block boundary outlines and mobile previews (<a href="https://wordpress.org/news/2026/12/wp-browser-extension-firefox/">WordPress Browser Extension Now Available for Firefox</a>).</li>
+</ul>
+
+
+<h2 id="since-last-report">Since Last Report</h2>
+<ul>
+<li><strong>New topic:</strong> <a href="https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/">Nominations for Core Team Reps: 2027 Edition</a> (Make Core) — The Core Team is seeking nominations for 2027 Team Reps, an administrative role requiring at least two hours per week to coordinate cross-team efforts, host Dev Chats, and communicate release updates.</li>
+<li><strong>New topic:</strong> <a href="https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/">X-post: Proposal: a canonical plugin for multilingual content</a> (Make Core) — This proposal suggests creating a canonical plugin to provide a shared API for identifying content languages and locating translations across various existing models (e.g., separate posts, taxonomies, multisite, or same-post fields).</li>
+<li><strong>New topic:</strong> <a href="https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/">Dev Chat Agenda – December 16, 2026</a> (Make Core) — The December 16, 2026, Dev Chat covers the 2027 Major Release Schedule proposal, a WordPress 7.3 call for volunteers, and a discussion on implementing release channels for WordPress.</li>
+</ul>
+<hr>
+
+
+<h2 id="what-i-m-watching">What I'm Watching</h2>
+<p>Things seems to be quieting down a bit since we're nearing the end of the year.</p>
+<p>The <a href="https://make.wordpress.org/plugins/2026/12/21/proposal-a-canonical-plugin-for-multilingual-content/">proposal for a canonical multilingual plugin</a> seems worth watching and commenting on. Get your feedback in!</p>
+<p>I hope folks have a wonderful holiday and a happy, healthy and prosperous new year! The next WP Trend Watcher report should be released in the earlier part of January. I'll be on holiday until then.</p>
+<hr>
+
+
+<h2 id="source-articles">Source Articles</h2>
+<h3 id="make-core">Make Core</h3>
+<ul>
+<li><a href="https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/">Nominations for Core Team Reps: 2027 Edition</a> — 12/21/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/">X-post: Proposal: a canonical plugin for multilingual content</a> — 12/21/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/">Dev Chat Agenda – December 16, 2026</a> — 12/15/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/">Performance Chat Summary: 15 December 2026</a> — 12/15/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/">WordPress 7.2 Release Retrospective</a> — 12/15/2026</li>
+<li><a href="https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/">WordPress 7.3 Call for Volunteers</a> — 12/14/2026</li>
+</ul>
+<h3 id="wordpress-org-news">WordPress.org News</h3>
+<ul>
+<li><a href="https://wordpress.org/news/2026/12/wp-browser-extension-firefox/">WordPress Browser Extension Now Available for Firefox</a> — 12/17/2026</li>
+<li><a href="https://wordpress.org/news/2026/12/wp-ski-club-collection/">The WordPress Ski Club Collection Is Now Available</a> — 12/16/2026</li>
+<li><a href="https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/">WordCamp India 2027 is Coming to Ahmedabad</a> — 12/15/2026</li>
+</ul>
+<h3 id="gutenberg-times">Gutenberg Times</h3>
+<ul>
+<li><a href="https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/">Release schedule 2027, Suggestions, Patterns and Studio 2.7  – Weekend Edition 382</a> — 12/19/2026</li>
+</ul>
+<hr>
+
+
+<h2 id="build-notes">Build Notes</h2>
+<ul>
+<li>Articles analyzed: 10</li>
+<li>Sources: Make Core, WordPress.org News, Gutenberg Times</li>
+<li>Model: openai-compatible/google/gemma-4-12b-qat</li>
+<li>Tokens: 9606 prompt + 1393 completion</li>
+<li>Estimated cost: $0.00 (local model)</li>
+<li>Review time: ~15 minutes</li>
+</ul>
+
+      </div>
+      <nav class="report-pager" aria-label="Previous and next reports">
+    <a class="report-pager-link report-pager-prev" rel="prev" href="2026-12-14.html">
+      <span class="report-pager-label">← Previous report</span>
+      <span class="report-pager-date">December 14, 2026</span>
+      <span class="report-pager-title">WordPress 7.2 Launch and 2027 Release Roadmap Overview</span>
+    </a>
+    <span aria-hidden="true"></span>
+  </nav>
+    </main>
+  </div>
+  <footer class="nav-footer">
+    <div class="site-footer-main">
+      <div class="site-footer-brand">
+        <svg class="site-mark" viewBox="0 0 512 512" fill="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M24 292H72L122 140L192 380L256 232L320 380L390 140L440 292H488" stroke="currentColor" stroke-width="46" stroke-linejoin="miter" stroke-miterlimit="2.2"/></svg>
+        <p class="nav-footer-tagline">Keep the signal. Skip the noise.</p>
+        <p class="site-footer-blurb">A weekly, human-reviewed read of the WordPress ecosystem.</p>
+      </div>
+      <nav class="site-footer-col" aria-label="Reports">
+        <p class="site-footer-heading">Reports</p>
+        <ul>
+          <li><a href="index.html">All reports</a></li>
+          <li><a href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml">Subscribe via RSS</a></li>
+        </ul>
+      </nav>
+      <nav class="site-footer-col" aria-label="Project">
+        <p class="site-footer-heading">Project</p>
+        <ul>
+          <li><a class="repo-link" href="https://github.com/colorful-tones/wp-trend-watcher">View on GitHub ↗</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=source-suggestion.yml">Suggest a source</a></li>
+          <li><a href="https://github.com/colorful-tones/wp-trend-watcher/issues/new?template=report-feedback.yml">Send feedback</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer-base">
+      <p class="nav-footer-credit">A project by <a href="https://damonacook.com">Damon Cook</a> at <a href="https://nomadigital.dev">Noma Digital</a>.</p>
+      <a class="site-footer-top" href="#">↑ Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
