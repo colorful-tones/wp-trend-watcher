@@ -6,12 +6,19 @@
     <description>Weekly human-reviewed WordPress ecosystem trend reports.</description>
     <language>en-us</language>
     <atom:link href="https://colorful-tones.github.io/wp-trend-watcher/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 14 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 12:00:00 GMT</lastBuildDate>
+    <item>
+      <title>WordPress 7.3 Release Planning and Multilingual API Proposals</title>
+      <link>https://colorful-tones.github.io/wp-trend-watcher/2026-12-21.html</link>
+      <guid isPermaLink="true">https://colorful-tones.github.io/wp-trend-watcher/2026-12-21.html</guid>
+      <description>Weekly human-reviewed analysis of changes across the WordPress ecosystem, covering releases, tools, and developer implications.</description>
+      <pubDate>Mon, 21 Dec 2026 12:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>WordPress 7.2 Launch and 2027 Release Roadmap Overview</title>
       <link>https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html</link>
       <guid isPermaLink="true">https://colorful-tones.github.io/wp-trend-watcher/2026-12-14.html</guid>
-      <description>Weekly human-reviewed analysis of changes across the WordPress ecosystem, covering releases, tools, and developer implications.</description>
+      <description>WordPress 7.2 &quot;Vince&quot; launches with PHP 8.6 support and new APIs, alongside a proposed 2027 release schedule and AI contribution management plans.</description>
       <pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate>
     </item>
     <item>

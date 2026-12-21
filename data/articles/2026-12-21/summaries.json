@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-21",
+  "provider": "openai-compatible",
+  "model": "google/gemma-4-12b-qat",
+  "articleCount": 10,
+  "summaries": [
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/",
+      "title": "Nominations for Core Team Reps: 2027 Edition",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/",
+      "summary": "The Core Team is seeking nominations for 2027 Team Reps, an administrative role requiring at least two hours per week to coordinate cross-team efforts, host Dev Chats, and communicate release updates. Nominations are open until January 15, 2027, with a voting period following and a new term beginning in February 2027.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1176,
+      "completionTokens": 77
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/",
+      "title": "X-post: Proposal: a canonical plugin for multilingual content",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/",
+      "summary": "This proposal suggests creating a canonical plugin to provide a shared API for identifying content languages and locating translations across various existing models (e.g., separate posts, taxonomies, multisite, or same-post fields). The goal is to standardize how plugins interact with multilingual data, with the first prototype focusing on specific supported models and documented integration requirements.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 985,
+      "completionTokens": 70
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/",
+      "title": "Dev Chat Agenda – December 16, 2026",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/",
+      "summary": "The December 16, 2026, Dev Chat covers the 2027 Major Release Schedule proposal, a WordPress 7.3 call for volunteers, and a discussion on implementing release channels for WordPress. Developers can request assistance on specific tickets, with priority given to those in the milestone for the next major or maintenance release.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 784,
+      "completionTokens": 71
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/",
+      "title": "Performance Chat Summary: 15 December 2026",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/",
+      "summary": "The team identified ticket #66642 as a high-priority item for continuing admin and super admin navigation improvements from version 7.2. Plugin releases are scheduled to be planned for after the New Year, with the next performance chat set for December 29, 2026.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 665,
+      "completionTokens": 63
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/",
+      "title": "WordPress 7.2 Release Retrospective",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/",
+      "summary": "The WordPress Core team is seeking feedback on the WordPress 7.2 release cycle, including processes and squad performance, via a survey and comment section. The feedback window remains open until January 19, 2027, with a summary of the results to be published shortly thereafter.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 529,
+      "completionTokens": 60
+    },
+    {
+      "articleId": "make-core:https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/",
+      "title": "WordPress 7.3 Call for Volunteers",
+      "sourceName": "Make Core",
+      "url": "https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/",
+      "summary": "WordPress 7.3 is proposed for a final release on April 20, 2027, with a milestone schedule beginning Alpha on November 24, 2026, and moving through multiple Beta and Release Candidate stages. The project is seeking volunteers for Release Lead, Coordination, Tech Leads (Core, Gutenberg, Triage), and Triage Lead roles by January 8, 2027. Developers should note the streamlined Release Squad structure which emphasizes collaboration with Make Team Reps to coordinate cross-team efforts.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1111,
+      "completionTokens": 112
+    },
+    {
+      "articleId": "wordpress-org-news:https://wordpress.org/news/2026/12/wp-browser-extension-firefox/",
+      "title": "WordPress Browser Extension Now Available for Firefox",
+      "sourceName": "WordPress.org News",
+      "url": "https://wordpress.org/news/2026/12/wp-browser-extension-firefox/",
+      "summary": "The official WordPress Browser Extension is now available for Firefox 140+ and includes features like block boundary outlines, a mobile preview window, and a cache-busting reload. It allows users to hide the admin bar while maintaining toolbar shortcuts and provides a way to clear site data without signing out.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 705,
+      "completionTokens": 61
+    },
+    {
+      "articleId": "wordpress-org-news:https://wordpress.org/news/2026/12/wp-ski-club-collection/",
+      "title": "The WordPress Ski Club Collection Is Now Available",
+      "sourceName": "WordPress.org News",
+      "url": "https://wordpress.org/news/2026/12/wp-ski-club-collection/",
+      "summary": "The WordPress Ski Club collection is now available at WordPress Mercantile, featuring apparel and accessories inspired by retro alpine fashion. Orders over $50 USD qualify for free shipping through December 20, 2026.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 728,
+      "completionTokens": 45
+    },
+    {
+      "articleId": "wordpress-org-news:https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/",
+      "title": "WordCamp India 2027 is Coming to Ahmedabad",
+      "sourceName": "WordPress.org News",
+      "url": "https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/",
+      "summary": "WordCamp India 2027 is scheduled for November 2027 in Ahmedabad, marking the first flagship WordCamp for the country. The local team is currently seeking organizers, sponsors, and community contributions for venue selection, budgeting, and the design of an Ahmedabad-inspired Wapuu.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 1022,
+      "completionTokens": 61
+    },
+    {
+      "articleId": "gutenberg-times:https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/",
+      "title": "Release schedule 2027, Suggestions, Patterns and Studio 2.7  – Weekend Edition 382",
+      "sourceName": "Gutenberg Times",
+      "url": "https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/",
+      "summary": "The article outlines the 2027 WordPress release schedule and provides updated tutorials on Block Patterns and Style variations. It notes that lead contributors have published specific release notes for 2027, though the specific dates and technical focuses are contained within the linked contributor notes.",
+      "model": "google/gemma-4-12b-qat",
+      "promptTokens": 384,
+      "completionTokens": 56
+    }
+  ],
+  "totalPromptTokens": 8089,
+  "totalCompletionTokens": 676
+}

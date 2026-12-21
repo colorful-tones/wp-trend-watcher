@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-21",
+  "collectedAt": "2026-12-21T21:48:33.314Z",
+  "articleCount": 10,
+  "articles": [
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Nominations for Core Team Reps: 2027 Edition",
+      "url": "https://make.wordpress.org/core/2026/12/21/nominations-for-core-team-reps-2026-edition-2/",
+      "publishedAt": "2026-12-21T20:31:18.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "X-post: Proposal: a canonical plugin for multilingual content",
+      "url": "https://make.wordpress.org/core/2026/12/21/xpost-proposal-a-canonical-plugin-for-multilingual-content/",
+      "publishedAt": "2026-12-21T19:00:01.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Dev Chat Agenda – December 16, 2026",
+      "url": "https://make.wordpress.org/core/2026/12/16/dev-chat-agenda-dec-16-2026/",
+      "publishedAt": "2026-12-16T02:16:55.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "Performance Chat Summary: 15 December 2026",
+      "url": "https://make.wordpress.org/core/2026/12/15/performance-chat-summary-15-december-2026/",
+      "publishedAt": "2026-12-15T17:12:50.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress 7.2 Release Retrospective",
+      "url": "https://make.wordpress.org/core/2026/12/15/wordpress-7-2-release-retrospective/",
+      "publishedAt": "2026-12-15T12:00:00.000Z"
+    },
+    {
+      "id": "make-core:https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/",
+      "sourceId": "make-core",
+      "sourceName": "Make Core",
+      "title": "WordPress 7.3 Call for Volunteers",
+      "url": "https://make.wordpress.org/core/2026/12/15/wordpress-7-3-call-for-volunteers/",
+      "publishedAt": "2026-12-15T03:37:39.000Z"
+    },
+    {
+      "id": "wordpress-org-news:https://wordpress.org/news/2026/12/wp-browser-extension-firefox/",
+      "sourceId": "wordpress-org-news",
+      "sourceName": "WordPress.org News",
+      "title": "WordPress Browser Extension Now Available for Firefox",
+      "url": "https://wordpress.org/news/2026/12/wp-browser-extension-firefox/",
+      "publishedAt": "2026-12-17T17:11:19.000Z"
+    },
+    {
+      "id": "wordpress-org-news:https://wordpress.org/news/2026/12/wp-ski-club-collection/",
+      "sourceId": "wordpress-org-news",
+      "sourceName": "WordPress.org News",
+      "title": "The WordPress Ski Club Collection Is Now Available",
+      "url": "https://wordpress.org/news/2026/12/wp-ski-club-collection/",
+      "publishedAt": "2026-12-16T15:17:16.000Z"
+    },
+    {
+      "id": "wordpress-org-news:https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/",
+      "sourceId": "wordpress-org-news",
+      "sourceName": "WordPress.org News",
+      "title": "WordCamp India 2027 is Coming to Ahmedabad",
+      "url": "https://wordpress.org/news/2026/12/wc-india-coming-to-ahmedabad/",
+      "publishedAt": "2026-12-15T16:56:21.000Z"
+    },
+    {
+      "id": "gutenberg-times:https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/",
+      "sourceId": "gutenberg-times",
+      "sourceName": "Gutenberg Times",
+      "title": "Release schedule 2027, Suggestions, Patterns and Studio 2.7  – Weekend Edition 382",
+      "url": "https://gutenbergtimes.com/release-schedule-2027-suggestions-patterns-and-studio-2-7-weekend-edition-382/",
+      "publishedAt": "2026-12-19T20:09:58.000Z"
+    }
+  ]
+}
